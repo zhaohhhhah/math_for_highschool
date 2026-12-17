@@ -1,0 +1,1039 @@
+\unit{10}{导数与函数图象}
+\opening{过点 $P(1,b)$ 能向曲线 $y=\ln x$ 作几条切线？当 $b$ 从负数变为正数时，切线的条数会怎样变化？}
+{\begin{tikzpicture}[x=2.08cm,y=1.39cm]
+\axes{-.33}{5.48}{-2.15}{2.8}
+\draw[main,domain=.125:5.25,samples=145]plot(\x,{ln(\x)});
+\draw[hot,domain=-.1:2.24]plot(\x,{2*(\x)-1-ln(2)});
+\draw[hot,dashed,domain=-.11:5.24]plot(\x,{(\x)/2.460777-1+ln(2.460777)});
+\draw[aux](1,-2.05)--(1,2.5)node[above]{$x=1$};
+\pt{1,.306853}{above left}{P}
+\pt{.5,-.693147}{below right}{T_1}\pt{2.460777,.900477}{below right}{T_2}
+\node[sea]at(4.2,1.05){$y=\ln x$};
+\end{tikzpicture}}
+{图取 $b=1-\ln 2$，已知点 $P$ 与两个切点均不重合。}
+{先固定切点的横坐标 $t$，把切线在 $x=1$ 处的纵坐标记为 $B(t)$。对一个给定的 $b$，只需考察方程 $B(t)=b$ 的解，再判断不同的解是否给出不同的直线。}
+
+
+\topic{1}{函数的变化率与求导法则}
+
+\ground{F10-1}{函数极限与趋近过程}{}
+\flowstep{数表中的规律}
+将 $x$ 取成比 $1$ 略小或略大的数，计算
+\[
+ F(x)=\frac{x^2-1}{x-1}.
+\]
+\fig{$\begin{array}{c|ccccc}
+ x&0.9&0.99&1&1.01&1.1\\\midrule
+ F(x)&1.9&1.99&\text{无定义}&2.01&2.1
+ \end{array}$}
+在 $x\ne1$ 时，$F(x)=x+1$。不论从哪一侧接近 $1$，函数值都趋近于 $2$，记作
+\[
+ \lim_{x\to1}F(x)=2.
+\]
+\fig{\begin{tikzpicture}[x=3.2cm,y=1.48cm]
+\fill[pale] (0,1.8)rectangle(2.26,2.2);
+\axes{-.1}{2.4}{-.12}{3.45}
+\draw[main](0,1)--(2.18,3.18);
+\draw[aux](.8,0)node[below]{$0.8$}--(.8,1.8)(1.2,0)node[below]{$1.2$}--(1.2,2.2);
+\draw[aux](0,2)node[left]{$2$}--(1,2)--(1,0);
+\node[ring]at(1,2){};\node[above left]at(1,2){$(1,2)$};
+\end{tikzpicture}}
+\captext{当 $0<|x-1|<0.2$ 时，$F(x)$ 落在浅色带的内部。}
+\flowstep{任意精度的保证}
+给定任何误差要求 $\varepsilon>0$，只要 $0<|x-1|<\varepsilon$，便有 $|F(x)-2|=|x-1|<\varepsilon$。数表提示猜想，这个等式保证任意小的误差都能实现。
+\groundnote{极限与函数值}
+即使另行规定 $F(1)=5$，附近其他点的函数值也没有改变，极限仍为 $2$。若规定 $F(1)=2$，补上的点恰与极限相符，函数在此处连续。
+\more{单侧的记号}
+$x\to a^-$ 表示 $x$ 从小于 $a$ 的一侧靠近，$x\to a^+$ 表示从大于 $a$ 的一侧靠近。两侧都有定义时，左右极限相等才有双侧极限。
+
+例如 $|x|/x$ 在 $0$ 左边恒为 $-1$，右边恒为 $1$，两侧不能合并。
+\more{增量的写法}
+令 $h=x-1$，则 $x\to1$ 等价于 $h\to0$。在求极限的过程中 $h\ne0$，因而可以先约去公因子 $h$。
+\follow{L73}{割线的两点重合时斜率公式无意义。若在重合前先化简差商，极限仍可能存在。}
+\returnmain
+
+\lesson[基础]{73}{L73}{平均变化率与导数}{在 $x=1$ 附近比较两个函数值，分子改写为函数的增量，分母改写为自变量的增量。}
+\flowstep{导数的定义}
+设 $x_0$ 在函数定义域内部。若下式中的极限存在且有限，则称函数在 $x_0$ 处可导，导数记作
+\[
+ f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h.
+\]
+分式是区间两端点之间的平均变化率。令 $h$ 从两侧趋近于 $0$，若割线斜率趋于同一个数，这个数就是切线斜率。
+\fig{\begin{tikzpicture}[x=2.1cm,y=.82cm]
+\axes{-.45}{3.3}{-1}{5.25}
+\draw[main,domain=-.38:2.26] plot(\x,{(\x)^2});
+\draw[hot](0,-1)--(2.95,4.9)node[right]{$y=2x-1$};
+\draw[muted](.45,-.65)--(2.36,5.08);
+\draw[aux](1,1)--(2,1)node[midway,below]{$h$}--(2,4)node[midway,right]{$\Delta y$};
+\pt{1,1}{left}{P}\pt{2,4}{above left}{Q}
+\end{tikzpicture}}
+\captext{$P$ 固定，$Q$ 沿抛物线向 $P$ 移动。图示 $h=1$ 时的割线。}
+\flowexample{求 $f(x)=x^2$ 在 $x_0=1$ 处的切线。}
+当 $h\ne0$ 时，差商为
+\[
+ \frac{(1+h)^2-1}h=2+h.
+\]
+故 $f'(1)=2$。由点斜式得 $y-1=2(x-1)$，即 $y=2x-1$。
+\checkit{$x^2-(2x-1)=(x-1)^2\ge0$，在切点两侧，抛物线都位于切线上方。}
+\aside{增量的尺度}
+若题给分母和实际增量不同，须先补足比例。如
+\[
+ \lim_{h\to0}\frac{f(1+3h)-f(1)}h
+\]
+等于 $3f'(1)$。分母若改为 $-h$，结果还须变号。
+\more{不可导的两种情形}
+对 $y=|x|$，原点左、右差商分别为 $-1,1$，两者不同。
+
+对 $y=\sqrt[3]x$，在原点处差商为 $1/\sqrt[3]{h^2}$，随 $h$ 趋于 $0$ 而无界。此处有竖直切线，导数却不存在。
+\more{切线与穿越}
+$y=x^3$ 在原点的切线为 $x$ 轴，曲线在切点两侧分别位于切线的下方与上方。仅凭是否穿过曲线，无法判断直线是否为切线。
+\follow{L76}{用字母 $t$ 表示切点横坐标，方程 $y=f(t)+f'(t)(x-t)$ 就代表一族直线。}
+\returnmain
+
+\ground{F10-2}{面积比较与夹逼法}{多项式的差商可以直接分解。正弦函数的差商中出现的 $\sin h/h$，可以先从几何上估计。}
+\flowstep{三块面积的比较}
+在单位圆中，$A=(1,0)$，$\angle AOB=x$，$0<x<\pi/2$。射线 $OB$ 交圆在 $A$ 处的切线于 $T$。
+\fig{\begin{tikzpicture}[scale=3.7]
+\fill[pale](0,0)--(1,0)--(1,1.11061)--cycle;
+\fill[white](0,0)--(1,0)arc(0:48:1)--cycle;
+\fill[warm!15](0,0)--(1,0)--(48:1)--cycle;
+\draw[main](0,0)--(1,0)arc(0:90:1);
+\draw[hot](0,0)--(1,1.11061)--(1,0)--(48:1);
+\draw[aux](48:1)--(.66913,0);\draw[muted](.23,0)arc(0:48:.23)node[midway,right]{$x$};
+\pt{0,0}{below left}{O}\pt{1,0}{below}{A}\node[dot] at(.66913,.74314){};\node at(.59,.90){$B$};\pt{1,1.11061}{above}{T}
+\node[right]at(1,.5){$\tan x$};\node[below]at(.48,0){$1$};
+\end{tikzpicture}}
+三角形 $OAB$ 在扇形内，扇形又在三角形 $OAT$ 内。因此
+\[
+ \frac{\sin x}2<\frac x2<\frac{\tan x}2.
+\]
+两边同乘 $2$。左侧给出 $\sin x/x<1$，右侧同乘正数 $\cos x/x$，给出 $\cos x<\sin x/x$。
+\flowstep{两个界的共同极限}
+当 $x\to0^+$ 时，$\cos x$ 和 $1$ 都趋于 $1$。夹在中间的比值也只能趋于 $1$。由 $\sin(-x)=-\sin x$，左侧的结果相同。于是
+\[
+ \boxed{\displaystyle\lim_{x\to0}\frac{\sin x}x=1}.
+\]
+\groundnote{夹逼法的含义}
+若 $u(x)\le f(x)\le v(x)$ 在某点附近成立，且上下界都趋于 $L$，则 $f(x)$ 也趋于 $L$。只须把两条界都限制在 $L$ 附近同一条窄带内。
+\more{弧度制的作用}
+扇形面积等于圆面积乘圆心角占一周的比例。单位圆上，弧度制给出
+\[
+ \pi\cdot\frac{x}{2\pi}=\frac x2.
+\]
+若用角度数 $t$，面积为 $\pi t/360$，比值的极限也会改变。
+\more{余弦的增量}
+由 $1-\cos x=2\sin^2(x/2)$ 及 $|\sin(x/2)|\le |x/2|$，
+\[
+ 0\le\frac{1-\cos x}{|x|}
+ \le\frac{|x|}2.
+\]
+所以 $(\cos x-1)/x$ 在原点处的极限为 $0$。
+\follow{L80}{在原点附近，$\sin x$ 与 $x$ 的比值趋于 $1$，可用来比较正弦曲线与根式曲线的高低。}
+\returnmain
+
+\ground{F10-3}{导数公式的由来}{用同一个增量 $h$ 写出三类函数的差商，找出与横坐标无关的部分。}
+\flowstep{指数函数的特殊底数}
+函数在一点处的瞬时变化率，就是函数增量与自变量增量之比的极限。对 $a^x$ 有
+\[
+ \frac{a^{x+h}-a^x}{h}=a^x\frac{a^h-1}h.
+\]
+右端最后一个因子与 $x$ 无关。高中阶段可先接受一个基本事实，存在唯一底数 $\e\approx2.71828$，使
+\[
+ \lim_{h\to0}\frac{\e^h-1}h=1.
+\]
+于是 $(\e^x)'=\e^x$。这也是以 $\e$ 为底的指数函数特别便于求导的原因。
+\flowstep{对数函数的变化率}
+设 $x>0$，令 $u=\ln(x+h)-\ln x$，则 $h=x(\e^u-1)$。当 $h\to0$ 时，$u\to0$，因此
+\[
+ \frac{\ln(x+h)-\ln x}h
+ =\frac1x\cdot\frac{u}{\e^u-1}\ \longrightarrow\ \frac1x.
+\]
+\flowstep{正弦函数的变化率}
+利用和角公式，
+\[
+ \frac{\sin(x+h)-\sin x}{h}
+ =\sin x\frac{\cos h-1}{h}+\cos x\frac{\sin h}{h}.
+\]
+由前面两条极限，右边第一项趋于 $0$，第二项趋于 $\cos x$，所以 $(\sin x)'=\cos x$。
+\groundnote{符号的含义}
+撇号 $f'$ 表示由各点瞬时变化率组成的新函数。$f'(2)$ 则是这个新函数在 $2$ 处的值。求导的几何意义见\sectlink{L73}。
+\more{底数的影响}
+用计算器取 $h=0.001$，可得
+\[
+\begin{array}{c|c}
+ a&(a^h-1)/h\\\midrule
+ 2&0.6934\\
+ \e&1.0005\\
+ 3&1.0992
+\end{array}
+\]
+取更小的正负增量会看到相同趋势。这个数表便于理解，不能代替极限证明。
+\more{任意底数}
+因为 $a^h=\e^{h\ln a}$，令 $t=h\ln a$，即可把变化率中的常数因子确定为 $\ln a$。因而 $(a^x)'=a^x\ln a$。$a=1$ 时结论也成立，函数恒为常数。
+\thread{切线族}{在 $t>0$ 处，切线为 $y=\ln t+(x-t)/t$。令 $x=1$ 得 $B(t)=\ln t+1/t-1$。}
+\returnmain
+
+\lesson[基础]{74}{L74}{求导法则与复合函数}{把已知的导数公式用于和、积、商及复合函数，关键在于分清各层运算的先后。}
+\flowstep{基本导数}
+在相应的可导区间内，$a>0$ 且 $a\ne1$，有
+\[
+\begin{array}{ll}
+ (x^\alpha)'=\alpha x^{\alpha-1}\ (x>0),&(\ln x)'=1/x,\\
+ (\e^x)'=\e^x,&(a^x)'=a^x\ln a,\\
+ (\sin x)'=\cos x,&(\cos x)'=-\sin x.
+\end{array}
+\]
+常数的导数为 $0$。和、差可逐项求导，常数因子可提出。
+\flowstep{积、商与复合}
+设 $u=u(x)$，$v=v(x)$，则
+\[
+ (uv)'=u'v+uv',\quad
+ \left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\quad(v\ne0).
+\]
+若 $y=F(u)$，则 $y'=F'(u)\,u'$。先辨认最外层运算，再依次处理内层函数。
+\flowexample{求 $f(x)=\ln(1+x^2)/\e^x$ 的导数。}
+将原式写为 $\e^{-x}\ln(1+x^2)$。内层 $1+x^2$ 的导数为 $2x$，于是
+\[
+ f'(x)=\e^{-x}\left(\frac{2x}{1+x^2}-\ln(1+x^2)\right).
+\]
+\checkit{若用商法则，分子两项均含 $\e^x$，约去公因式后所得结果相同。}
+\flowstep{定义域的保留}
+$(\ln(x^2))'=2/x$ 对 $x\ne0$ 成立。若先写成 $2\ln x$，负半轴会被遗漏。等价形式是 $2\ln|x|$。
+\aside{乘积法则的来源}
+记两个增量为 $\Delta u,\Delta v$，则
+\[
+ \begin{aligned}
+ \Delta(uv)={}&v\Delta u+u\Delta v\\
+ &+\Delta u\,\Delta v.
+ \end{aligned}
+\]
+同除以 $\Delta x$ 并取极限。最后一项是差商与趋于零的增量的乘积，极限为零。
+\more{隐函数的局部求导}
+若 $x^2+y^2=4$，在 $y\ne0$ 的一段圆弧上将 $y$ 视为 $x$ 的函数，两边求导得
+\[
+ 2x+2yy'=0,
+ \quad y'=-x/y.
+\]
+在 $(\pm2,0)$ 处分母为零，几何上切线竖直。此时不能直接用点斜式。
+\more{角度单位}
+正弦与余弦的求导公式以弧度为单位。若 $x$ 表示角度数，须先乘 $\pi/180$ 再求导。
+\follow{L77}{将 $x/\e^x$ 写成 $x\e^{-x}$，用乘积法则得到的两个项含有相同的正因子。}
+\returnmain
+
+\topicpart{探究}{ratioZero}{同一点处的两个差商}{}
+在 $x=1$ 处，分式 $\ln x/(x-1)$ 没有意义。若考察 $x$ 趋近 $1$ 时的变化，却可以利用导数定义确定它的极限。
+\flowstep{零与零的比值形式}
+设 $f(c)=g(c)=0$，两函数在 $c$ 处可导，且 $g'(c)\ne0$。当 $x$ 充分接近 $c$ 但 $x\ne c$ 时，
+\[
+ \frac{f(x)}{g(x)}
+ =\frac{\dfrac{f(x)-f(c)}{x-c}}{\dfrac{g(x)-g(c)}{x-c}}
+ \ \longrightarrow\ \frac{f'(c)}{g'(c)} .
+\]
+分母里的差商趋近非零数，因而在去掉 $c$ 的一小段邻域内不会等于零。这正是可以相除的依据。
+\flowexample{若 $ax^2-ax-x\ln x\ge0$ 对所有 $x>0$ 成立，求 $a$。}
+除以 $x$，得到 $a(x-1)\ge\ln x$。当 $x>1$ 时，
+\[
+ a\ge\frac{\ln x}{x-1}.
+\]
+当 $0<x<1$ 时，同一个分式变成 $a$ 的上界。由导数定义，
+\[
+ \lim_{x\to1}\frac{\ln x-\ln 1}{x-1}=1.
+\]
+从右边趋近得到 $a\ge1$，从左边趋近得到 $a\le1$。故只有 $a=1$ 可能成立。
+\flowstep{充分性}
+令 $H(x)=x-1-\ln x$，则 $H'(x)=1-1/x$ 在 $1$ 左侧为负，右侧为正。故 $H(x)\ge H(1)=0$，从而 $\boxed{a=1}$。
+\aside{差商的限度}
+取 $f(x)=x^3,\ g(x)=x^2,\ c=0$。虽然在 $0$ 处两个函数及其导数都为零，原分式的极限却是 $0$。若交换这两个函数，所得 $1/x$ 没有有限的双侧极限。可见 $g'(c)=0$ 时，上述推导不能直接使用。
+\more{与洛必达法则的区别}
+这里取的是两函数在同一点的导数值。更一般的洛必达法则研究邻近点处导数之比的极限，需要另加条件。凡能写成两个差商的商，先用导数定义即可。
+\more{只取右侧}
+若条件改成对一切 $x>1$ 成立，左侧给出的上界就消失了。这时 $a\ge1$ 既必要又充分。
+\follow{F11-2}{差函数在端点等于零时，从区间内部取差商，可以确定参数的一个必要条件。}
+\returnmain
+
+\extend{底数与指数同时变化的幂}{设 $f(x)=x^x$，$x>0$。求 $f'(x)$ 以及曲线在 $(1,1)$ 处的切线。}
+\flowstep{识别变量的位置}
+幂函数 $x^3$ 的指数固定，指数函数 $3^x$ 的底数固定。对 $x^x$，如果只套用其中一条公式，就忽略了另一处 $x$ 的变化。因为 $x>0$，可利用恒等式 $x=\e^{\ln x}$，将所有变量移到指数上。
+\[
+ x^x=(\e^{\ln x})^x=\e^{x\ln x}.
+\]
+令 $u=x\ln x$。这里最外层的运算是取指数，内层才是两个函数相乘。逐层求导可得
+\[
+ u'=\ln x+x\cdot\frac1x=1+\ln x,
+ \qquad f'(x)=x^x(1+\ln x).
+\]
+\flowstep{切点的检验}
+由 $f(1)=1$，$f'(1)=1$，切线为 $y-1=x-1$，即 $y=x$。令 $x>0$，则
+\[
+ \ln\frac{x^x}{x}=(x-1)\ln x\ge0.
+\]
+最后一步利用 $x-1$ 与 $\ln x$ 同号。故 $x^x\ge x$，且仅在 $x=1$ 时取等。由此还直接得到了曲线与切线在整个正半轴上的位置关系。
+\flowstep{差商的复核}
+对 $h\ne0$ 且 $1+h>0$，令 $v=(1+h)\ln(1+h)$，则
+\[
+ \frac{(1+h)^{1+h}-1}{h}
+ =\frac{\e^v-1}{v}\,(1+h)\frac{\ln(1+h)}h.
+\]
+右端三个因子都趋于 $1$，与求导公式所得的结果相同。
+\aside{两种改写的依据}
+在 $x>0$ 时也可先写 $\ln f=x\ln x$，两边求导得
+\[
+ \frac{f'}f=1+\ln x.
+\]
+乘回 $f$ 就是原结论。这个过程称为对数求导。若要先说明 $f$ 可导，可从 $\e^{x\ln x}$ 的复合结构出发。
+\more{同一点的两条切线}
+$y=x$ 和 $y=x^x$ 在 $(1,1)$ 处相切。若只验证两条曲线经过同一点，尚未得到斜率相同这一条件。
+\follow{L78}{由于 $x^x=\e^{x\ln x}$，指数函数严格递增，求 $x^x$ 的最小值可转化为求 $x\ln x$ 的最小值。}
+\returnmain
+
+\practice
+\printprob{F10-1}
+\printprob{L73}
+\printprob{F10-2}
+\printprob{F10-3}
+\printprob{L74}
+\printprob{D10.1}
+\flowstop
+
+\topic{2}{单调性、极值与切线}
+
+\ground{F10-4}{导数与单调性的联系}{若处处切线斜率为正，任意两点间的割线斜率是否也为正？}
+\flowstep{一个特殊情形}
+设 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $f(a)=f(b)$。若函数为常数，每个内点的导数都为零。若非常数，则最大值或最小值中至少一个在内点 $c$ 处取得。
+
+以最大值为例。$h>0$ 时差商不大于 $0$，$h<0$ 时差商不小于 $0$。可导保证两个单侧极限相等，所以 $f'(c)=0$。极小值的情形同理。
+\flowstep{减去一条割线}
+现在允许 $f(a)\ne f(b)$。令 $k=[f(b)-f(a)]/(b-a)$，再令 $g(x)=f(x)-kx$，则 $g(a)=g(b)$，由上段知某个内点 $c$ 满足 $g'(c)=0$，即
+\[
+ f'(c)=\frac{f(b)-f(a)}{b-a}.
+\]
+\fig{\begin{tikzpicture}[x=1.74cm,y=.57cm]
+\axes{-.35}{3.92}{-1.55}{10.1}
+\draw[main,domain=-.3:3.1]plot(\x,{(\x)^2});
+\draw[muted](0,0)--(3,9);
+\draw[hot](.3,-1.35)--(3.52,8.31);
+\pt{0,0}{below left}{A}\pt{3,9}{left}{B}\pt{1.5,2.25}{below right}{C}
+\end{tikzpicture}}
+\captext{$f(x)=x^2$ 在 $[0,3]$ 上的割线斜率为 $3$，在 $c=3/2$ 处的切线与之平行。}
+\groundnote{最值存在的前提}
+这里用到闭区间上连续函数一定能取得最大值和最小值的基本定理。若区间为 $(0,1)$，即便 $f(x)=x$ 处处连续，也取不到最大值。
+\more{增减性的推论}
+任取 $x_1<x_2$，便能在其间找到 $c$，使
+\[
+\begin{gathered}
+ f(x_2)-f(x_1)\\[-2pt]
+ =f'(c)(x_2-x_1).
+\end{gathered}
+\]
+若处处 $f'>0$，右端恒正，函数严格递增。若处处 $f'\ge0$，只能先得到不减。若每段都有导数为正的点，可排除常值区间，得到严格递增。
+\more{使用范围}
+正文只使用导数与单调性的常用判定。这里证明的结论称为拉格朗日中值定理，供理解其依据。
+\follow{L75}{将区间按导数的零点分开，就能逐段确定原函数的增减方向。}
+\returnmain
+
+\lesson[基础]{75}{L75}{导数符号与极值判定}{若函数的增减方向发生变化，须在分界点两侧分别判断导数的符号。}
+\flowstep{判定依据}
+函数在区间上可导，若导数恒正，则函数严格递增。若导数恒负，则函数严格递减。导数在有限个孤立点为零，其余各点均为正时，函数仍严格递增。
+\flowexample{求 $f(x)=x^3-3x$ 在 $[-2,3]$ 上的极值与最值。}
+由 $f'(x)=3(x-1)(x+1)$ 得下表。
+\fig{$\begin{array}{c|ccccccc}
+ x&-2&&-1&&1&&3\\ \midrule
+ f'(x)&&+&0&-&0&+&\\
+ f(x)&-2&\nearrow&2&\searrow&-2&\nearrow&18
+\end{array}$}
+\fig{\begin{tikzpicture}[x=1.52cm,y=.22cm]
+\axes{-2.55}{3.6}{-4.1}{20}
+\draw[main,domain=-2:3,samples=100]plot(\x,{(\x)^3-3*(\x)});
+\draw[aux](-2,-2)--(1,-2)(0,18)--(3,18)--(3,0)node[below]{$3$};
+\pt{-2,-2}{below}{(-2,-2)}\pt{-1,2}{above}{(-1,2)}
+\pt{1,-2}{below}{(1,-2)}\pt{3,18}{above right}{(3,18)}
+\end{tikzpicture}}
+在区间内部，$x=-1$ 处导数由正变负，极大值为 $2$。$x=1$ 处导数由负变正，极小值为 $-2$。
+\flowstep{候选值的比较}
+将两处极值与 $f(-2),f(3)$ 比较。最大值为 $18$，在 $x=3$ 处取得。最小值为 $-2$，在 $x=-2,1$ 两处取得。
+\aside{驻点与极值点}
+导数为零的点称为驻点。在可导的内点取极值，导数必为零。反过来，驻点未必是极值点。
+\[
+ y=x^3,\quad y'=3x^2.
+\]
+原点两侧导数均为正，故原点处没有极值。
+\more{不可导点的补查}
+$f(x)=|x|$ 在原点不可导，却在此处取得最小值。分段函数还应检查分界点及其两侧的取值。
+\more{端点的作用}
+本节所说极值按区间内点的双侧邻域判定。闭区间最值要纳入端点。若换成开区间 $(-2,3)$，最小值仍为 $-2$，上界 $18$ 无法达到，故没有最大值。
+\thread{最小值}{$B'(t)=(t-1)/t^2$，故 $B(t)$ 在 $t=1$ 处取最小值 $0$。当 $b<0$ 时，章首的切线不存在。}
+\returnmain
+
+\lesson[专题]{76}{L76}{过定点的切线与切点参数}{驻点对应水平切线。若只规定切线经过一点，切点在哪里？}
+\flowexample{求过点 $P(1,1)$ 且与曲线 $y=x^3$ 相切的所有直线。}
+\flowstep{切线族}
+设切点为 $T(t,t^3)$，由导数可得切线方程
+\[
+ y=3t^2(x-t)+t^3=3t^2x-2t^3.
+\]
+令它经过 $P$，得到
+\[
+ 2t^3-3t^2+1=(t-1)^2(2t+1)=0.
+\]
+故 $t=1$ 或 $t=-1/2$。相应切线为
+\[
+ \boxed{y=3x-2},\qquad \boxed{y=\tfrac34x+\tfrac14}.
+\]
+\fig{\begin{tikzpicture}[x=2.3cm,y=.88cm]
+\axes{-1.65}{1.95}{-3.4}{3.55}
+\draw[main,domain=-1.42:1.47,samples=85]plot(\x,{(\x)^3});
+\draw[hot](-.43,-3.29)--(1.81,3.43);
+\draw[hot](-1.6,-.95)--(1.8,1.6);
+\pt{1,1}{above left}{P}\pt{-.5,-.125}{above left}{T}
+\end{tikzpicture}}
+\captext{第二条直线在 $T$ 处与曲线相切，又在 $P$ 处与曲线相交。}
+\flowstep{相切条件的验证}
+对第二条直线，$x^3-\tfrac34x-\tfrac14=(x+\tfrac12)^2(x-1)$。切点对应二重根，另一个交点对应单根。
+\aside{题设措辞的区别}
+“在点 $P$ 处的切线”已给定切点，斜率是 $f'(1)$。
+
+“过点 $P$ 的切线”只要求直线经过该点。即使 $P$ 在曲线上，也可能存在另一个切点。
+\more{根与直线的对应}
+切点方程的重根只代表一个参数值。本例中 $t=1$ 虽为二重根，却只得到一条直线。
+\more{相同直线的合并}
+对 $y=(x^2-1)^2$，在 $x=\pm1$ 处切线均为 $y=0$。若问不同切线的条数，应比较斜率与截距，合并重合直线。
+\follow{post10}{两曲线有同一条切线时，切点可以不同。分别设出两个参数，再比较斜率与截距。}
+\returnmain
+
+\extend{过定点的对数曲线切线}{讨论过点 $P(1,b)$ 与曲线 $y=\ln x$ 相切的直线条数。}
+\flowstep{由点到线}
+设切点为 $(t,\ln t)$，$t>0$。切线经过 $P$，当且仅当
+\[
+ b=\ln t+\frac{1-t}{t}=B(t).
+\]
+因 $B'(t)=(t-1)/t^2$，$B$ 在 $(0,1]$ 上严格递减，在 $[1,+\infty)$ 上严格递增，且 $B(1)=0$。
+\flowstep{两端的走势}
+当 $t\to+\infty$ 时，$B(t)\to+\infty$。当 $t\to0^+$ 时，$\ln t$ 与 $1/t$ 分别趋于负无穷和正无穷，不能直接相加。令 $u=1/t$，问题化为考察 $u-1-\ln u$ 在 $u$ 很大时的取值。
+\[
+ \left(\frac u2-\ln u\right)'=\frac12-\frac1u\ge0
+ \qquad (u\ge2).
+\]
+故 $u-1-\ln u\ge u/2-\ln2$，也趋于正无穷。
+\fig{\begin{tikzpicture}[x=1.1cm,y=1.72cm]
+\draw[axis](-.3,0)--(8,0)node[right]{$t$};\draw[axis](0,-.31)--(0,2.25)node[above]{$B$};
+\draw[main,domain=.233:7.7,samples=180]plot(\x,{ln(\x)+1/\x-1});
+\draw[hot,dashed](0,.8)node[left]{$b$}--(7.76,.8);
+\pt{1,0}{below}{1}
+\end{tikzpicture}}
+\flowstep{不同切线的计数}
+两段上 $B$ 都连续，故 $b<0$ 时无解，$b=0$ 时只有 $t=1$，$b>0$ 时两段各有一解。不同的 $t$ 给出不同的斜率 $1/t$。相应地，经过 $P$ 的切线分别有 $0,1,2$ 条。
+\aside{两个端点的不同处理}
+当 $t$ 很大时，$1/t$ 很小，对数项决定走势。$t$ 趋于零时，先取倒数可把“很小的正数”换成“很大的正数”，再找一个便于比较的下界。
+\more{切点的位置}
+$b>0$ 时，设 $t_1<t_2$。由严格单调性得 $0<t_1<1<t_2$。左边切线的斜率大于 $1$，右边切线的斜率小于 $1$，与章首图形相符。
+\follow{L81}{将所有过 $P$ 的切线同时考虑，$B(t)\ge0$ 说明每条对数曲线的切线在 $x=1$ 处都不低于曲线。}
+\returnmain
+
+\practice
+\printprob{F10-4}
+\printprob{L75}
+\printprob{L76}
+\printprob{D10.2}
+\flowstop
+
+\topic{3}{指数与对数函数的图象}
+
+\lesson[专题]{77}{L77}{指数型函数的图象与极值}{讨论含参数的交点个数，常可将参数单独放在等号一侧。先从 $x\e^x$ 的几种变式入手。}
+\flowstep{函数与导数的对应}
+因 $\e^x>0$，求导后只须研究其余因式的符号。
+\[
+\begin{array}{c|c|c}
+ \text{函数}&\text{导数}&\text{极值点及极值}\\\midrule
+ x\e^x &(x+1)\e^x&(-1,-1/\e)\ \text{极小}\\
+ x\e^{-x}&(1-x)\e^{-x}&(1,1/\e)\ \text{极大}\\
+ \e^x/x &(x-1)\e^x/x^2&(1,\e)\ \text{极小}
+\end{array}
+\]
+\fig{\begin{tikzpicture}[x=.94cm,y=1.29cm]
+\axes{-4.9}{5.55}{-1.15}{1.17}
+\draw[main,domain=-4.75:.59,samples=100]plot(\x,{\x*exp(\x)});
+\draw[hot,dashed,domain=-.59:4.75,samples=100]plot(\x,{\x*exp(-\x)});
+\pt{-1,-.367879}{below left}{(-1,-1/\e)}
+\pt{1,.367879}{above right}{(1,1/\e)}
+\node[sea]at(-3.52,.35){$x\e^x$};\node[warm]at(3.65,-.42){$x\e^{-x}$};
+\end{tikzpicture}}
+\fig{\begin{tikzpicture}[x=1.36cm,y=.34cm]
+\axes{-3.1}{4.08}{-3.25}{6.45}
+\draw[main,domain=-2.87:-.245,samples=90]plot(\x,{exp(\x)/\x});
+\draw[main,domain=.193:2.96,samples=95]plot(\x,{exp(\x)/\x});
+\draw[aux](0,2.718)--(1,2.718)--(1,0)node[below]{$1$};
+\pt{1,2.718}{above}{(1,\e)}
+\node[sea] at(-1.42,3.8){$y=\e^x/x$};
+\end{tikzpicture}}
+\flowstep{定义域对最值的影响}
+$\e^x/x$ 在 $(0,1)$ 递减，在 $(1,+\infty)$ 递增，正半轴上的最小值为 $\e$。它在负半轴上为负，且 $x$ 从左侧趋于 $0$ 时函数值无下界，故在整个定义域上没有最小值。
+\flowexample{当 $x>0$ 时，$\e^x\ge ax$ 恒成立的充要条件为 $a\le\e$，临界情形在 $x=1$ 处取等号。}
+\aside{中心对称}
+设 $f(x)=x\e^x$，则 $x\e^{-x}=-f(-x)$。两条曲线关于原点中心对称，极小点与极大点也互相对应。
+\more{倒数变换}
+在 $x\ne0$ 时，下图的函数是上图中 $x\e^{-x}$ 的倒数。一个函数在同号区间内递增时，其倒数递减。取倒数后，原来过原点的曲线分成两支。
+\more{远处的走势}
+对 $x>0$，由 $\e^{x/2}\ge1+x/2$ 可得
+\[
+ 0<\frac{x}{\e^x}<\frac4x.
+\]
+故 $x$ 越大，$x\e^{-x}$ 越接近 $0$。指数不等式的证明见\sectlink{L81}。
+\follow{L78}{令 $x=\e^t$，就能把几个对数型函数的增减问题转化为指数型函数的增减问题。}
+\returnmain
+
+\topicpart{探究}{threeExp}{指数换元与原像的个数}{}
+\flowexample{若函数
+\[
+ f(x)=x^2-(a-1)x\e^{x-1}-(a+1)\e^{2(x-1)}
+\]
+恰有三个不同的零点，求 $a$ 的取值范围。}
+\flowstep{换元后的一根可以对应两个零点}
+同除以正数 $\e^{2(x-1)}$，令 $t=x\e^{1-x}$，得到
+\[
+ q(t)=t^2-(a-1)t-(a+1)=0.
+\]
+由 $t'(x)=(1-x)\e^{1-x}$，$t$ 在 $(-\infty,1]$ 从负无穷增至 $1$，在 $[1,+\infty)$ 从 $1$ 下降并趋于 $0$。因此 $t\le0$ 时有一个原像，$0<t<1$ 时有两个，$t=1$ 时有一个，$t>1$ 时没有原像。
+\fig{\begin{tikzpicture}[x=1.36cm,y=1.72cm]
+\draw[axis](-1,0)--(5.98,0)node[right]{$x$};
+\draw[axis](0,-1.92)--(0,1.36)node[above]{$t$};
+\draw[main,domain=-.44:5.77,samples=111]plot(\x,{\x*exp(1-\x)});
+\draw[aux](1,0)node[below]{$1$}--(1,1)--(0,1)node[left]{$1$};
+\draw[hot,dashed](-.43,.618034)--(5.57,.618034)node[right]{$t_2$};
+\draw[muted,dashed](-.43,-1.618034)--(5.57,-1.618034)node[right]{$t_1$};
+\node[dot]at(-.399287,-1.618034){};\node[dot]at(.309987,.618034){};\node[dot]at(2.32488,.618034){};
+\end{tikzpicture}}
+\captext{图取 $a=0$。两根为 $( -1\pm\sqrt5)/2$，对应的两条水平线共有三个交点。}
+\flowstep{两个二次方程根的位置}
+若 $q(1)=0$，则 $a=1/2$，另一根为 $-3/2$，总计只有两个原像。故要有三个零点，只能有
+\[
+ t_1\le0<t_2<1 .
+\]
+由 $q(0)\le0$、$q(1)>0$ 得 $a\ge-1$、$a<1/2$。反之，$-1<a<1/2$ 时两个根异号，正根小于 $1$。在 $a=-1$ 时两根为 $-2,0$，都只有一个原像，故这一端点也须舍去。综上 $\boxed{-1<a<1/2}$。
+\aside{换元后的检查顺序}
+先画 $t=x\e^{1-x}$，按原像个数划分纵轴，再讨论二次方程在各段内有几个根。若直接对 $f$ 求导，就要在含参指数式中同时判断极值点的个数和符号。
+\more{两个分界值}
+$0$ 是右侧分支趋近但达不到的值，同时又是左侧分支在 $x=0$ 处取得的值。$1$ 是两支的公共端点，同一个 $x=1$ 只能计一次。
+\more{等号时的复核}
+$a=-1$ 时，原式可分解为
+\[
+ x(x+2\e^{x-1}).
+\]
+第二个因子严格递增，恰有一个负零点。加上 $x=0$，一共只有两个不同零点。
+\follow[方法联系]{L16}{外层方程的根数只给出候选函数值。每个值究竟对应多少个自变量，需要回到内层函数判断。}
+\returnmain
+
+\lesson[专题]{78}{L78}{对数型函数的图象与分支}{反过来，指数型函数的自变量也可由对数表示。}
+\step{分界点的确定}
+\[
+\begin{array}{c|c|c}
+ \text{函数}&\text{导数}&\text{极值点及极值}\\\midrule
+ (\ln x)/x &(1-\ln x)/x^2&(\e,1/\e)\ \text{极大}\\
+ x/\ln x&(\ln x-1)/(\ln x)^2&(\e,\e)\ \text{极小}\\
+ x\ln x &1+\ln x&(1/\e,-1/\e)\ \text{极小}
+\end{array}
+\]
+\fig{\begin{tikzpicture}[x=1.33cm,y=1.51cm]
+\axes{-.26}{6.42}{-1.04}{1.12}
+\draw[main,domain=.58:6.1,samples=95]plot(\x,{ln(\x)/\x});
+\draw[hot,dashed,domain=.008:1.77,samples=95]plot(\x,{\x*ln(\x)});
+\node[ring]at(0,0){};
+\pt{2.718,.367879}{above}{(\e,1/\e)}
+\node[dot]at(.367879,-.367879){};\draw[muted,thin](.367879,-.424)--(.22,-1.07)node[below right,inner sep=1pt]{$(1/\e,-1/\e)$};
+\node[sea]at(5,.65){$(\ln x)/x$};\node[warm]at(4.85,-.49){$x\ln x$};
+\end{tikzpicture}}
+\fig{\begin{tikzpicture}[x=1.3cm,y=.32cm]
+\axes{-.26}{6.42}{-3.3}{6.72}
+\draw[main,domain=.002:.777,samples=75]plot(\x,{\x/ln(\x)});
+\draw[main,domain=1.211:6.15,samples=90]plot(\x,{\x/ln(\x)});
+\draw[aux](1,-3.15)--(1,6.4)node[above]{$x=1$};
+\pt{2.718,2.718}{above}{(\e,\e)}
+\node[sea]at(5.2,5.62){$y=x/\ln x$};\node[ring]at(0,0){};
+\end{tikzpicture}}
+\flowstep{方程根数的判定}
+讨论 $\ln x=ax$ 时，因 $x>0$，可等价地研究 $y=(\ln x)/x$ 与 $y=a$ 的交点。该函数在 $(0,\e]$ 递增，在 $[\e,+\infty)$ 递减，且在正无穷处趋于 $0$。
+\[
+ \begin{array}{c|cccc}
+ a &a\le0&0<a<1/\e&a=1/\e&a>1/\e\\\midrule
+ \text{根数}&1&2&1&0
+ \end{array}
+\]
+\aside{对数坐标的转换}
+令 $x=\e^t$，则
+\[
+ \frac{\ln x}x=t\e^{-t},\qquad
+ x\ln x=t\e^t.
+\]
+由于 $\e^t$ 严格递增，极值发生的先后次序不变。把\sectlink{L77}中的 $t=1$ 和 $t=-1$ 换回 $x$，就得到本节中的 $\e$ 和 $1/\e$。
+\more{空心点的由来}
+当 $x\to0^+$ 时，$t\to-\infty$，所以 $x\ln x$ 趋于 $0$。但原式在 $x=0$ 处无定义，图象上须保留空心点。
+\more{特殊值的保留}
+若将 $\ln x=ax$ 改写为 $x/\ln x=1/a$，同时除去了 $\ln x$ 和 $a$。因此须单独检查 $a=0$ 时的根 $x=1$。
+\follow{L85}{方程 $\ln x=ax$ 有两根时，图象能确定根的位置。进一步消去 $a$，还可比较两根之积与 $\e^2$。}
+\returnmain
+
+\topicpart{探究}{shiftRoots}{极值点的偏移与两种对称}{}
+分式 $x/\ln x$ 的分子改为 $x-a$ 后，原来仅在一侧出现的极值点可能在另一侧也出现。两点离 $1$ 一样远吗？
+\flowexample{若 $f(x)=(x-a)/\ln x$ 有两个极值点 $m<n$，求 $a$ 的范围，并比较 $m+n$ 与 $2$、$mn$ 与 $1$ 的大小。}
+\flowstep{同一条水平线}
+定义域为 $(0,1)\cup(1,+\infty)$。令 $\varphi(x)=x(1-\ln x)$，则
+\[
+ f'(x)=\frac{a-\varphi(x)}{x(\ln x)^2},\qquad
+ \varphi'(x)=-\ln x.
+\]
+$\varphi$ 在 $(0,1)$ 上从 $0$ 递增到 $1$，在 $(1,+\infty)$ 上从 $1$ 递减至负无穷，且 $\varphi(\e)=0$。故恰在 $0<a<1$ 时有两个极值点，并且 $0<m<1<n<\e$。两点处导数均变号。
+\fig{\begin{tikzpicture}[x=3.02cm,y=2.68cm]
+\axes{-.09}{3.3}{-.51}{1.35}
+\draw[main,domain=.003:3.12,samples=135]plot(\x,{\x*(1-ln(\x))});
+\draw[aux](1,0)node[below]{$1$}--(1,1)--(0,1)node[left]{$1$};
+\draw[hot,dashed](0,.84657359)node[left]{$a$}--(2.38,.84657359);
+\draw[aux](.5,0)node[below]{$m$}--(.5,.84657359)(1.603,0)node[below]{$n$}--(1.603,.84657359);
+\draw[muted] (1,1)--(1,1.13)--(.5,1.13)--(.5,1.04)(1,1.13)--(1.5,1.13)--(1.5,1.04);
+\node[ring]at(0,0){};
+\pt{1,1}{}{}\pt{.5,.84657359}{}{}\pt{1.603,.84657359}{}{}\pt{2.71828,0}{below left}{\e}
+\node[sea]at(2.6,1.21){$y=x(1-\ln x)$};
+\end{tikzpicture}}
+\captext{横线与曲线的交点分处 $1$ 的两侧。等距取点后，右边的函数值略高。}
+\flowstep{关于一点的对称}
+对 $0<t<1$，令 $U(t)=\varphi(1+t)-\varphi(1-t)$。则
+\[
+ U'(t)=-\ln(1-t^2)>0,\qquad U(0)=0.
+\]
+取 $t=1-m$，得 $\varphi(2-m)>\varphi(m)=\varphi(n)$。在 $1$ 的右侧，$\varphi$ 严格递减，故 $2-m<n$，即 $m+n>2$。
+\flowstep{关于倒数的对称}
+令 $V(x)=\varphi(1/x)-\varphi(x)$。由
+\[
+ V'(x)=(1-1/x^2)\ln x>0\qquad(0<x<1),
+\]
+得 $V(m)<V(1)=0$，即 $\varphi(1/m)<\varphi(n)$。同理 $1/m>n$，于是 $mn<1$。
+\aside{极值点与极值}
+在 $\varphi(m)=a$ 时，$m-a=m\ln m$，故 $f(m)=m$。同理 $f(n)=n$。这里极值恰与极值点的横坐标相等。
+\more{同一个分界点}
+要比较和，就把 $m$ 映到 $2-m$。要比较积，就把 $m$ 映到 $1/m$。这两个点均在 $1$ 的右侧，可以使用同一段递减性。合在一起得到
+\[
+ 2-m<n<1/m.
+\]
+\more{两根和的上界}
+由 $\varphi'(x)=-\ln x$ 严格递减，除切点外，曲线位于 $x=\e$ 处的切线 $y=\e-x$ 下方。又在 $0<m<1$ 时 $\varphi(m)>m$，所以
+\[
+ m<\varphi(n)<\e-n.
+\]
+于是 $2<m+n<\e$。也可对 $\e-x-\varphi(x)$ 求导来验证切线估计。
+\more{换成倒数后的题目}
+若 $u,v$ 为不同正数，且
+\[
+ v\ln u-u\ln v=u-v,
+\]
+同除以 $uv$ 后，正好得到
+$\varphi(1/u)=\varphi(1/v)$。因此
+\[
+ 2<\frac1u+\frac1v<\e.
+\]
+\follow{L96}{把一个极值点映到另一个单调区间，再比较对应函数值，也可估计两个极值的和。}
+\returnmain
+
+\extend{指数曲线与直线的交点}{设 $a>0$。讨论方程 $a^x=x$ 的实根个数，求恰有一个实根且曲线与直线相切时的 $a$。}
+\flowstep{变量的取值范围}
+左端恒正，故所有实根均为正。两端取自然对数，得 $x\ln a=\ln x$。因 $x>0$，可写成
+\[
+ \ln a=\frac{\ln x}{x}.
+\]
+右端函数在 $x=\e$ 处有唯一极大值 $1/\e$，在 $x=1$ 处取零，且 $x\to+\infty$ 时从正值趋近于零。
+\fig{\begin{tikzpicture}[x=1.09cm,y=4cm]
+\axes{-.45}{8.1}{-.51}{.675}
+\draw[main,domain=.705:7.8,samples=119]plot(\x,{ln(\x)/\x});
+\draw[hot,dashed](0,.367879)--(7.76,.367879)node[right]{$1/\e$};
+\draw[muted,densely dotted](0,.285)--(7.76,.285)node[right]{$\ln a$};
+\draw[aux](2.71828,0)node[below]{$\e$}--(2.71828,.367879);
+\node[dot]at(2.71828,.367879){};\pt{1,0}{below right}{1}
+\end{tikzpicture}}
+\flowstep{底数的分界}
+将 $\ln a$ 分别与 $0$ 和 $1/\e$ 比较。由指数函数的严格单调性，有
+\[
+\begin{array}{c|cccc}
+ a&(0,1]&(1,\e^{1/\e})&\e^{1/\e}&(\e^{1/\e},+\infty)\\\midrule
+ \text{根数}&1&2&1&0
+\end{array}
+\]
+当 $0<a\le1$ 时，$a^x$ 的导数不大于零，不可能与斜率为 $1$ 的直线相切。当 $a=\e^{1/\e}$ 时，根为 $x=\e$，此处 $a^x\ln a=\e\cdot(1/\e)=1$。所以相切时 $a=\e^{1/\e}$，切点为 $(\e,\e)$。
+\aside{临界值的验证}
+取对数保留相等关系，因而保留交点的横坐标。若要说原来的两条曲线相切，直接代回原方程并比较导数最为稳妥。
+\more{易漏的常数函数}
+$a=1$ 时方程为 $1=x$。若先把式子写成 $\log_a x=x$，就需要额外补查这个底数。
+\follow{L85}{在双根区间内选取两个不同的根，便得到 $x_1^{1/x_1}=x_2^{1/x_2}$。两根虽然通常无法直接求出，乘积却有严格的下界。}
+\returnmain
+
+\topicpart{方法}{sameFunction}{同构法与单调区间的选择}{}
+在 $a^x=x$ 中，两边取对数后可以分离参数。有时指数和对数交错出现，分别运算会使式子更复杂。若能把两边写成同一函数的两个值，便可直接比较自变量。这种处理常称为同构法。
+\flowexample{解不等式 $\ln(1+x^2)+x^2+1\le \e^{2x}+2x$。}
+\flowstep{从已经配好的一边入手}
+左边的 $1+x^2$ 在对数内外各出现一次。若令 $F(t)=t+\ln t$，左端就是 $F(1+x^2)$。右端也有相同的结构，因为 $\ln(\e^{2x})=2x$。于是原不等式等价于
+\[
+ F(1+x^2)\le F(\e^{2x}).
+\]
+两个自变量都为正，而 $F'(t)=1+1/t>0$。所以只需解 $1+x^2\le \e^{2x}$。
+\flowstep{以零为分界}
+当 $x<0$ 时，$\e^{2x}<1<1+x^2$，不合题意。当 $x\ge0$ 时，由 $\e^x\ge1+x$，得
+\[
+ \e^{2x}\ge(1+x)^2\ge1+x^2.
+\]
+故解集为 $\boxed{[0,+\infty)}$，等号只在 $x=0$ 时成立。
+\flowstep{符号改变后的反例}
+若将加号改为减号，令 $G(t)=t-\ln t$，则 $G'(t)=(t-1)/t$。它在 $(0,1]$ 上递减，在 $[1,+\infty)$ 上递增。对于 $G(u)=G(v)$，只知道 $u,v>0$ 就断言 $u=v$，会漏掉分居 $1$ 两侧的一对数。
+\fig{\begin{tikzpicture}[x=2.37cm,y=1.17cm]
+\draw[axis](-.12,0)--(3.91,0)node[right]{$t$};\draw[axis](0,-.15)--(0,3.24)node[above]{$y$};
+\draw[main,domain=.062:3.68,samples=141]plot(\x,{\x-ln(\x)});
+\draw[hot](.5,1.193147)--(1.756431,1.193147);
+\draw[aux](.5,1.193147)--(.5,0)node[below]{$u$}(1,1)--(1,0)node[below]{$1$}(1.756431,1.193147)--(1.756431,0)node[below]{$v$};
+\node[dot]at(.5,1.193147){};\node[dot]at(1.756431,1.193147){};\node[dot]at(1,1){};
+\node[sea]at(2.72,2.87){$y=t-\ln t$};
+\end{tikzpicture}}
+\captext{同一个函数值可以对应两个不同的自变量。图中 $u=1/2$。}
+\aside{配成指数形式}
+还可以取 $H(s)=\e^s+s$。此时原不等式成为
+\[
+ H(\ln(1+x^2))\le H(2x).
+\]
+因 $H'(s)>0$，可得 $\ln(1+x^2)\le2x$，与正文所得结果相同。两种构造只相差一次换元
+\[
+ H(s)=F(\e^s).
+\]
+\more{指数下界的依据}
+设 $p(x)=\e^x-1-x$，则 $p'(x)=\e^x-1$。在 $[0,+\infty)$ 上，$p$ 递增，所以 $p(x)\ge p(0)=0$。使用这个下界时，先保留 $x\ge0$，再平方。
+\more{能推出相等的条件}
+若 $G(u)=G(v)$，且 $u,v$ 同时落在 $(0,1]$ 或同时落在 $[1,+\infty)$ 内，才可以由这一段的严格单调性直接得到 $u=v$。
+\follow{ribbon}{若两点落在分界点的两侧，改用 $1/u$ 和 $v$ 比较。此时两个自变量又回到了同一个单调区间。}
+\returnmain
+
+\practice
+\printprob{R10.3}
+\printprob{L77}
+\printprob{L78}
+\printprob{D10.3}
+\flowstop
+
+\topic{4}{振动曲线与零点个数}
+
+\lesson[专题]{79}{L79}{三角函数的振幅与界限}{一个函数若有许多波峰和波谷，先用简单曲线从上、下两侧限制它的图象。}
+\flowstep{两组边界}
+由 $|\sin x|\le1$，对 $x\ne0$ 有
+\[
+ |x\sin x|\le |x|,\qquad
+ \left|\frac{\sin x}x\right|\le\frac1{|x|}.
+\]
+在 $x=\pi/2+k\pi$，$k\in\Z$ 处，曲线与相应的边界相接。两函数均为偶函数。
+\fig{\begin{tikzpicture}[x=.45cm,y=.166cm]
+\axes{-10.65}{10.75}{-10.6}{10.65}
+\draw[aux](-10,-10)--(10,10)(-10,10)--(10,-10);
+\draw[main,domain=-10.38:10.38,samples=255]plot(\x,{\x*sin(deg(\x))});
+\foreach \i in {1,2,3}{\node[dot]at({\i*pi},0){};}
+\node[sea]at(-2.95,8.8){$y=x\sin x$};
+\end{tikzpicture}}
+\fig{\begin{tikzpicture}[x=.45cm,y=2.05cm]
+\axes{-10.65}{10.75}{-.66}{1.23}
+\foreach \s in {1,-1}{
+\draw[aux,domain=1:10.32,samples=85]plot({\s*\x},{1/\x});
+\draw[aux,domain=1.7:10.32,samples=85]plot({\s*\x},{-1/\x});
+\draw[hot,domain=.02:10.38,samples=150]plot({\s*\x},{sin(deg(\x))/\x});}
+\hollow{0,1}{above left}{1}
+\node[warm]at(-6.6,.77){$y=(\sin x)/x$};
+\end{tikzpicture}}
+\flowstep{第一段的单调性}
+在 $0<x<\pi$ 上，令 $g(x)=(\sin x)/x$，则
+\[
+ g'(x)=\frac{x\cos x-\sin x}{x^2}.
+\]
+分子记为 $h(x)$。由 $h(0)=0$ 且 $h'(x)=-x\sin x<0$，知 $h(x)<0$，故 $g$ 严格递减。
+\aside{接触点与极值点}
+在 $x=\pi/2$ 处，$x\sin x$ 达到上界 $x$，但它的导数为
+\[
+ \sin x+x\cos x=1.
+\]
+此处曲线仍在上升。边界本身也随 $x$ 增大，因此接触点未必是极值点。
+\more{原点附近的行为}
+在 $0<x<\pi/2$ 上，将圆心角为 $x$ 的扇形与内外两个三角形比较，可得 $\sin x<x<\tan x$。于是
+\[
+ \cos x<\frac{\sin x}x<1.
+\]
+当 $x$ 趋于 $0$ 时，左右界都趋于 $1$。由偶性，从另一侧趋近也有相同结论。
+\more{周期性的检验}
+两图的非零零点都等间距排列，但相邻波峰高度不同。将 $x$ 换成 $x+2\pi$，可直接检验 $2\pi$ 不是周期。
+\follow{L80}{给正弦函数的振幅定界，先排除远处的交点。剩下的几段须逐段证明根数。}
+\returnmain
+
+\topicpart{探究}{oscillations}{振动曲线的零点与断点}{}
+把 $\sin x$ 换成 $\cos x$，或者把分子、分母交换，图象会有哪些变化？先从零点入手，再决定每一段曲线的走向。
+\flowstep{余弦函数的乘积与商}
+$x\cos x$ 与 $(\cos x)/x$ 均为奇函数。前者的图象夹在 $y=x$ 与 $y=-x$ 之间，后者在原点以外满足 $\abs{y}\le1/\abs{x}$。
+\fig{\begin{tikzpicture}[x=.318cm,y=.214cm]
+\axes{-7.8}{7.92}{-8.1}{8.2}
+\draw[aux](-7.52,7.52)--(7.52,-7.52)(-7.52,-7.52)--(7.52,7.52);
+\draw[main,domain=-7.61:7.61,samples=197]plot(\x,{\x*cos(deg(\x))});
+\node[sea]at(0,-10.4){$y=x\cos x$};
+\foreach \n in {-3,-1,0,1,3}{\node[dot,inner sep=1.21pt]at({\n*pi/2},0){};}
+\begin{scope}[xshift=5.76cm,y=1.13cm]
+\axes{-7.8}{7.92}{-1.53}{1.55}
+\foreach\s in {-1,1}{
+\draw[aux,domain=.68:7.56,samples=61]plot({\s*\x},{1/\x});
+\draw[aux,domain=.68:7.56,samples=61]plot({\s*\x},{-1/\x});
+\draw[main,domain=.56:7.61,samples=105]plot({\s*\x},{\s*cos(deg(\x))/\x});}
+\foreach \n in {-3,-1,1,3}{\node[dot,inner sep=1.21pt]at({\n*pi/2},0){};}
+\node[sea]at(0,-1.97){$y=(\cos x)/x$};
+\end{scope}
+\end{tikzpicture}}
+\captext{两图中相同的非零零点为 $\pi/2+k\pi$，$k\in\Z$。原点只属于左图。}
+当 $x\to0$ 时，$\cos x\to1$。所以右图在纵轴右侧趋于正无穷，在左侧趋于负无穷。把余弦图象向左或向右平移，只能移动余弦因子，不能把分母中的 $x$ 一同移走。
+\flowstep{三角函数作分母}
+只要分母非零，$x/\sin x$ 与 $x/\cos x$ 都满足 $\abs{y}\ge\abs{x}$。两条斜线给出了图象不能进入的区域。每遇到一个分母的非零零点，曲线就断成两支。
+\fig{\begin{tikzpicture}[x=.318cm,y=.167cm]
+\axes{-7.8}{7.92}{-10.7}{10.9}
+\foreach\i in {-2,-1,1,2}{\draw[aux]({\i*pi},-10.45)--({\i*pi},10.6);}
+\begin{scope}
+\clip(-7.6,-10.48)rectangle(7.58,10.55);
+\draw[light](-7.6,-7.6)--(7.6,7.6)(-7.6,7.6)--(7.6,-7.6);
+\foreach\s in {-1,1}{
+\foreach\a/\b in {.01/3.01,3.3/6.05,6.55/7.6}{
+\draw[main,domain=\a:\b,samples=67]plot({\s*\x},{\x/sin(deg(\x))});}}
+\end{scope}
+\node[ring]at(0,1){};
+\node[below left,inner sep=2pt]at(-pi,0){$-\pi$};
+\node[below right,inner sep=2pt]at(pi,0){$\pi$};
+\node[sea]at(0,-13.7){$y=x/\sin x$};
+\begin{scope}[xshift=5.76cm]
+\axes{-7.8}{7.92}{-10.7}{10.9}
+\foreach\i in {-3,-1,1,3}{\draw[aux]({\i*pi/2},-10.45)--({\i*pi/2},10.6);}
+\begin{scope}
+\clip(-7.6,-10.48)rectangle(7.58,10.55);
+\draw[light](-7.6,-7.6)--(7.6,7.6)(-7.6,7.6)--(7.6,-7.6);
+\foreach\s in {-1,1}{
+\foreach\a/\b in {0/1.49,1.65/4.54,4.89/7.6}{
+\draw[main,domain=\a:\b,samples=75]plot({\s*\x},{\s*\x/cos(deg(\x))});}}
+\end{scope}
+\node[dot]at(0,0){};
+\node[below left,inner sep=1pt,xshift=-1pt,yshift=-1pt,fill=white,font=\footnotesize]at({-pi/2},0){$-\pi/2$};
+\node[above right,inner sep=1pt,xshift=1pt,yshift=1pt,fill=white,font=\footnotesize]at({pi/2},0){$\pi/2$};
+\node[sea]at(0,-13.7){$y=x/\cos x$};
+\end{scope}
+\end{tikzpicture}}
+\captext{虚线为竖直渐近线。左图的空心点为 $(0,1)$，右图的实心点为 $(0,0)$。}
+\flowstep{同为分母的零点}
+$x/\sin x$ 在 $0$ 处没有定义，但其极限是 $1$。只要补上一个点，左右两段就能连起来。在 $x=\pi$ 处，分子趋于 $\pi$，分母从正、负两侧趋于 $0$，左右两段各自伸向无穷远。这里补上任何一个点也无法连接两段曲线。
+\aside{零点的去向}
+对 $g(x)=(\sin x)/x$ 取倒数，原来 $x=k\pi$（$k\ne0$）处的零点，变成了新图象的断点。原来在 $x=0$ 处的空缺仍然存在。
+\more{倒数的定义域}
+直接写 $x/\cos x$ 时，允许 $x=0$。若从 $(\cos x)/x$ 的倒数出发，原来的式子要求 $x\ne0$。两种写法必须在共同定义域内才相等。
+\more{分支的最低点}
+在 $(2\pi,3\pi)$ 内，$x/\sin x$ 为正，两端趋于正无穷。它的导数分子为
+\[
+ h(x)=\sin x-x\cos x.
+\]
+因 $h'(x)=x\sin x>0$，且 $h(2\pi)<0$、$h(5\pi/2)>0$，最低点位于半波中点的左侧。
+\more{相同的间隔}
+$x/\sin x$ 的断点间距相等，可它没有正周期。取 $x=\pi/2$，若 $T>0$ 为周期，则所有 $x+nT$ 处的函数值都等于 $\pi/2$，这与
+\[
+ \abs{f(x+nT)}\ge x+nT
+\]
+矛盾。
+\follow{L80}{每一段只出现一个极值点时，只要确定这个极值与给定水平线的高低，就能计算交点个数。}
+\returnmain
+
+\lesson[提升]{80}{L80}{根式与正弦函数的交点}{将固定的水平线换成不断上升的根式曲线，正弦函数的哪些半波还能与它相交？}
+\flowexample{求函数 $f(x)=4\sin x-\sqrt x$ 的零点个数。}
+\flowstep{根的定位}
+$x=0$ 是零点。若 $x>0$，必有 $\sin x>0$ 且 $x\le16$。因 $5\pi<16<6\pi$，只须考察
+\[
+ I_k=(2k\pi,(2k+1)\pi),\qquad k=0,1,2.
+\]
+\fig{\begin{tikzpicture}[x=.367cm,y=.44cm]
+\axes{-.33}{16.75}{-4.55}{4.84}
+\draw[main,domain=0:16.23,samples=220]plot(\x,{4*sin(deg(\x))});
+\draw[hot,dashed,domain=0:4.027,samples=110]plot({(\x)^2},\x);
+\foreach\k in {1,3,5}{\node[below left,inner sep=3pt]at({\k*pi},0){$\ifnum\k=1\else\k\fi\pi$};}
+\begin{scope}[xshift=7.27cm,x=28cm,y=7.05cm]
+\axes{-.003}{.098}{-.025}{.434}
+\draw[main,domain=0:.093]plot(\x,{4*sin(deg(\x))});
+\draw[hot,dashed,domain=0:.305]plot({(\x)^2},\x);
+\node[dot]at(.062582,.25016){};\draw[aux](.062582,.25016)--(.062582,0)node[below]{${\approx}0.063$};
+\end{scope}
+\end{tikzpicture}}
+\captext{左图为整体图象，右图放大原点附近。实线为 $y=4\sin x$，虚线为 $y=\sqrt x$。}
+\flowstep{每个区间内的唯一峰值}
+令 $q(x)=\sin x/\sqrt x$。其导数与 $2x\cos x-\sin x$ 同号。在每个 $I_k$ 的后半段，导数为负。前半段 $\cos x>0$，由
+\[
+ \left(\frac{\tan x}x\right)'=
+ \frac{x-\sin x\cos x}{x^2\cos^2x}>0
+\]
+可知 $\tan x/x$ 从 $1$（$k=0$）或 $0$（$k>0$）趋向正无穷，仅一次取值 $2$。故 $q$ 先增后减。
+\flowstep{根数的确定}
+各段两端 $q$ 均趋于 $0$，而中点处 $q=1/\sqrt{2k\pi+\pi/2}>1/4$。故每段恰有两根，连同原点共 $\boxed{7}$ 个零点。
+\aside{原点附近的检验}
+在 $0<x<1/16$ 时，
+\[
+ 4\sin x<4x<\sqrt x.
+\]
+而 $x=\pi/2$ 时，$4>\sqrt{\pi/2}$，两图之间必有一个交点。这个交点十分接近原点，容易被线宽遮住。
+\more{求导符号的依据}
+令 $r(x)=x-\sin x\cos x$，则 $r(0)=0$，且
+\[
+ r'(x)=2\sin^2x\ge0.
+\]
+在每个 $I_k$ 内均严格大于零，因此 $r(x)>0$。该证明也适用于首段。
+\more{端点的处理}
+当 $x\to0^+$ 时，
+\[
+ q(x)=\sqrt x\cdot\frac{\sin x}x
+ \longrightarrow0.
+\]
+除以 $\sqrt x$ 之前，须先把原点单独计入。局部图的横坐标标注取近似值。
+\follow{D10.4}{根式只需比较大小。遇到对数与正弦的和，可先研究导函数是否有唯一的零点。}
+\returnmain
+
+\extend{对数与正弦之和的零点}{求函数 $f(x)=\ln x-x+2\sin x$ 的零点个数。}
+\flowstep{排除后续的波峰}
+定义域为 $(0,+\infty)$。设 $g(x)=\ln x-x$。由 $g'(x)=1/x-1$，$g$ 的最大值是 $g(1)=-1$，且在 $[1,+\infty)$ 上递减。
+当 $\pi\le x\le4$ 时，$\sin x\le0$，故 $f(x)\le-1$。当 $x\ge4$ 时，
+\[
+ f(x)\le g(4)+2=2\ln2-2<0.
+\]
+这里用到了 $g(2)<g(1)$，即 $\ln2<1$。
+\fig{\begin{tikzpicture}[x=1.3cm,y=.66cm]
+\axes{-.32}{7.31}{-5.44}{1.96}
+\draw[main,domain=.008:6.92,samples=235]plot(\x,{ln(\x)-\x+2*sin(deg(\x))});
+\draw[aux,domain=.043:7.08,samples=118]plot(\x,{ln(\x)-\x+2});
+\pt{1,.68294}{above left}{}
+\draw[muted](1,.68294)--(1,0)node[below]{$1$};
+\draw[aux](pi,0)node[above]{$\pi$}--(pi,-1.997);
+\draw[aux](4,0)node[above]{$4$}--(4,-4.128);
+\node[muted] at(5.91,-.79){$g(x)+2$};
+\end{tikzpicture}}
+\captext{虚线给出上界。在 $\pi$ 到 $4$ 之间，正弦项的符号给出更强的估计。}
+\flowstep{第一段内的零点}
+在 $(0,\pi)$ 内，$f'(x)=1/x-1+2\cos x$。其中 $1/x$ 和 $\cos x$ 均严格递减，故 $f'$ 严格递减。又 $f'(1)>0$，$f'(\pi/2)<0$，所以存在唯一的 $c$，使 $f$ 在 $(0,c]$ 上递增，在 $[c,\pi]$ 上递减。
+由 $1>\pi/6$ 得 $f(c)\ge f(1)=2\sin1-1>0$。当 $x\to0^+$ 时 $f(x)\to-\infty$，且 $f(\pi)<0$。由连续性知两段各有一个零点，故共有 $\boxed{2}$ 个零点。
+\flowstep{振幅变化时的临界情形}
+把正弦项的系数 $2$ 换成 $b$，限定 $0<b\le2$。前面在 $[\pi,+\infty)$ 上的估计仍成立。对 $0<x<\pi$，原方程化为
+\[
+ b=R(x)=\frac{x-\ln x}{\sin x}.
+\]
+两端 $R$ 都趋于正无穷。求导后，$R'$ 与下式同号，
+\[
+ N(x)=(1-1/x)\sin x-(x-\ln x)\cos x.
+\]
+再次求导，含有 $\cos x$ 的两项抵消，得
+\[
+ N'(x)=(1/x^2+x-\ln x)\sin x>0.
+\]
+又 $N(1)<0$，$N(\pi/2)>0$。因此 $R$ 在某个唯一的 $t\in(1,\pi/2)$ 处由减变增。记 $b_0=R(t)$，则
+\[
+ 1<b_0<R(1)=1/\sin1<2 .
+\]
+\fig{\begin{tikzpicture}[x=2.65cm,y=1.22cm]
+\axes{-.18}{3.65}{-.1}{3.53}
+\draw[main,domain=.413:2.61,samples=137]plot(\x,{(\x-ln(\x))/sin(deg(\x))});
+\draw[aux](0,2)node[left]{$2$}--(3.1,2);
+\draw[hot,dashed](0,1.075839)node[left]{$b_0$}--(3.06,1.075839);
+\draw[aux](1.335248,0)node[below]{$t$}--(1.335248,1.075839);
+\draw[aux](pi,0)node[below]{$\pi$}--(pi,3.45);
+\node[sea]at(1.46,2.63){$y=R(x)$};
+\end{tikzpicture}}
+所以 $0<b<b_0$ 时无零点，$b=b_0$ 时恰有一个零点，$b_0<b\le2$ 时有两个零点。临界值可以由极小值点定义，无需求出它的小数值。
+\aside{界的选择}
+在 $x=\pi$ 处，粗略的上界 $\ln x-x+2$ 很接近零。若仅凭小数估计就确定符号，会引入额外的误差。把分界点移到 $4$，便能只用 $\ln2<1$。
+\more{先证存在，再证唯一}
+左右两端为负，中间找到一个正值，能保证至少两个零点。要排除其他零点，还须说明函数在峰顶左右分别严格单调。
+\more{为什么要限制振幅}
+若 $b>2$，原来用于排除 $x\ge4$ 的上界不再一定为负。此时只画出 $R$ 在第一段的图象，不能判定方程的全部根数。
+\more{严格下界}
+$x-\ln x\ge1$，在 $x=1$ 处取等。正弦在第一段的最大值是 $1$，在 $x=\pi/2$ 处取得。两个取等点不同，故比值严格大于 $1$。
+\follow{L82}{把两函数相减，用差的导数判断大小，也可以只在需要的区间内比较，避免讨论其余部分的极值。}
+\returnmain
+
+\topicpart{变式}{meetingHeight}{两图之间的水平线与区间长度}{}
+两曲线的交点还可以确定另一个量。若从左端到右端，某条水平线始终夹在两条曲线之间，那么在两曲线相交处，它的高度没有选择余地。
+\flowexample{若存在实数 $t$，使得对任意 $x\in(0,s]$，均有
+\[
+ (\ln x-x+2-t)(1-x-t)\le0,
+\]
+求正整数 $s$ 的最大值。}
+令 $f(x)=\ln x-x+2,\ g(x)=1-x$。原条件等价于 $t$ 介于 $f(x),g(x)$ 之间，允许相等。两图的交点由 $\ln x=-1$ 给出。因 $s\ge1$，$1/\e$ 必在所给区间内。代入此点可知
+\[
+ t=f(1/\e)=g(1/\e)=1-1/\e.
+\]
+\fig{\begin{tikzpicture}[x=2.8cm,y=1.45cm]
+\axes{-.18}{3.41}{-.96}{1.43}
+\draw[main,domain=.057:1.14,samples=93]plot(\x,{ln(\x)-\x+2});
+\draw[main,domain=1.14:3.29,samples=77]plot(\x,{ln(\x)-\x+2});
+\draw[muted](0,1)--(1.91,-.91);
+\draw[hot,dashed](0,.63212)node[left]{$t$}--(3.25,.63212);
+\draw[aux](.36788,.63212)--(.36788,0)node[below]{$1/\e$}(2.11867,.63212)--(2.11867,0)node[below]{$r$};
+\pt{.36788,.63212}{}{}\pt{2.11867,.63212}{}{}\pt{1,1}{above}{}
+\node[sea]at(1.7,1.19){$y=f(x)$};\node[muted]at(.86,-.716){$y=g(x)$};
+\end{tikzpicture}}
+\captext{水平线与对数曲线第二次相遇时，所允许的区间到达右端 $r$。}
+$f$ 在 $(0,1)$ 上递增，在 $(1,+\infty)$ 上递减，$g$ 始终递减。故 $0<x\le1/\e$ 时 $f(x)\le t\le g(x)$，而 $1/\e\le x\le1$ 时次序相反。对 $x>1$，只需检查 $f(x)\ge t$。由
+\[
+ f(2)=\ln2>t,\qquad f(3)=\ln3-1<t
+\]
+可知 $2<r<3$，所以正整数 $s$ 的最大值为 $\boxed{2}$。
+\aside{两次相交的作用}
+两条给定曲线的交点决定水平线的高度。水平线与其中一条曲线的另一个交点决定区间长度。两步分别确定两个未知数。
+\more{代入前的检查}
+若只给 $s>0$，还不能断定 $1/\e$ 落在区间中。题设要求正整数，故有 $s\ge1$，交点不可能被遗漏。
+\more{两个数值的比较}
+用 $2.7<\e<2.8$ 得
+\[
+ 0.62<1-1/\e<0.65.
+\]
+又 $\ln2\approx0.693$，$\ln3\approx1.099$，足以判定两侧的符号。
+\follow{innerTangent}{差函数在区间内部等于零时，有时还能由相切条件确定直线的斜率。}
+\returnmain
+
+\practice
+\printprob{R10.4}
+\printprob{L79}
+\printprob{L80}
+\printprob{D10.4}
+\flowstop
+
+\pre{斜率与函数增减}
+\task{01\enspace 差商}{已知 $f'(1)=4$，求 $\displaystyle\lim_{h\to0}\frac{f(1+2h)-f(1)}{3h}$。}
+\task{02\enspace 切线与法线}{求曲线 $y=\ln x$ 在点 $(1,0)$ 处的切线和法线。法线是经过切点且与切线垂直的直线。}
+\task{03\enspace 极值辨析}{已知 $f$ 在实数集上可导，$f'(x)=(x-1)^2(x+2)$，求 $f$ 的单调区间和极值点。}
+\fig{\begin{tikzpicture}[x=1.76cm,y=.25cm]
+\axes{-2.93}{3.02}{-8.2}{12.9}
+\draw[main,domain=-2.51:2.61,samples=90]plot(\x,{(\x-1)^2*(\x+2)});
+\pt{-2,0}{above left}{-2}\pt{1,0}{below}{1}
+\node[sea]at(1.2,10.5){$y=f'(x)$};
+\end{tikzpicture}}
+\captext{第 3 题中导函数的图象}
+\splitans
+\explain{01}{令 $t=2h$，则分母 $3h=(3/2)t$。原式为 $\frac23\lim_{t\to0}[f(1+t)-f(1)]/t=\frac23f'(1)=8/3$。}{差商中的自变量增量是 $2h$，它决定应补入分母的因子。}
+\explain{02}{由 $(\ln x)'=1/x$，切线斜率为 $1$，切线为 $y=x-1$。法线斜率为 $-1$，方程为 $y=1-x$。}{若切线水平，法线竖直，此时直接写出法线方程 $x=x_0$。}
+\explain{03}{$x<-2$ 时导数为负，$x>-2$ 时除 $x=1$ 外导数为正。故在 $(-\infty,-2]$ 递减，在 $[-2,+\infty)$ 递增，唯一极小值点为 $x=-2$。}{图中画的是导函数。$x=1$ 处曲线与横轴相切，原函数的增减方向不变。}
+
+\post{指数曲线与抛物线的公切线}{分设两个切点，消去参数后讨论公共直线的条数。}
+\eg{设 $a>0$，讨论曲线 $y=\e^x$ 和 $y=ax^2$ 的公切线条数。}
+\step{斜率与截距的对应}
+设两曲线的切点横坐标依次为 $t,u$，切线方程为
+\[
+ y=\e^t x+\e^t(1-t),\qquad y=2au x-au^2.
+\]
+两式表示同一直线，故 $\e^t=2au$，$\e^t(1-t)=-au^2$。由 $u>0$，消去 $a$ 得 $u=2(t-1)$，于是
+\[
+ t>1,\qquad a=\frac{\e^t}{4(t-1)}=:g(t).
+\]
+\step{参数的分界}
+$g'(t)=\e^t(t-2)/[4(t-1)^2]$，所以 $g$ 在 $(1,2]$ 上递减，在 $[2,+\infty)$ 上递增，两端均趋于正无穷，最小值为 $\e^2/4$。
+\fig{\begin{tikzpicture}[x=1.47cm,y=.75cm]
+\draw[axis](.62,0)--(5.22,0)node[right]{$t$};\draw[axis](.62,0)--(.62,5.8)node[above]{$a$};
+\draw[aux](1,0)node[below]{$1$}--(1,5.5)(2,0)node[below]{$2$}--(2,1.84726)--(.62,1.84726)node[left]{$\e^2/4$};
+\draw[main,domain=1.15:4.23,samples=90]plot(\x,{exp(\x)/(4*(\x-1))});
+\draw[hot](.62,3.8)--(4.8,3.8);\node[dot]at(2,1.84726){};
+\end{tikzpicture}}
+由 $a$ 小于、等于或大于 $\e^2/4$，依次得到 $0,1,2$ 条公切线。各 $t$ 均可反求 $u$，且不同 $t$ 对应的斜率 $\e^t$ 不同。
+\insight{同一切点的条件}
+若额外要求两条曲线在同一点相切，才有 $u=t$。由 $t=2(t-1)$ 得 $t=2$，此时恰为临界值 $a=\e^2/4$。
+\more{几何意义}
+当 $a>\e^2/4$ 时，每条公切线分别接触两条曲线，两个切点一般不重合。若一开始就令 $u=t$，便会遗漏这两条直线。
+\more{端点趋势的依据}
+$t\to1^+$ 时，分母趋于 $0$，分子趋于正数 $\e$。当 $t$ 充分大时，利用\sectlink{L77}的估计 $\e^t>t^2/4$，可知 $g(t)$ 随 $t$ 增大而无界。
+\finish{求曲线 $y=\e^x$ 与 $y=\e^2x^2/4$ 的公切线方程。}{此时 $t=u=2$，将切点 $(2,\e^2)$ 及斜率 $\e^2$ 代入点斜式，得 $y=\e^2(x-1)$。}

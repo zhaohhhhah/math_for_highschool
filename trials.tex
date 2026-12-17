@@ -1,0 +1,29 @@
+% 练习卷可以单独印发。正册另收分步解答。
+\newif\iftrialkeys
+\newcommand{\examtitle}[3]{\clearpage\bodyfont\gdef\testno{#1}%
+\iftrialkeys
+ \gdef\runhead{综合练习解答\quad #1}%
+ \ifnum#1=1 \pdfbookmark[0]{综合练习解答}{examkeys}\fi
+ \pdfbookmark[1]{#1\space #2}{keys#1}\pagelabel{trialans#1}{#1}{#2}%
+ \singletitle{综合练习 #1\quad #2\hfill{\large 解答}}%
+ {\sidefont #3\par}\vspace{4pt}\lineacross\vspace{5pt}%
+\else
+ \gdef\runhead{综合练习\quad #1}%
+ \ifnum#1=1 \pdfbookmark[0]{综合练习}{exams}\fi
+ \pdfbookmark[1]{#1\space #2}{problems#1}\pagelabel{trial#1}{#1}{#2}%
+ \singletitle{综合练习 #1\quad #2}%
+ #3\par\vspace{4pt}\lineacross\vspace{7pt}%
+\fi}
+\newcommand{\probe}[4]{\par\addvspace{5pt}%
+\iftrialkeys
+{\color{sea}\sffamily\bfseries #1\quad #2}\par\nobreak #4\par\vfill
+\else
+{\color{sea}\sffamily\bfseries #1}\quad #3\par
+\vspace{6mm}\vfill
+\ifnum#1<4 {\color{rulecolor!58}\hrule height .36pt}\vspace{7pt}\fi
+\fi}
+\ifdefined\offprint\def\testsource{test7}\else\def\testsource{tests}\fi
+\trialkeysfalse\input{\testsource}
+\ifdefined\studentonly\else
+\trialkeystrue\input{\testsource}
+\fi

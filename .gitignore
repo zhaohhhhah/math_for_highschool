@@ -1,0 +1,31 @@
+# 排印成品和本地压缩包
+*.pdf
+*.zip
+
+# TeX 编译过程文件
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.xdv
+*.dvi
+*.fls
+*.fdb_latexmk
+*.synctex*
+*.bbl
+*.blg
+*.idx
+*.ind
+*.ilg
+*.nav
+*.snm
+*.vrb
+build/
+out/
+
+# 编辑器和系统文件
+.DS_Store
+*.swp
+*~

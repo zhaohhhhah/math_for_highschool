@@ -1,0 +1,195 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,twoside,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=22mm,bottom=22mm,inner=21mm,outer=13mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,array,graphicx,tikz,fancyhdr,xcolor}
+\usetikzlibrary{calc,arrows.meta,angles,quotes,intersections,patterns,decorations.pathreplacing}
+\usepackage[unicode,bookmarksnumbered=true,bookmarksopen=false,hidelinks]{hyperref}
+\usepackage{bookmark,paracol,needspace}\IfFontExistsTF{STSong}{\newCJKfontfamily\rarehan{STSong}\newcommand{\areaPrinciple}{祖{\rarehan 暅}原理}}{\newcommand{\areaPrinciple}{等截面原理}}
+\definecolor{ink}{HTML}{171D2F}
+\definecolor{sea}{HTML}{283F86}
+\definecolor{warm}{HTML}{963458}
+\definecolor{pale}{HTML}{E1E6F2}
+\definecolor{rulecolor}{HTML}{9DA6BB}
+\definecolor{muted}{HTML}{34405D}
+\definecolor{paper}{HTML}{F1F3F8}
+\ifdefined\monoprint
+\definecolor{ink}{gray}{0}
+\definecolor{sea}{gray}{.10}
+\definecolor{warm}{gray}{.24}
+\definecolor{muted}{gray}{.17}
+\definecolor{rulecolor}{gray}{.55}
+\definecolor{pale}{gray}{.90}
+\definecolor{paper}{gray}{1}
+\setlength{\columnseprule}{.42pt}\colseprulecolor{rulecolor}
+\fi
+\hypersetup{linkcolor=sea,pdftitle={高中数学专题精讲与方法探究},pdfsubject={专题讲解、思考旁栏与变式训练}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\runhead}{阅读指南}
+\fancyhead[LO,RE]{\footnotesize\color{muted}高中数学专题精讲与方法探究}
+\fancyhead[LE,RO]{\footnotesize\color{sea}\runhead}
+\fancyfoot[LE,RO]{\color{ink}\fontsize{11}{15}\selectfont\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}\setlength{\hfuzz}{.05pt}\raggedbottom\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+\renewcommand{\arraystretch}{1.23}
+\newcommand{\bodyfont}{\fontsize{11.8}{19.5}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}\color{ink}}
+\newcommand{\sidefont}{\fontsize{10.5}{17.2}\selectfont\setlength{\parskip}{6pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{3pt}\color{muted}}
+\newcommand{\key}[1]{{\color{sea}\ifmmode\else\bfseries\fi #1}}
+\newcommand{\imp}[1]{{\color{warm}\bfseries #1}}
+\newcommand{\step}[1]{\par\addvspace{7pt}{\color{sea}\sffamily\bfseries\fontsize{12.5}{17}\selectfont #1}\par\nobreak}
+\newcommand{\eg}[1]{\par\addvspace{7pt}{\sffamily\bfseries\color{warm}例题\enspace}#1\par}
+\newcommand{\reason}[1]{\par\addvspace{7pt}{\sffamily\bfseries\color{warm}分析\enspace}#1\par}
+\newcommand{\checkit}[1]{\par\addvspace{6pt}{\sffamily\bfseries\color{sea}检验\enspace}#1\par}
+\newcommand{\more}[1]{\par\Needspace{55pt}\addvspace{8pt}{\color{sea}\sffamily\bfseries #1}\par\nobreak}
+\newcommand{\lineacross}{\par\nointerlineskip{\color{rulecolor}\hrule height .6pt}\nointerlineskip}
+\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}\newcommand{\ii}{\mathrm i}
+\newcommand{\va}[1]{\overrightarrow{#1}}\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\cotg}{\operatorname{cot}}
+\newcommand{\lie}[1]{\textcolor{sea}{\sffamily\bfseries #1}}
+% 图和图注同页排印，若图宽超过栏宽则按栏宽缩放
+\newsavebox{\artbox}
+\makeatletter
+\newcommand{\fig}[1]{\par\addvspace{5pt}\sbox{\artbox}{#1}%
+\ifdim\wd\artbox>\linewidth\typeout{FIG-SCALE: \the\wd\artbox\space to \the\linewidth\space on line \the\inputlineno}\fi
+\@ifnextchar\captext{\withcaption}{\figalone}}
+\newcommand{\centerart}{\makebox[\linewidth][c]{\ifdim\wd\artbox>\linewidth
+\resizebox{\linewidth}{!}{\usebox{\artbox}}\else\usebox{\artbox}\fi}}
+\newcommand{\figalone}{\noindent\centerart\par\addvspace{5pt}}
+\def\withcaption\captext#1{\noindent\begin{minipage}{\linewidth}\centerart\par\vspace{3.2pt}\captext{#1}\end{minipage}\par\addvspace{5pt}}
+\makeatother
+\newcommand{\captext}[1]{\par{\centering\fontsize{9.5}{14.5}\selectfont\color{muted}#1\par}}
+\tikzset{every picture/.style={>=Stealth,line cap=round,line join=round,font=\small,color=ink},axis/.style={->,thin,muted},main/.style={sea,line width=1.02pt},hot/.style={warm,line width=1.4pt},aux/.style={muted,dashed,thin},light/.style={rulecolor,thin},dot/.style={circle,fill=ink,inner sep=1.55pt},ring/.style={circle,draw=warm,fill=white,inner sep=1.75pt,line width=.85pt}}
+\newcommand{\axes}[4]{\draw[axis] (#1,0)--(#2,0) node[right]{$x$};\draw[axis](0,#3)--(0,#4)node[above]{$y$};}
+\newcommand{\pt}[3]{\node[dot,label=#2:{$#3$}] at (#1){};}
+\newcommand{\hollow}[3]{\node[ring,label=#2:{$#3$}] at (#1){};}
+\newcounter{u}\newcounter{lec}\newcounter{base}
+\newcommand{\numtwo}[1]{\ifnum#1<10 0\fi\number#1}
+\newsavebox{\mainbox}\newsavebox{\sidebox}
+\newlength{\mh}\newlength{\sh}
+\newcommand{\singletitle}[1]{\par{\bfseries\fontsize{21}{28}\selectfont\color{sea}#1}\par\vspace{8pt}\titleline\vspace{13pt}}
+\newcommand{\bigtitle}[2]{\par{\bfseries\fontsize{21}{28}\selectfont\color{sea}#1}\par\vspace{2pt}{\color{muted}#2\par}\vspace{8pt}\titleline\vspace{13pt}}
+\newcommand{\task}[2]{\par\addvspace{7pt}{\sffamily\bfseries\color{sea}#1}\quad #2\par}
+\newcommand{\splitans}{\vfill\lineacross\vspace{6pt}{\color{warm}\sffamily\bfseries 参考解答与易错点}\par}
+\newcommand{\explain}[3]{\par\addvspace{6pt}\noindent\begin{minipage}[t]{120mm}\bodyfont\textcolor{sea}{\sffamily\bfseries #1}\quad #2\end{minipage}\hfill\begin{minipage}[t]{46mm}\sidefont\textcolor{warm}{\sffamily\bfseries 辨析}\enspace #3\end{minipage}\par\vfill}
+\newcommand{\insight}[1]{\par\end{minipage}\end{lrbox}\begin{lrbox}{\sidebox}\begin{minipage}[t]{46mm}\sidefont\vspace{0pt}{\sffamily\bfseries\color{warm}\fontsize{12}{16}\selectfont 方法探究}\par\more{#1}}
+\newcommand{\finish}[2]{\par\end{minipage}\end{lrbox}%
+\setlength{\mh}{\dimexpr\ht\mainbox+\dp\mainbox\relax}\setlength{\sh}{\dimexpr\ht\sidebox+\dp\sidebox\relax}%
+\ifdim\sh>\mh\setlength{\mh}{\sh}\fi
+\typeout{BRIDGE-MEASURE \theu: \the\mh}%
+\pagecolumns
+\vfill\lineacross\vspace{6pt}\textcolor{sea}{\sffamily\bfseries 再练}\quad #1\par
+{\sidefont\textcolor{warm}{\sffamily\bfseries 解}\quad #2\par}}
+
+% 正方体的统一斜投影。隐藏棱为虚线。
+\newcommand{\cubeplot}{
+\coordinate(A)at(0,0);\coordinate(B)at(4,0);\coordinate(C)at(5.45,.63);\coordinate(D)at(1.45,.63);
+\coordinate(E)at(0,3.5);\coordinate(F)at(4,3.5);\coordinate(G)at(5.45,4.13);\coordinate(H)at(1.45,4.13);
+\draw[muted](A)--(B)--(C)--(G)--(H)--(E)--(A)(E)--(F)--(G)(B)--(F);
+\draw[aux](A)--(D)--(C)(D)--(H);
+\foreach \p/\pos/\t in {A/below left/A,B/below/B,C/right/C,D/above left/D,E/left/A_1,F/below right/B_1,G/above right/C_1,H/above/D_1}
+\node[\pos] at(\p){$\t$};}
+
+\newcommand{\pagecolumns}{\noindent\usebox{\mainbox}\hfill
+\ifdefined\monoprint
+\rlap{\hspace{-5mm}\color{rulecolor}\rule[-\dimexpr\mh+4pt\relax]{.42pt}{\dimexpr\mh+8pt\relax}}%
+\else\rlap{\hspace{-3mm}\color{paper}\rule[-\dimexpr\mh+7pt\relax]{52mm}{\dimexpr\mh+14pt\relax}}\fi%
+\usebox{\sidebox}\par}
+\newcommand{\titleline}{\par\nointerlineskip{\color{sea}\hrule height .95pt}\nointerlineskip}
+\newcommand{\levelmark}[1]{\begingroup\def\typ{#1}\def\basic{基础}\def\adv{提升}\def\ext{拓展}%
+\ifx\typ\basic\def\level{1}\else\ifx\typ\adv\def\level{3}\else\ifx\typ\ext\def\level{4}\else\def\level{2}\fi\fi\fi
+\foreach \st in {1,...,4}{\ifnum\st>\level\textcolor{rulecolor}{\rule{1.65mm}{1.65mm}}\else\textcolor{sea}{\rule{1.65mm}{1.65mm}}\fi\hspace{.6mm}}\endgroup}
+
+
+% 章、节标题与纸面参照
+\newcounter{prob}
+\makeatletter
+\newcommand{\pagelabel}[3]{\phantomsection\protected@edef\@currentlabel{#2}\def\@currentlabelname{#3}\label{#1}}
+\makeatother
+\newcommand{\unit}[2]{\clearpage\setcounter{u}{#1}\setcounter{prob}{0}\setcounter{base}{0}\bodyfont
+\gdef\uname{#2}\gdef\runhead{第 #1 章\quad #2}
+\pdfbookmark[0]{第 #1 章\space #2}{unit#1}\pagelabel{C#1}{第 #1 章}{#2}%
+{\sffamily\color{warm}\bfseries\large 第\enspace #1\enspace 章}\par
+{\fontsize{26}{34}\selectfont\color{sea}\bfseries #2}\par\vspace{8pt}\titleline\vspace{10pt}}
+\newcommand{\opening}[4]{\step{本章问题}#1\par
+\fig{#2}\captext{#3}\vspace{7pt}#4\par\vspace{8pt}}
+\foreach \t in {1,...,12}{\expandafter\gdef\csname isspecialpost\t\endcsname{1}\expandafter\gdef\csname isspecialpre\t\endcsname{1}}
+\newcount\noteno
+\newcommand{\follow}[3][后续应用]{\par\addvspace{7pt}\noindent\begin{minipage}[t]{\linewidth}\sidefont%
+\global\advance\noteno by 1\relax\phantomsection\label{aside.\the\noteno}%
+{\sffamily\bfseries\color{warm}#1}\par\nobreak
+{\fontsize{9.7}{14}\selectfont\color{sea}\strut
+\ifnum\getpagerefnumber{aside.\the\noteno}=\getpagerefnumber{#2}\relax
+\ifnum\getpagerefnumber{#2}>0\relax\nameref*{#2}\else\textnormal{待排}\fi
+\else 见\ifcsname isspecial#2\endcsname\ref*{#2}\else \ref*{#2} 节\fi ，第\,\pageref*{#2}\,页\fi}\par\nobreak
+{\fontsize{10.4}{16.4}\selectfont\color{muted}#3\par}\end{minipage}\par}
+\newcommand{\thread}[2]{\par\addvspace{7pt}\noindent\begin{minipage}[t]{\linewidth}\sidefont%
+{\sffamily\bfseries\color{warm}章首问题\enspace$\cdot$\enspace #1}\par\nobreak
+{\fontsize{10.4}{16.4}\selectfont\color{muted}#2\par}\end{minipage}\par}
+\newcommand{\pre}[1]{\clearpage\bodyfont\gdef\runhead{第 \theu 章\quad 本章自测}%
+\pdfbookmark[1]{本章自测 · #1}{pre\theu}\pagelabel{pre\theu}{第\theu 章自测}{#1}\singletitle{本章自测\quad #1}}
+\newcommand{\post}[2]{\clearpage\bodyfont\gdef\runhead{第 \theu 章\quad 综合应用}%
+\pdfbookmark[1]{综合应用 · #1}{post\theu}\pagelabel{post\theu}{第\theu 章综合应用}{#1}\singletitle{综合应用\quad #1}\begin{lrbox}{\mainbox}\begin{minipage}[t]{120mm}\bodyfont\vspace{0pt}}
+\newcommand{\sectlink}[1]{\hyperref[#1]{\ref*{#1} 节}}
+\newcommand{\gotopage}[1]{\hyperref[#1]{第\,\pageref*{#1}\,页}}
+\newcommand{\seeunit}[2]{\hyperref[L#1]{#2\,{\small(\ref*{L#1})}}}
+% 节内使用连续双栏排版，主栏与旁栏只在小题目之间对齐
+\setlength{\columnsep}{8mm}
+\columnratio{.704}
+\backgroundcolor{c[1](2.5mm,1mm)}{paper}
+\newcounter{excount}
+\newcounter{subcount}
+\globalcounter{excount}
+\globalcounter{subcount}
+\newcommand{\topic}[2]{\par\Needspace{213pt}\bodyfont
+\xdef\sid{\theu.#1}\gdef\stitle{#2}\setcounter{excount}{0}\setcounter{subcount}{0}%
+\gdef\runhead{第 \theu 章\quad \uname}%
+\pdfbookmark[1]{\sid\space #2}{topic\theu-#1}\pagelabel{S\theu-#1}{\sid}{#2}%
+\par\addvspace{12pt}\noindent{\color{sea}\bfseries\fontsize{25}{29}\selectfont\sid}\hspace{3mm}%
+\textcolor{warm}{\rule[-1pt]{1.2pt}{18pt}}\hspace{3.5mm}%
+{\bfseries\fontsize{20}{27}\selectfont #2}\par\vspace{7pt}\titleline\vspace{10pt}%
+\begin{paracol}{2}\bodyfont\raggedbottom}
+\newcommand{\topicpart}[4]{%
+\par\Needspace{104pt}\stepcounter{subcount}\addvspace{9pt}%
+\pdfbookmark[2]{#3}{page#2}\pagelabel{#2}{\sid}{#3}%
+{\color{sea}\bfseries\fontsize{14.5}{21}\selectfont\chinese{subcount}、#3}\hfill{\sffamily\color{warm}\fontsize{9.5}{15}\selectfont #1}\par\nobreak
+\if\relax\detokenize{#4}\relax\else #4\par\nobreak\fi}
+\newcommand{\ground}[3]{\topicpart{预备}{#1}{#2}{#3}}
+\newcommand{\lesson}[5][专题]{\topicpart{#1}{#3}{#4}{#5}}
+\newcommand{\aside}[2][75pt]{\par\switchcolumn\sidefont
+\par\Needspace{#1}\addvspace{8pt}{\sffamily\bfseries\fontsize{11}{16.5}\selectfont\color{warm}思考\enspace\textcolor{rulecolor}{/}\enspace\textcolor{sea}{#2}}\par\nobreak}
+\newcommand{\groundnote}[1]{\aside{#1}}
+\newcommand{\returnmain}{\par\switchcolumn*\bodyfont}
+\newcommand{\extend}[2]{\par\Needspace{96pt}\addvspace{10pt}\pagelabel{D\sid}{\sid}{#1}%
+{\color{warm}\sffamily\bfseries 例题探究}\enspace{\bfseries\color{sea}\fontsize{13.5}{18}\selectfont #1}\par\nobreak
+#2\par\nobreak}
+\newcommand{\transition}[1]{\par\addvspace{5pt}{\color{muted}#1}\par}
+\newcommand{\practice}{\par\end{paracol}\par\bodyfont\addvspace{14pt}\noindent\begin{minipage}{\linewidth}\bodyfont\lineacross\vspace{5pt}%
+\pagelabel{P\sid}{\sid}{分层练习}%
+{\sffamily\bfseries\color{sea}\fontsize{13}{20}\selectfont 练习\enspace\sid}\hfill
+{\small\color{muted}解答见第\,\pageref*{AS\sid}\,页}\par\nobreak}
+\newcommand{\DeclareExercise}[6]{\expandafter\gdef\csname Code#1\endcsname{#2}%
+\expandafter\gdef\csname Degree#1\endcsname{#3}%
+\expandafter\gdef\csname Title#1\endcsname{#4}%
+\expandafter\gdef\csname Q#1\endcsname{#5}%
+\expandafter\gdef\csname A#1\endcsname{#6}}
+\newcommand{\printprob}[1]{\par\addvspace{4pt}\noindent\begin{minipage}{\linewidth}\bodyfont
+\phantomsection\label{Q#1}{\color{sea}\sffamily\bfseries\csname Code#1\endcsname}\enspace
+{\color{warm}\sffamily\small\csname Degree#1\endcsname}\quad\csname Q#1\endcsname
+\end{minipage}\par}
+\newcounter{anssec}
+\newcommand{\answerchapter}[2]{\clearpage\setcounter{anssec}{0}\ifnum#1=9\def\ansskip{3pt}\else\def\ansskip{7pt}\fi\bodyfont\gdef\runhead{第 #1 章\quad 分层练习解答}%
+\pdfbookmark[1]{第 #1 章\space #2}{ans#1}\pagelabel{ANS#1}{#1}{#2}\singletitle{第 #1 章\quad #2}}
+\newcommand{\answersection}[2]{\par\stepcounter{anssec}\ifnum\value{anssec}=3 \clearpage\fi\addvspace{8pt}%
+\pdfbookmark[2]{#1\space #2}{anssec#1}\pagelabel{AS#1}{#1}{#2}%
+{\color{sea}\sffamily\bfseries\large #1\quad #2}\hfill{\small\hyperref[P#1]{练习见第\,\pageref*{P#1}\,页}}\par\nobreak
+\vspace{2pt}\lineacross\vspace{2pt}}
+\newcommand{\showans}[1]{\par\addvspace{\ifnum\value{anssec}<3 \ansskip\else 7pt\fi}\noindent\begin{minipage}{\linewidth}
+\fontsize{11.4}{18}\selectfont\setlength{\parskip}{1pt}\color{ink}%
+\pagelabel{A#1}{\csname Code#1\endcsname}{练习解答}%
+{\sffamily\bfseries\textcolor{sea}{\csname Code#1\endcsname}}\enspace{\fontsize{10.6}{16.8}\selectfont\color{muted}\csname Q#1\endcsname\par}\nobreak
+\textcolor{warm}{\sffamily\bfseries 解}\enspace\csname A#1\endcsname\end{minipage}\par\vskip 1pt plus 1fill}
+\newcommand{\flowexample}[1]{\par\Needspace{70pt}\addvspace{6pt}\stepcounter{excount}{\sffamily\bfseries\color{warm}例\,\theexcount\enspace}#1\par\nobreak}
+\newcommand{\flowstep}[1]{\par\addvspace{5pt}{\color{sea}\sffamily\bfseries #1}\enspace\ignorespaces}
+\newcommand{\flowstop}{\end{minipage}\par\vspace{8pt}}

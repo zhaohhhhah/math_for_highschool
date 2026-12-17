@@ -1,0 +1,55 @@
+\input{cover}
+\gdef\runhead{编写说明}
+\pdfbookmark[0]{编写说明}{preface}
+\vspace*{6mm}
+\singletitle{编写说明}
+\begingroup
+\fontsize{12.5}{23}\selectfont\setlength{\parindent}{2em}\setlength{\parskip}{6pt}
+同一个式子，往往会在几道看似无关的题里出现。例如，$\ln t$ 与 $2(t-1)/(t+1)$ 的差，可以用来比较方程的两根，估计两个正数的平均数，还能确定两条平行切线的上下次序。第一次遇到它时，先弄清楚为什么要比较这两个量。再遇到时，试着从已知条件中找出那个合适的 $t$。
+
+几何中也有类似的现象。过椭圆内一点转动一条弦，标出它的中点，许多这样的中点又勾勒出一条椭圆。现在同时转动两条弦，让它们的斜率之积保持不变。连接两个中点，原来在弦上出现的定点关系，能否在这条新椭圆上再出现一次？第 8.4 节从五次作图出发，分别用坐标和斜率回答这个问题。
+
+\textbf{\color{sea}正文与旁栏}\quad 正文先说明概念、公式的依据和适用范围，再给出例题与证明。旁栏保留选取辅助量的理由、另一种证法和条件改变后的反例。遇到跨节使用的方法，可按旁栏所列的节号与页码对照阅读。
+
+\textbf{\color{sea}练习与自测}\quad 各节末的练习由易到难排列。题号由章号、节号和题序组成，例如 8.2-3 表示第八章第二节第 3 题。复习时可先做章末自测，核对解答后，回到出错的那一步，说明当时忽略了哪个条件。每章最后的综合应用另配一道变式。
+
+\textbf{\color{sea}拓展内容}\quad 标有“拓展”或“选读”的内容可在学完相应基础后独立阅读。第十二章涉及二次近似、凸函数、反函数分支等问题。正文从一元函数的图象、单调性和导数出发，给出所用结论的具体依据。
+\endgroup
+\vfill
+\clearpage
+
+% 纸面目录
+\newcommand{\directorygroup}[1]{\begin{minipage}[t]{82.8mm}
+{\fontsize{15.5}{21}\selectfont\bfseries\color{sea}第 #1 章}\hfill{\large\color{warm}\pageref*{C#1}}\par
+{\fontsize{14.1}{21.2}\selectfont\bfseries\nameref*{C#1}\par}
+\vspace{4pt}\lineacross\vspace{4pt}
+\foreach \s in {1,2,3,4}{\noindent{\fontsize{11.3}{17.3}\selectfont
+\makebox[10.8mm][l]{\bfseries\color{sea}#1.\s}\nameref*{S#1-\s}\hfill\pageref*{S#1-\s}\par}}
+\vspace{3pt}
+{\fontsize{10.7}{17}\selectfont\color{muted}自测\enspace\pageref*{pre#1}\hfill 综合应用\enspace\pageref*{post#1}\hfill 解答\enspace\pageref*{ANS#1}\par}
+\end{minipage}}
+\newcommand{\directoryrow}[2]{\par\noindent\directorygroup{#1}\hfill\directorygroup{#2}\par}
+\gdef\runhead{目录}
+\pdfbookmark[0]{目录}{printcontents}
+\singletitle{目\quad 录}
+\vspace{1mm}
+\directoryrow{1}{2}\vfill\directoryrow{3}{4}\vfill\directoryrow{5}{6}\vfill
+\clearpage
+\singletitle{目\quad 录\hfill{\fontsize{13}{18}\selectfont 续}}
+\vspace{1mm}
+\directoryrow{7}{8}\vfill\directoryrow{9}{10}\vfill\directoryrow{11}{12}\vfill
+\newcommand{\examdir}[1]{\begin{minipage}[t]{82.8mm}
+{\large\bfseries\color{sea}综合练习}\hfill
+{\fontsize{10.5}{16}\selectfont\color{muted}\makebox[10mm][r]{题目}\makebox[12mm][r]{解答}}\par
+\vspace{3pt}\lineacross\vspace{4pt}
+\foreach \n in {#1}{{\fontsize{11.3}{17.3}\selectfont\noindent
+\makebox[6mm][l]{\bfseries\color{sea}\n}\nameref*{trial\n}\hfill\makebox[10mm][r]{\pageref*{trial\n}}\makebox[12mm][r]{\pageref*{trialans\n}}\par}}
+\end{minipage}}
+\par\noindent\examdir{1,2,3,4}\hfill\examdir{5,6,7,8}\par
+\vspace{9pt}\lineacross\vspace{6pt}
+{\fontsize{10.8}{17}\selectfont
+{\bfseries\color{sea}分层练习解答}\enspace \pageref*{ANS1}\hfill
+{\bfseries\color{sea}方法索引}\enspace 代数、几何与概率\enspace \pageref*{printindex}\hfill
+圆锥曲线\enspace \pageref*{printindexB}\hfill
+导数与不等式\enspace \pageref*{printindexC}\hfill{\bfseries\color{sea}写在最后}\enspace\pageref*{endletter}\par}
+\clearpage

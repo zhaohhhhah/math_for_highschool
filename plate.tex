@@ -1,0 +1,34 @@
+% !TeX program = xelatex
+% A4 单页图版
+\input{style}
+\hypersetup{pdftitle={双弦与第二条椭圆},pdfsubject={弦的中点轨迹与斜率积}}
+\ifdefined\offprint
+\input{exercises}
+\hypersetup{pdftitle={双弦与第二条椭圆},pdfsubject={图版、讲解与专题练习}}
+\fi
+\begin{document}
+\ifdefined\offprint\pdfbookmark[0]{双弦与第二条椭圆}{artpages}\fi
+\thispagestyle{empty}
+\input{midpoints}
+\AddToHookNext{shipout/background}{%
+\begin{tikzpicture}[overlay,inner sep=0pt,outer sep=0pt]
+\input{art-palette}
+\begin{scope}[shift={(10.5,-14.06)},x=45mm,y=45mm]
+\input{art-motif}
+\end{scope}
+\foreach \k/\loc in {5/3.14,2.3/6.82,.6/10.50,-1/14.18,-2.4/17.86}{
+\begin{scope}[shift={(\loc,-25.76)},x=7.35mm,y=7.35mm]
+\twostrings{\k}
+\draw[nocturne,line width=.81pt](0,0)ellipse(2 and 1.7320508);
+\draw[sun!80!clay,line width=.54pt](.5,.5)ellipse(.7637626 and .6614378);
+\draw[lake,line width=.67pt](A)--(B)(C)--(D);
+\draw[clay,line width=1.2pt](E)--(F);
+\foreach\z in{E,F}{\fill[clay](\z)circle[radius=.5mm];}
+\filldraw[draw=white,line width=.48pt,fill=nocturne](P)circle[radius=.8mm];
+\filldraw[draw=white,line width=.48pt,fill=sun](Q)circle[radius=.8mm];
+\end{scope}}
+\end{tikzpicture}}
+\null\clearpage
+\ifdefined\fullgallery\input{gallery-pages}\fi
+\ifdefined\offprint\input{focus-body}\fi
+\end{document}

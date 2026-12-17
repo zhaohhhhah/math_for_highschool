@@ -1,0 +1,124 @@
+% 刻度统一。各图上方为弦的斜率，下方为中点所在椭圆与对应弦方程。
+\input{art-palette}
+\newcommand{\arthead}{\fontsize{17.5}{23}\selectfont}
+\newcommand{\artnote}{\fontsize{15}{19}\selectfont}
+\newcommand{\arttag}{\fontsize{14.7}{18}\selectfont}
+\newcommand{\artorigin}{%
+ \draw[mist!64!white,line width=.49pt,->](-2.22,0)--(2.24,0);
+ \draw[mist!64!white,line width=.49pt,->](0,-1.94)--(0,1.97);
+ \foreach\x in {-1.5,-1,-.5,.5,1,1.5}{
+ \draw[mist!68!white,line width=.45pt](\x,-.023)--(\x,.023);
+ \draw[mist!68!white,line width=.45pt](-.023,\x)--(.023,\x);}
+ \node[font=\arttag,right=1mm,text=muted]at(2.24,0){$x$};
+ \node[font=\arttag,above=1mm,text=muted]at(0,1.97){$y$};}
+\newcommand{\plotletter}[2]{\node[text=nocturne,font=\arttag,inner sep=.45pt,fill=white]at($(#1)+(#2:5.0mm)$){$#1$};}
+\newcommand{\artframe}[1]{%
+ \thispagestyle{empty}
+ \AddToHookNext{shipout/background}{\begin{tikzpicture}[overlay,inner sep=0pt,outer sep=0pt]
+ #1
+ \end{tikzpicture}}\null\clearpage}
+\newcommand{\altpair}[1]{%
+ \begin{scope}[shift={(5.10,-24.43)},x=41mm,y=41mm]
+ \begin{scope}[shift={(-.5,-.5)}]
+ \draw[mist,dashed,line width=.68pt](-.05,1.05)--(1.05,-.05);
+ \draw[nocturne,line width=1.1pt](.5,.5)ellipse(.7637626 and .6614378);
+ \foreach\kz in {5,2.3,.6,-1,-2.4}{%
+ \twostrings{\kz}
+ \draw[lake!33!white,line width=.86pt](E)--(F);}
+ \twostrings{#1}
+ \draw[clay,line width=1.53pt](E)--(F);
+ \foreach\z in {E,F}{\filldraw[draw=clay,line width=1.05pt,fill=white](\z)circle[radius=1.00mm];}
+ \filldraw[fill=nocturne,draw=white,line width=.75pt](Q)circle[radius=1.35mm];
+ \end{scope}\end{scope}}
+\newcommand{\artpair}[5]{%
+ \artframe{%
+ \node[anchor=west,font=\arthead,text=nocturne]at(1.85,-2.60){$\displaystyle\frac{x^2}{4}+\frac{y^2}{3}=1$};
+ \node[anchor=east,font=\arthead,text=lake]at(19.15,-2.60){$\displaystyle k_{AB}=#2\quad k_{CD}=#3$};
+ \begin{scope}[shift={(10.50,-12.55)},x=38.8mm,y=38.8mm]
+ \artorigin\twostrings{#1}
+ \draw[nocturne,line width=1.48pt](0,0)ellipse(2 and 1.7320508);
+ \draw[sun!72!clay,dash pattern=on 4pt off 2.2pt,line width=1.02pt](.5,.5)ellipse(.7637626 and .6614378);
+ \draw[lake,line width=1.12pt](A)--(B)(C)--(D);
+ \draw[clay,line width=1.90pt](E)--(F);
+ \foreach \z in {A,B,C,D}{\filldraw[draw=white,fill=nocturne,line width=.72pt](\z)circle[radius=1.03mm];}
+ \foreach \z in {E,F}{\filldraw[draw=clay,fill=white,line width=1.42pt](\z)circle[radius=1.31mm];}
+ \filldraw[draw=white,fill=nocturne,line width=.99pt](P)circle[radius=1.6mm];
+ \filldraw[draw=white,fill=sun,line width=1.07pt](Q)circle[radius=1.64mm];
+ \foreach\z/\ta in {#5}{\plotletter{\z}{\ta}}
+ \end{scope}
+ \altpair{#1}
+ \node[anchor=west,font=\artnote,text=nocturne]at(9.62,-22.70){$\displaystyle 3\left(x-\tfrac12\right)^2+4\left(y-\tfrac12\right)^2=\tfrac74$};
+ \node[anchor=west,font=\artnote,text=clay]at(9.62,-24.43){$\displaystyle EF\quad #4$};
+ \node[anchor=west,font=\artnote,text=nocturne]at(9.62,-26.16){$\displaystyle P\,(1,1)\qquad Q\left(\tfrac45,\tfrac15\right)$};
+ }}
+\artpair{5}{5}{-\frac35}{163x-12y=128}{A/49,B/287,C/21,D/110,E/317,F/108,P/20,Q/4}
+\artpair{2.3}{\frac{23}{10}}{-\frac{30}{23}}{2183x-1842y=1378}{A/54,B/259,C/337,D/73,E/330,F/0,P/98,Q/0}
+\artpair{.6}{\frac35}{-5}{13x+188y=48}{A/44,B/211,C/317,D/56,E/155,F/12,P/155,Q/81}
+\artpair{-1}{-1}{3}{23x-12y=16}{A/40,B/68,C/43,D/288,E/356,F/318,P/101,Q/6}
+\artpair{-2.4}{-\frac{12}5}{\frac54}{52x-123y=17}{A/319,B/75,C/51,D/239,E/19,F/294,P/265,Q/99}
+
+
+% 五个中点弦与三种斜率积
+\artframe{%
+ \node[anchor=west,text=nocturne,font=\arthead]at(1.83,-2.12){$\displaystyle 3\left(x-\tfrac12\right)^2+4\left(y-\tfrac12\right)^2=\tfrac74$};
+ \node[anchor=east,text=lake,font=\arthead]at(19.17,-2.12){$\displaystyle k_{AB}\,k_{CD}=-3$};
+ \begin{scope}[shift={(10.5,-11.47)},x=100mm,y=100mm]
+ \begin{scope}[shift={(-.5,-.5)}]
+ \draw[mist,line width=.7pt,dash pattern=on 4pt off 2pt](-.092,1.092)--(1.092,-.092);
+ \draw[nocturne,line width=1.47pt](.5,.5)ellipse(.7637626 and .6614378);
+ \foreach \k/\theta/\lab in {5/292/5,2.3/262/2.3,.6/193/0.6,-1/35/{-1},-2.4/-16/{-2.4}}{
+ \twostrings{\k}
+ \draw[clay,line width=1.19pt](E)--(F);
+ \foreach\z in {E,F}{\filldraw[draw=clay,fill=white,line width=1.12pt](\z)circle[radius=1.04mm];}
+ \node[font=\arttag,text=clay]at($(E)+(\theta:6.6mm)$){$\lab$};}
+ \coordinate(P)at(1,1);\coordinate(O)at(0,0);\coordinate(Q)at(.8,.2);
+ \coordinate(H)at(1,0);\coordinate(K)at(0,1);
+ \foreach\z in {P,O}{\filldraw[fill=nocturne,draw=white,line width=.94pt](\z)circle[radius=1.38mm];}
+ \foreach\z in {H,K}{\filldraw[draw=lake,fill=white,line width=1.14pt](\z)circle[radius=1.38mm];}
+ \filldraw[draw=white,fill=sun,line width=1.16pt](Q)circle[radius=2.06mm];
+ \plotletter{P}{57}\plotletter{O}{228}\plotletter{H}{279}\plotletter{K}{98}
+ \node[font=\arthead,text=nocturne]at(.704,.376){$Q$};
+ \end{scope}\end{scope}
+ \node[font=\arthead,text=clay]at(10.50,-20.98){$\displaystyle Q_{\lambda}=\left(\frac{-4\lambda}{3-4\lambda},\frac{3}{3-4\lambda}\right)\qquad\lambda=k_{AB}\,k_{CD}\notin\left\{0,\tfrac34\right\}$};
+ \foreach \xx/\ll/\lt in {4.13/-.75/{-\tfrac34},10.5/-1/{-1},16.87/.75/{\tfrac34}}{
+ \begin{scope}[shift={(\xx,-24.92)},x=32mm,y=32mm]
+ \begin{scope}[shift={(-.5,-.5)}]
+ \draw[nocturne,line width=1.10pt](.5,.5)ellipse(.7637626 and .6614378);
+ \draw[mist,dashed](-.052,1.052)--(1.052,-.052);
+ \foreach\wk in {-.59,-.35,-.12,.075,.262,.41,.62,.84,1.17,1.45,1.89,3.6,6.7}{
+ \pairchord{\wk}{A}{B}{E}\pairchord{\ll/(\wk)}{C}{D}{F}
+ \draw[lake!84!nocturne,line width=.62pt](E)--(F);}
+ \foreach\z in {(0,1),(1,0)}{\filldraw[draw=nocturne,fill=white,line width=.86pt]\z circle[radius=.68mm];}
+ \ifdim\ll pt<0pt
+ \filldraw[draw=white,fill=sun,line width=.76pt]({-4*\ll/(3-4*\ll)},{3/(3-4*\ll)})circle[radius=1.41mm];\fi
+ \node[font=\arttag,text=nocturne]at(.5,-.377){$\displaystyle\lambda=\lt$};
+ \end{scope}\end{scope}}
+}
+% 连续作图与局部放大
+\newcommand{\inward}[1]{%
+ \draw[nocturne,line width=1.2pt](0,0)ellipse(.7637626 and .6614378);
+ \draw[clay,line width=1.18pt](.15,{#1*.15})ellipse(.2291288 and .1984313);
+ \draw[lake,line width=1.04pt](.195,{#1*.105})ellipse(.0687386 and .0595294);
+ \draw[sun!90!clay,line width=.84pt](.2085,{#1*.1185})ellipse(.0206216 and .0178588);
+ \draw[muted,line width=.92pt](0,0)--(.3,{#1*.3})(.15,{#1*.15})--(.24,{#1*.06})(.195,{#1*.105})--(.222,{#1*.132});}
+\artframe{%
+ \node[anchor=west,font=\arthead,text=nocturne]at(1.85,-2.12){$\displaystyle\overrightarrow{O_nP_n}=\left[\left(\tfrac3{10}\right)^n,\left(-\tfrac3{10}\right)^n\right]$};
+ \node[anchor=east,font=\arthead,text=lake]at(19.15,-2.12){$\displaystyle O_{\infty}=\left(\tfrac57,\tfrac5{13}\right)$};
+ \begin{scope}[shift={(10.5,-11.14)},x=101mm,y=101mm]
+ \inward{-1}
+ \foreach \cx/\cy/\name/\at in {0/0/O_1/134,.3/-.3/P_1/311,.15/-.15/O_2/221,.24/-.06/P_2/2}{
+ \filldraw[draw=white,line width=.76pt,fill=nocturne](\cx,\cy)circle[radius=1.34mm];
+ \node[font=\artnote,text=nocturne]at($(\cx,\cy)+(\at:7.1mm)$){$\name$};}
+ \foreach\z in {(.195,-.105),(.222,-.132)}{\fill[lake]\z circle[radius=.85mm];}
+ \draw[clay,thin](.225,-.1154)--(.364,-.1154)--(.464,-.022)node[right=2mm,font=\artnote]{$O_\infty$};
+ \filldraw[draw=white,fill=sun,line width=.79pt](.21428571,-.1153846)circle[radius=1.03mm];
+ \end{scope}
+ \node[font=\arthead,text=clay]at(10.50,-20.62){$\displaystyle O_n=\left(\frac57\left[1-\left(\frac3{10}\right)^n\right],\,\frac5{13}\left[1-\left(-\frac3{10}\right)^n\right]\right)$};
+ \foreach \xx/\sg/\ind in {4.13/-1/1,10.5/1/2,16.87/-1/3}{
+ \begin{scope}[shift={(\xx,-24.87)},x=32mm,y=32mm]
+ \inward{\sg}
+ \filldraw[fill=nocturne,draw=white,line width=.5pt](0,0)circle[radius=.98mm];
+ \filldraw[fill=sun,draw=white,line width=.5pt](.3,{\sg*.3})circle[radius=.98mm];
+ \node[font=\arttag,text=nocturne]at(0,-.877){$n=\ind$};
+ \end{scope}}
+}

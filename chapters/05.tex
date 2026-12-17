@@ -1,0 +1,830 @@
+\unit{5}{空间几何与度量}
+\opening{在棱长为 $1$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，沿着 $B,D,A_1$ 三点所在的平面截去顶点 $A$ 处的一个角。截面是什么三角形？体对角线 $AC_1$ 在哪里穿过截面？要容纳被截下的四面体，球的半径最小是多少？}
+{\begin{tikzpicture}[scale=1.12]
+\cubeplot\fill[pale,opacity=.56](B)--(D)--(E)--cycle;
+\draw[main](B)--(E);\draw[main,dashed](E)--(D)--(B);
+\draw[hot,dashed](A)--(G);
+\coordinate(Hc)at($(A)!0.333333!(G)$);
+\node[dot,label=right:{$H$}]at(Hc){};
+\end{tikzpicture}}
+{截面为三角形 $BDA_1$，体对角线穿过它的内部。图为斜投影，不能依图上长度判断比例。}
+{三条截线分别是正方形面的对角线，长都为 $\sqrt2$。因此截面是等边三角形。要判断体对角线与截面的夹角，需在空间中找出两条能控制平面方向的直线。}
+
+
+\topic{1}{空间位置与正射影}
+
+\ground{F5-1}{空间坐标与平面的法向量}{}
+\flowstep{三个互相垂直的方向}
+在棱长为 $1$ 的正方体中，以 $A$ 为原点，按 $AB,AD,AA_1$ 的方向依次建立 $x,y,z$ 轴。每一点用沿这三个方向的有向位移表示。例如 $B=(1,0,0)$，$D=(0,1,0)$，$A_1=(0,0,1)$。
+\fig{\begin{tikzpicture}[scale=.87]
+\cubeplot
+\fill[pale,opacity=.5](B)--(D)--(E)--cycle;
+\draw[main](B)--(E);\draw[main,dashed](B)--(D)--(E);
+\draw[hot,->](A)--(G)node[pos=.58,below right]{$\bm n$};
+\end{tikzpicture}}
+\flowstep{法向量的求法}
+与平面垂直的非零向量称为该平面的法向量。取平面 $BDA_1$ 内两个不共线的向量
+\[
+ \va{BD}=(-1,1,0),\qquad \va{BA_1}=(-1,0,1).
+\]
+空间向量的数量积仍为对应坐标乘积之和。设法向量为 $(a,b,c)$，则 $-a+b=0$ 且 $-a+c=0$。令 $a=1$ 得 $\bm n=(1,1,1)$。
+\flowstep{平面方程的写法}
+$P(x,y,z)$ 在这个平面内，当且仅当 $\va{BP}\cdot\bm n=0$，即 $(x-1)+y+z=0$。故平面方程为 $x+y+z=1$。
+\groundnote{平面中的两个方向}
+一个向量若同时垂直于两条不平行的方向，就垂直于它们组合出的任一方向。这是因为
+\[
+ \begin{aligned}
+ \bm n\cdot(s\bm u+t\bm v)
+ &=s(\bm n\cdot\bm u)\\
+ &\quad+t(\bm n\cdot\bm v).
+ \end{aligned}
+\]
+若 $\bm u,\bm v$ 共线，上式只能控制一个方向，无法确定平面的朝向。
+\more{自由分量的选择}
+法向量只需非零，方向确定后长度可以任意调整。主栏中 $a=b=c$，取 $1$ 只是为了简便。若某分量已被推得等于 $0$，就不能再把它指定为 $1$。
+\more{坐标检验}
+$C_1=(1,1,1)$，因此体对角线 $AC_1$ 的方向与 $\bm n$ 相同，它垂直于平面 $BDA_1$。
+\follow{L35}{找到法向量后，它的三个分量就可以作为平面方程的三个一次项系数。代入平面内一点即可确定常数。}
+\returnmain
+
+\lesson[基础]{33}{L33}{线面平行与垂直的判定}{相同的位置关系也可以不用坐标来证明。关键是选取平面内两条相交直线。}
+\flowstep{线面平行判定}
+若 $l\not\subset\alpha$，$m\subset\alpha$ 且 $l\parallel m$，则 $l\parallel\alpha$。若平面 $\beta$ 经过 $l$ 且与 $\alpha$ 交于直线 $n$，由线面平行的性质知 $l\parallel n$。
+\flowexample{正方体 $ABCD$-$A_1B_1C_1D_1$ 中，证明 $AC\parallel$ 平面 $A_1B_1C_1D_1$，且 $BD\perp$ 平面 $ACC_1A_1$。}
+\fig{\begin{tikzpicture}[scale=.91]
+\cubeplot
+\fill[sea,opacity=.1](A)--(C)--(G)--(E)--cycle;
+\draw[main](A)--(C)(E)--(G);\draw[hot,dashed](B)--(D);
+\coordinate(M)at($(A)!.5!(C)$);\draw[aux](M)--($(E)!.5!(G)$);
+\node[below]at(M){$O$};
+\end{tikzpicture}}
+连接 $A_1C_1$。四边形 $ACC_1A_1$ 为矩形，故 $AC\parallel A_1C_1$。由 $AC$ 不在上底面内，得第一问。
+\flowstep{线面垂直判定}
+设 $O=AC\cap BD$，过 $O$ 作直线 $l\parallel AA_1$。由 $AA_1$ 垂直于底面，得 $BD\perp l$。正方形两对角线垂直，故 $BD\perp AC$。又 $l$ 与 $AC$ 是平面 $ACC_1A_1$ 内两条相交直线，故 $BD$ 垂直于该平面。
+\aside{平面外条件}
+若只知直线与平面内一条直线平行，它也可能就在该平面内。例如底面内 $AB\parallel CD$，但 $AB$ 与底面为包含关系。
+\more{相交条件}
+若 $l$ 与平面内两条平行直线都垂直，仍无法推出线面垂直。底面内 $AB$ 同时垂直于 $AD,BC$，即可作为反例。
+\more{面面垂直的推论}
+由 $BD$ 在底面内且垂直于对角面，可知底面与对角面垂直。反过来，两平面垂直时，在其中一个平面内垂直于交线的直线才垂直于另一平面。
+\follow{L36}{证明一个截面垂直于公共棱后，二面角就能在这个截面中按普通平面角计算。}
+\returnmain
+
+\ground{F5-2}{正射影与垂直截面}{空间垂线确定以后，斜线和它在平面上的影子便落在同一个直角三角形中。}
+\flowstep{点与线段的正射影}
+从点 $P$ 向平面 $\alpha$ 作垂线，垂足 $H$ 称为 $P$ 在平面上的正射影。若 $A$ 在平面内且 $A\ne H$，则 $AH$ 是线段 $AP$ 的正射影，$\angle PAH$ 是直线 $AP$ 与平面所成的角。
+\fig{\begin{tikzpicture}[scale=.84]
+\draw[muted,fill=paper](-1.3,-.94)--(5.7,-.94)--(7.95,1.53)--(.95,1.53)--cycle;
+\node at(6.35,.7){$\alpha$};
+\draw[main](0,0)--(4,3)--(4,0);
+\draw[hot](0,0)--(4,0);\draw[muted](3.68,0)--(3.68,.32)--(4,.32);
+\draw[hot](.9,0)arc(0:36.87:.9);\node at(17:1.26){$\theta$};
+\pt{0,0}{below}{A}\pt{4,3}{above}{P}\pt{4,0}{below}{H}
+\end{tikzpicture}}
+若 $AP=5,PH=3$，由勾股定理得 $AH=4$。于是
+\[
+ \sin\theta=\frac{PH}{AP}=\frac35,\quad
+ \cos\theta=\frac{AH}{AP}=\frac45.
+\]
+\flowstep{球的截面}
+设球心为 $O$，半径为 $R$。作 $OH\perp\alpha$，设 $OH=d<R$。截面上任一点 $P$ 都满足
+\[
+ HP^2=OP^2-OH^2=R^2-d^2.
+\]
+反之，平面上离 $H$ 为 $\sqrt{R^2-d^2}$ 的点也都在球面上。因此截线是圆，截面圆心就是球心的正射影。球心到平面的距离越大，截面半径越小。
+\groundnote{同侧与异侧}
+若线段两端离平面分别为 $h_1,h_2$，同侧时垂直方向的位移大小为 $|h_1-h_2|$，异侧时为 $h_1+h_2$。先确定位置关系，才能应用勾股定理。
+\more{二面角的观察}
+将两半平面想成一本展开的书的两页。沿它们的公共棱取一点，在两个半平面里各作一条垂直于棱的射线，这两条射线所成的角叫作二面角的平面角。
+\fig{\begin{tikzpicture}[scale=.79]
+\draw[aux](-1.68,0)--(2.22,0);
+\draw[main,->](0,0)--(2.12,0);\draw[hot,->](0,0)--(118:2.12);
+\draw[muted](.66,0)arc(0:118:.66);\node at(57:1.05){$\varphi$};
+\node[dot]at(0,0){};
+\end{tikzpicture}}
+沿棱的方向观察，公共棱投影成图中的黑点。两半平面的指定方向决定了究竟取锐角还是钝角，也可能恰为直角。
+\follow{L38}{球心到截面的垂足就是截面圆心。已知几个截面半径时，可先用勾股定理反求球心位置。}
+\returnmain
+
+\lesson[基础]{34}{L34}{异面直线夹角与正射影}{同一条体对角线与不同平面的夹角，取决于它在各平面内的正射影。}
+\flowexample{在棱长为 $1$ 的正方体 $ABCD$-$A_1B_1C_1D_1$ 中，求 $AB_1$ 与 $BC_1$ 所成的角，以及 $AC_1$ 与底面所成角的正弦。}
+\fig{\begin{tikzpicture}[scale=.9]
+\cubeplot\draw[main](A)--(F)(B)--(G)(A)--(H);
+\draw[hot](A)--(G);\draw[aux](A)--(C)(F)--(H);
+\end{tikzpicture}}
+\flowstep{平移法}
+由 $BC_1\parallel AD_1$，可将两异面直线所成角转化为 $AB_1$ 与 $AD_1$ 所成角。三边 $AB_1,AD_1,B_1D_1$ 均为 $\sqrt2$，故所求角为 $60^\circ$。
+\flowstep{向量法}
+以 $A$ 为原点，取 $AB,AD,AA_1$ 的方向依次为三个坐标轴的正方向。两直线的方向向量分别为 $(1,0,1)$ 与 $(0,1,1)$，故
+\[
+ \cos\theta=\frac{|1\cdot0+0\cdot1+1\cdot1|}{\sqrt2\sqrt2}=\frac12.
+\]
+\flowstep{线面角}
+$C_1$ 在底面的正射影为 $C$，所以 $AC$ 为 $AC_1$ 的正射影。在直角三角形 $ACC_1$ 中，
+\[
+ \sin\angle C_1AC=\frac{CC_1}{AC_1}=\frac1{\sqrt3}.
+\]
+\aside{方向与绝对值}
+直线没有固定的正方向。若将一条直线的方向向量反向，数量积变号，直线夹角却不变。因此计算两直线夹角时通常取数量积的绝对值。
+\more{法向量的作用}
+设 $\bm v$ 为直线的方向向量，$\bm n$ 为平面的法向量。直线与平面所成的角 $\alpha$ 满足
+\[
+ \sin\alpha=
+ \frac{|\bm v\cdot\bm n|}{|\bm v||\bm n|}.
+\]
+这是因为垂直于平面的分量占向量长度的比例恰为该正弦值。
+\more{特殊方向}
+直线垂直于平面时，正射影退化为点，线面角为 $90^\circ$。平行于平面或在平面内时，按 $0^\circ$ 处理。
+\thread{体对角线}{$AC_1$ 与底面斜交，却与平面 $BDA_1$ 垂直。因此 $A$ 在截面上的正射影恰是交点 $H$。}
+\returnmain
+
+\extend{体对角线与正三角形截面}{不用空间坐标，证明 $AC_1$ 垂直于平面 $BDA_1$，并求 $AH:HC_1$。}
+\flowstep{垂直条件的建立}
+底面正方形中 $BD\perp AC$，又 $BD$ 与 $CC_1$ 的方向垂直，所以 $BD\perp$ 平面 $ACC_1A_1$，从而 $BD\perp AC_1$。
+在正方形 $ABB_1A_1$ 中，$BA_1\perp AB_1$。又 $B_1C_1$ 垂直于该正方形所在平面，故 $BA_1\perp B_1C_1$。于是 $BA_1$ 垂直于平面 $AB_1C_1$，也垂直于 $AC_1$。
+因 $BD,BA_1$ 相交于 $B$，故 $AC_1\perp$ 平面 $BDA_1$。
+\flowstep{确定垂足}
+令 $M=AC\cap BD$。在平面 $ACC_1A_1$ 内，$A_1M$ 与 $AC_1$ 相交于 $H$。由 $AC_1\perp A_1M$ 可知 $\angle AHM=90^\circ$，又 $\angle HAM=\angle CAC_1$，所以 $\triangle AHM\sim\triangle ACC_1$。
+\fig{\begin{tikzpicture}[scale=3.4]
+\draw[main](0,0)node[below left]{$A$}--(1.41421,0)node[below right]{$C$}--(1.41421,1)node[above right]{$C_1$}--(0,1)node[above left]{$A_1$}--cycle;
+\draw[hot](0,0)--(1.41421,1)(0,1)--(.707107,0)node[below]{$M$};
+\pt{.471405,.333333}{above}{H}
+\end{tikzpicture}}
+比较对应边有 $AH/AM=AC/AC_1$。由 $AM=AC/2$ 得
+\[
+ AH=\frac{AM\cdot AC}{AC_1}=\frac1{\sqrt3},\qquad AH:HC_1=1:2.
+\]
+\aside{垂足与中心}
+$AB=AD=AA_1$，在三个以 $AH$ 为直角边的直角三角形中应用勾股定理，得 $HB=HD=HA_1$。因此 $H$ 是等边三角形 $BDA_1$ 的外心，也是它的重心。
+\more{坐标法复核}
+体对角线上点的坐标为 $(t,t,t)$。截面上有 $x+y+z=1$，故 $t=1/3$，立即得到同样的分点比。
+\follow{D5.2}{求截面与底面的二面角时，仍用这张矩形截面图。公共棱是 $BD$，顶点应取在 $M$ 处。}
+\returnmain
+
+\practice
+\printprob{F5-1}
+\printprob{L33}
+\printprob{F5-2}
+\printprob{L34}
+\printprob{D5.1}
+\flowstop
+
+\topic{2}{点面距离与二面角}
+
+\lesson[专题]{35}{L35}{平面法向量与点面距离}{}
+\flowstep{从方向约束到平面方程}
+若 $\bm n=(a,b,c)\ne\bm0$ 垂直于平面内两个不共线向量，且 $P_0(x_0,y_0,z_0)$ 在平面内，则平面方程为
+\[
+ a(x-x_0)+b(y-y_0)+c(z-z_0)=0.
+\]
+写成 $ax+by+cz+d=0$。点 $Q(u,v,w)$ 到该平面的距离是 $\va{P_0Q}$ 在法向量方向上投影的绝对值，即
+\[
+ h=\frac{|au+bv+cw+d|}{\sqrt{a^2+b^2+c^2}}.
+\]
+\flowexample{设 $A(2,0,0),B(0,3,0),C(0,0,6)$，求原点 $O$ 到平面 $ABC$ 的距离及垂足。}
+三个点均满足 $x/2+y/3+z/6=1$ 且不共线，故平面方程为 $3x+2y+z=6$。由距离公式，$h=6/\sqrt{14}$。
+\fig{\begin{tikzpicture}[scale=.89]
+\coordinate(O)at(0,0);\coordinate(A)at(-2,-1.16);\coordinate(B)at(4,0);\coordinate(C)at(0,4);
+\draw[aux,->](O)--(-2.55,-1.48)node[left]{$x$};
+\draw[aux,->](O)--(4.72,0)node[right]{$y$};\draw[aux,->](O)--(0,4.8)node[above]{$z$};
+\fill[sea,opacity=.08](A)--(B)--(C)--cycle;\draw[main](A)node[below right]{$A$}--(B)node[below]{$B$}--(C)node[left]{$C$}--cycle;
+\node[below right] at(O){$O$};
+\end{tikzpicture}}
+过 $O$ 的垂线方向为 $(3,2,1)$。设垂足 $H=(3t,2t,t)$，代入平面得 $14t=6$，故 $H=(9/7,6/7,3/7)$。
+\aside{截距式的适用条件}
+若平面分别在三坐标轴上截得非零截距 $p,q,r$，则其方程为
+\[
+ \frac xp+\frac yq+\frac zr=1.
+\]
+过原点或平行于某一坐标轴的平面，不能直接采用这一形式。
+\more{体积法复核}
+四面体 $OABC$ 的体积为 $2\cdot3\cdot6/6=6$。由三边长平方 $13,40,45$，余弦定理得
+\[
+ \va{AB}\cdot\va{AC}=4.
+\]
+故 $S_{ABC}=\frac12\sqrt{13\cdot40-16}=3\sqrt{14}$，从而
+\[
+ h=\frac{3V}{S_{ABC}}
+ =\frac6{\sqrt{14}}.
+\]
+\more{距离与有向距离}
+去掉分子绝对值可保留点在平面哪一侧的信息。改变法向量方向时正负号互换。
+\follow{L37}{三直角四面体的斜面可用截距式表示。由原点到该平面的距离，能求出高与斜面面积。}
+\returnmain
+
+\lesson[专题]{36}{L36}{二面角的平面角与方向判定}{点面距离只关心垂直分量的大小。二面角却要分清公共棱两侧的射线方向。}
+\flowexample{正方体中，求二面角 $A$-$BD$-$C_1$ 的余弦值。}
+\fig{\begin{tikzpicture}[scale=.98]
+\cubeplot
+\coordinate(M)at($(B)!.5!(D)$);
+\fill[sea,opacity=.10](D)--(G)--(B)--cycle;
+\draw[main](B)--(G)--(D);\draw[aux](D)--(B)(A)--(C);
+\draw[hot](A)--(M)--(G);\node[below]at(M){$M$};
+\end{tikzpicture}}
+\flowstep{垂直截面法}
+设棱长为 $1$，$M$ 为 $BD$ 中点。因 $AC\perp BD$ 且 $CC_1\perp BD$，故 $BD\perp$ 平面 $ACC_1A_1$。于是 $\angle AMC_1$ 是指定二面角的平面角。
+\[
+ MC=\frac{\sqrt2}2,\qquad MC_1=\sqrt{\frac32}.
+\]
+射线 $MA,MC$ 反向，故
+\[
+ \cos\angle AMC_1=-\cos\angle CMC_1=-\frac1{\sqrt3}.
+\]
+\flowstep{法向量法的复核}
+取 $A$ 为原点，按 $AB,AD,AA_1$ 建轴。两平面方程分别为 $z=0$ 与 $x+y-z=1$。取法向量 $(0,0,1)$ 和 $(1,1,-1)$，余弦为 $-1/\sqrt3$，与截面法一致。
+\aside{法向量的二义性}
+第二个法向量若反向，余弦就变为正值。法向量计算可确定余弦的绝对值，正负须依据所指半平面判断。
+\more{截面中的两条射线}
+\fig{\begin{tikzpicture}[scale=.81]
+\draw[main](-2,0)node[left]{$A$}--(1.7,0)node[below]{$C$}--(1.7,2.4)node[above]{$C_1$};
+\draw[hot](0,0)node[below]{$M$}--(1.7,2.4);
+\draw[hot](54.7:.75)arc(54.7:180:.75);
+\end{tikzpicture}}
+$A,C$ 位于棱的两侧，两个平面角互补。题中用 $A$ 指定了左侧射线，故取钝角。
+\more{一般判定}
+可在两个半平面内分别选一点，向公共棱作正交投影，再取由垂足指向所选点的向量求夹角。
+\follow{post5}{已知三棱夹角求体积时，既要考虑投影的长度，也须保留各坐标分量的符号。}
+\returnmain
+
+\extend{同一条棱上的两个二面角}{沿用章首正方体。求二面角 $A$-$BD$-$A_1$ 与 $C$-$BD$-$A_1$ 的余弦值，并用其中一个角求点 $A$ 到平面 $BDA_1$ 的距离。}
+\flowstep{平面角的顶点}
+取 $M$ 为 $BD$ 中点。$BD$ 垂直于平面 $ACC_1A_1$，所以 $MA,MC,MA_1$ 都垂直于 $BD$。题中两个二面角的平面角依次是 $\angle AMA_1$ 与 $\angle CMA_1$。
+\fig{\begin{tikzpicture}[scale=3.86]
+\draw[muted](0,0)node[below]{$A$}--(1.41421,0)node[below]{$C$}--(1.41421,1)node[above]{$C_1$}--(0,1)node[above]{$A_1$}--cycle;
+\draw[main](0,1)--(.707107,0)node[below]{$M$};
+\draw[aux](0,0)--(.471405,.333333)node[above right]{$H$};
+\draw[hot](.487107,0)arc(180:125.264:.22);
+\draw[muted](1.025,0)arc(0:125.264:.317893);
+\node at(.392,.15){$\alpha$};\node at(.943,.371){$\beta$};
+\end{tikzpicture}}
+\flowstep{角与距离的换算}
+在直角三角形 $AMA_1$ 中，$AM=\sqrt2/2$，$AA_1=1$，$MA_1=\sqrt{3/2}$。因此
+\[
+ \cos\alpha=\frac{AM}{MA_1}=\frac1{\sqrt3},\qquad
+ \cos\beta=-\frac1{\sqrt3}.
+\]
+垂足 $H$ 在 $MA_1$ 上，故 $AH=AM\sin\alpha=(\sqrt2/2)\sqrt{2/3}=1/\sqrt3$，与前节相符。
+\flowstep{从平面截面到空间体积}
+三角形 $BDA_1$ 为边长 $\sqrt2$ 的等边三角形，面积为 $\sqrt3/2$。以它为底，四面体 $ABDA_1$ 的体积为 $(1/3)(\sqrt3/2)(1/\sqrt3)=1/6$。
+\aside{两个角的正弦相同}
+公共棱与斜面相同，底面内选择的半平面相反，两个二面角互补。用正弦求高时，两种选择给出同一个数。但求余弦时必须保留符号。
+\more{换底检验}
+若改用三角形 $ABD$ 为底，则 $AA_1$ 恰为高。底面积为 $1/2$，高为 $1$，体积仍为 $1/6$。同一四面体以不同的面为底，可以用来反求点面距离。
+\follow{L37}{把正方体相邻的三条棱分别改成任意正长度，用两次计算体积的方法就能得到斜面面积公式。}
+\returnmain
+
+\practice
+\printprob{R5.2}
+\printprob{L35}
+\printprob{D5.2}
+\printprob{L36}
+\flowstop
+
+\topic{3}{四面体与球}
+
+\lesson[提升]{37}{L37}{三直角四面体的面积与高}{}
+\flowstep{三条棱两两垂直的情形}
+四面体 $OABC$ 中，$OA,OB,OC$ 两两垂直，长依次为 $a,b,c$。记 $O$ 到平面 $ABC$ 的距离为 $h$。以三棱所在直线为坐标轴，平面方程为 $x/a+y/b+z/c=1$，于是
+\[
+ \boxed{\frac1{h^2}=\frac1{a^2}+\frac1{b^2}+\frac1{c^2}}.
+\]
+\flowstep{对面面积与三个直角面面积}
+设 $S=S_{ABC}$。用不同底面计算体积，
+\[
+ \frac13Sh=\frac16abc.
+\]
+两边平方，代入上式，得
+\[
+ \begin{aligned}
+ S^2&=\frac14(b^2c^2+c^2a^2+a^2b^2)\\
+ &=S_{OBC}^2+S_{OCA}^2+S_{OAB}^2.
+ \end{aligned}
+\]
+\flowexample{若 $a=3,b=4,c=12$，求斜面面积、高及内切球半径。}
+三个直角面面积为 $24,18,6$，故 $S=6\sqrt{26}$。体积 $V=24$，得 $h=12/\sqrt{26}$。
+
+连接内心与各顶点，分成四个同高的小棱锥。以 $r$ 表示内切球半径，则 $3V=r(S+24+18+6)$，故
+\[
+ r=\frac{12}{8+\sqrt{26}}.
+\]
+\aside{平面中的原型}
+直角三角形两直角边长为 $a,b$，斜边上的高为 $d$。由等面积关系，
+\[
+ d=\frac{ab}{\sqrt{a^2+b^2}}.
+\]
+故 $d^{-2}=a^{-2}+b^{-2}$。
+\fig{\begin{tikzpicture}[scale=.9]
+\draw[main](0,0)node[below]{$O$}--(3.6,0)node[right]{$B$}--(0,2.7)node[above]{$A$}--cycle;
+\draw[hot](0,0)--(1.296,1.728)node[above right]{$M$};
+\draw[muted](1.176,1.568)--(1.336,1.448)--(1.456,1.608);
+\end{tikzpicture}}
+\more{二次使用平面结论}
+先在 $OAB$ 内作 $OM\perp AB$，再在 $OMC$ 内作 $OH\perp MC$。因 $AB\perp$ 平面 $OMC$，得 $OH\perp AB$，故 $OH\perp$ 平面 $ABC$。
+
+再用一次倒数平方关系，得 $h^{-2}=d^{-2}+c^{-2}$。
+\follow{post5}{若三条棱不再两两垂直，先确定第三条棱在底面上的投影，再由勾股定理求出高。}
+\returnmain
+
+\lesson[专题]{38}{L38}{外接球的定位与补形}{确定高以后，四个顶点的等距关系还可以用来定位外接球的球心。}
+\flowstep{底面外心的法线}
+若球过不共线三点 $A,B,C$，球心在过 $\triangle ABC$ 外心且垂直于底面的直线上。再由球心到第四点与任一底面顶点等距，可确定其位置。
+\flowexample{四面体三组对棱分别相等，长度为 $\sqrt5,\sqrt{10},\sqrt{13}$。求外接球半径。}
+\fig{\begin{tikzpicture}[scale=.84]
+\cubeplot
+\draw[main](A)--(C)--(F)--cycle;
+\draw[hot,dashed](H)--(A)(H)--(C)(H)--(F);
+\node[dot,label=right:{$O$}]at($(A)!.5!(G)$){};
+\end{tikzpicture}}
+\captext{取长方体中互不相邻的四个顶点 $A,C,B_1,D_1$。}
+设长方体的三棱为 $u,v,w$。由各面上的对角线长，
+\[
+ u^2+v^2=5,\quad u^2+w^2=10,\quad v^2+w^2=13.
+\]
+解得 $u=1,v=2,w=3$。所取四点组成的四面体六棱均与题设相符，长方体中心到四点等距。因此
+\[
+ R=\tfrac12\sqrt{u^2+v^2+w^2}=\frac{\sqrt{14}}2.
+\]
+\aside{补形的存在条件}
+若三组对棱长为 $p,q,r$，解方程得到
+\[
+ u^2=\frac{p^2+q^2-r^2}{2}
+\]
+及其轮换式。三式均正才有非退化的长方体。此时四面体各面都是锐角三角形。
+\more{正四面体的特例}
+若 $p=q=r=a$，则外补正方体棱长为 $a/\sqrt2$，故
+\[
+ R=\frac{\sqrt6}4a.
+\]
+\more{三直角四面体}
+若三条相邻棱已两两垂直，可直接将其补成长方体。此时这三棱就是长方体的棱，区别于对棱相等时用面对角线表示四面体的棱。
+\thread{外接球}{正方体中心到 $A,B,D,A_1$ 的距离都为体对角线的一半。故外接球半径为 $\sqrt3/2$。}
+\returnmain
+
+\extend{同一四面体的三种球}{对章首截下的四面体 $ABDA_1$，分别求其内切球半径、外接球半径，以及能容纳整个四面体的最小球半径。}
+\flowstep{内切球}
+设球心在四面体内部，到四个面距离均为 $r$。连接球心和四个顶点，所得四个小棱锥的体积之和为原体积。三个直角面的面积各为 $1/2$，斜面面积为 $\sqrt3/2$，所以
+\[
+ \frac16=\frac r3\left(\frac32+\frac{\sqrt3}2\right),
+ \qquad r=\frac1{3+\sqrt3}.
+\]
+取球心 $(r,r,r)$，到斜面的距离为 $(1-3r)/\sqrt3=r$，所以这样的球确实存在。
+\flowstep{外接球}
+正方体中心到四个顶点等距，外接球半径为体对角线的一半 $R=\sqrt3/2$。
+\flowstep{最小包围球}
+任何容纳 $B,D,A_1$ 的球，用平面 $BDA_1$ 截它，截得的圆盘必须包含这三个点。等边三角形的最小包围圆半径为从中心到顶点的距离
+\[
+ HB=\sqrt{AB^2-AH^2}=\sqrt{2/3}.
+\]
+球半径不小于截面半径，故至少为 $\sqrt{2/3}$。反之，以 $H$ 为球心、$HB$ 为半径的球也包含 $A$，因为 $AH=1/\sqrt3<HB$。四个顶点都在球内或球面上，整个四面体也在球内，所求最小半径为 $\sqrt{2/3}$。
+\aside{三个点提出的下界}
+若圆盘圆心为 $Q$，利用等边三角形的重心 $H$，有
+\[
+ \begin{aligned}
+ &QB^2+QD^2+QA_1^2\\
+ &=3QH^2+3HB^2.
+ \end{aligned}
+\]
+三个距离平方的最大值至少等于它们的平均数，所以圆盘半径至少为 $HB$。当 $Q=H$ 时恰好达到。
+\more{最小球与外接球}
+外接球必须让每个顶点落在球面上。最小包围球允许部分顶点落在内部。章首所求的最小半径正是由这种情形给出的。
+\follow{D5.4}{求几何量的最值时，先写清“恰好接触”还是“允许放入”。固定高度的内接圆柱也有一个最大允许半径。}
+\returnmain
+
+\topicpart{拓展}{sixEdges}{三组对棱乘积与外接球半径}{}
+前例根据等距关系找出球心。若只知道四面体的六条棱长，能否绕开球心坐标，直接把外接球半径与体积联系起来？
+
+设四面体 $OABC$ 的体积为 $V$，外接球半径为 $R$。将三组对棱分别相乘，记
+\[
+ u=OA\cdot BC,\quad v=OB\cdot CA,\quad w=OC\cdot AB.
+\]
+这三个数恰好可以作为一个三角形的三边长，且这个三角形的面积等于 $6RV$。关键是找到这个三角形。
+
+\flowstep{沿三条射线取倒数}
+记 $OA=a,\ OB=b,\ OC=c$。在射线 $OA,OB,OC$ 上分别取点 $A',B',C'$，使得
+\[
+ OA'=\frac1a,\quad OB'=\frac1b,\quad OC'=\frac1c.
+\]
+比较 $\triangle OB'C'$ 与 $\triangle OCB$。夹角相同，且
+\[
+ \frac{OB'}{OC}=\frac{OC'}{OB}=\frac1{bc}.
+\]
+因此两三角形相似，$B'C'=BC/(bc)=u/(abc)$。同理可得
+\[
+ C'A'=\frac{v}{abc},\qquad A'B'=\frac{w}{abc}.
+\]
+于是将 $\triangle A'B'C'$ 放大或缩小到原来的 $abc$ 倍，就得到所求三角形。
+\fig{\begin{tikzpicture}[scale=1.32]
+\coordinate(O)at(0,0);\coordinate(B)at(2.5,0);\coordinate(C)at(1.04,2.08);
+\coordinate(Bp)at(1.2,0);\coordinate(Cp)at(.576923,1.153846);
+\draw[main](O)--(B)--(C)--cycle;
+\draw[hot](Bp)--(Cp);
+\pt{O}{below}{O}\pt{B}{below}{B}\pt{C}{above}{C}
+\pt{Bp}{below}{B'}\pt{Cp}{left}{C'}
+\begin{scope}[xshift=4.03cm]
+\coordinate(O)at(0,0);\coordinate(S)at(1.3,0);\coordinate(A)at(1.664,1.248);
+\coordinate(K)at(.78,0);\coordinate(E)at(.78,.585);
+\draw[main](S)circle(1.3);
+\draw[muted](O)--(A)--(S)--cycle;\draw[aux](O)--(-.2,0)(S)--(2.94,0);
+\draw[hot](.78,-1.09)--(.78,1.07);
+\draw[muted](.78,.14)--(.92,.14)--(.92,0);
+\pt{O}{below left}{O}\pt{S}{below}{S}\pt{A}{above}{A}\pt{K}{below left}{K}\pt{E}{left}{A'}
+\end{scope}
+\end{tikzpicture}}
+\captext{左图在平面 $OBC$ 内比较相似三角形。右图是过球心 $S$、$O$、$A$ 的截面示意图。}
+\aside{构造的线索}
+目标中 $BC$ 要乘 $a$，而相似三角形更容易给出 $BC$ 除以两边长 $b,c$ 的形式。先把三个目标同时除以 $abc$，缺少的那一条棱就消掉了。
+\more{长度单位}
+先选定长度单位，所有字母都表示在这一单位下的数值。也可以约定 $OA\cdot OA'=r^2$，其余两对点同样处理。证明中多出的 $r$ 最终会消去。图中为了看清点的位置，采用了不同的比例。
+\more{不等式的来源}
+既然 $u,v,w$ 确实能组成三角形，就有
+\[
+ OA\cdot BC < OB\cdot CA
+   +OC\cdot AB .
+\]
+若四个点共面且共圆，平面内会出现取等的情形。这正好联系到第 \ref*{L31} 节的托勒密定理。
+\returnmain
+
+\topicpart{证明}{edgeArea}{倒数变换下的平面与体积}{}
+\flowstep{底面的高度}
+设 $S$ 为外接球球心，$X$ 是 $A,B,C$ 中任一点。由 $SX=SO$ 得
+\[
+ \lvert\va{OX}-\va{OS}\rvert^2=\lvert\va{OS}\rvert^2,
+ \qquad 2\va{OS}\cdot\va{OX}=OX^2.
+\]
+又 $\va{OX'}=\va{OX}/OX^2$，故 $\va{OS}\cdot\va{OX'}=1/2$。这说明 $A',B',C'$ 向直线 $OS$ 的正射影为同一个点 $K$，且 $OK=1/(2R)$。因此平面 $A'B'C'$ 垂直于 $OS$，到 $O$ 的距离为 $1/(2R)$。
+\flowstep{两种体积算法}
+一个顶点沿着从 $O$ 引出的棱移动时，以其余三点所在的面为底，高与这条棱的长度成正比。将 $A,B,C$ 依次移到 $A',B',C'$，体积依次乘上 $1/a^2,1/b^2,1/c^2$。所以
+\[
+ \frac{V}{a^2b^2c^2}
+  =\frac13 S_{A'B'C'}\cdot\frac1{2R}.
+\]
+将底面三角形按长度比 $abc$ 缩放，面积便乘以 $a^2b^2c^2$。所求的面积就是 $6RV$。
+
+\flowstep{用六条棱长表示}
+令 $s=(u+v+w)/2$。由海伦公式，
+\[
+ \boxed{6RV=\sqrt{s(s-u)(s-v)(s-w)}}.
+\]
+\flowexample{正四面体的棱长为 $l$。此时 $u=v=w=l^2$，辅助三角形的面积为 $\sqrt3\,l^4/4$。由 $V=\sqrt2\,l^3/12$，解得 $R=\sqrt6\,l/4$，与补成长方体所得结果一致。}
+\aside{共面条件的判断}
+若 $X'$ 在上述平面内，且 $X'$ 不等于 $O$，沿原射线再作一次倒数变换，就回到过 $O$ 的球面。于是一个过原点的球面去掉原点后，恰好对应一个平面。这种变换称为反演。
+\more{海伦公式的推导}
+设三边为 $u,v,w$，$w$ 的对角为 $\theta$，面积为 $T$。由余弦定理，
+\[
+\begin{aligned}
+16T^2&=4u^2v^2\sin^2\theta\\
+ &=4u^2v^2\\[-2pt]
+ &\quad-(u^2+v^2-w^2)^2.
+\end{aligned}
+\]
+平方差分解得到
+\[
+ [(u+v)^2-w^2]
+\]
+与
+\[
+ [w^2-(u-v)^2]
+\]
+的乘积。再分别分解为两个一次因式，得到 $16s(s-u)(s-v)(s-w)$。
+\follow{post5}{若题设还给出共点的三条棱与夹角，先求体积，再利用三组对棱乘积便可求外接球半径。}
+\returnmain
+
+\practice
+\printprob{R5.3}
+\printprob{L38}
+\printprob{L37}
+\printprob{D5.3}
+\flowstop
+
+\topic{4}{展开图与相似截面}
+
+\lesson[专题]{39}{L39}{圆柱侧面展开与最短路径}{前面利用一个平面截取空间图形。若路径只能留在侧面上，则可沿母线剪开，完整保留曲面上的长度。}
+\flowexample{圆柱的底面半径为 $2$，高为 $3\pi$。点 $A,B$ 位于同一母线的下、上端。求从 $A$ 沿侧面绕轴恰好一周到达 $B$ 的最短路径长。}
+\flowstep{侧面的等距展开}
+沿母线剪开，侧面展为长 $4\pi$、宽 $3\pi$ 的矩形。绕行一周意味着起点和终点在展开图上相距一个完整周长的水平位移。
+\fig{\begin{tikzpicture}[scale=.82]
+\draw[main](0,0)ellipse(1.25 and .41);
+\draw[main](-1.25,0)--(-1.25,4.5)(1.25,0)--(1.25,4.5);
+\draw[main](0,4.5)ellipse(1.25 and .41);
+\draw[hot,domain=0:180,samples=65]plot({-1.25*cos(\x)},{.0125*\x-.41*sin(\x)});
+\draw[hot,dashed,domain=180:360,samples=65]plot({-1.25*cos(\x)},{.0125*\x-.41*sin(\x)});
+\pt{-1.25,0}{left}{A}\pt{-1.25,4.5}{left}{B}
+\draw[axis](1.8,2.25)--(3,2.25);
+\draw[main](3.6,0)rectangle(9.6,4.5);
+\draw[hot](3.6,0)node[below left]{$A$}--(9.6,4.5)node[above right]{$B'$};
+\node[above]at(6.6,4.5){$4\pi$};\node[right]at(9.6,2.25){$3\pi$};
+\node[above left]at(3.6,4.5){$B$};\node[below right]at(9.6,0){$A'$};
+\end{tikzpicture}}
+\flowstep{长度的下界与实现}
+展开不改变曲线长度。平面内连接 $A$ 与 $B'$ 的任意路径长度不小于 $AB'$。矩形对角线完全落在展开区域内，卷回后恰绕一周，故
+\[
+ L_{\min}=\sqrt{(4\pi)^2+(3\pi)^2}=5\pi.
+\]
+\flowstep{多周情形}
+若绕行 $k$ 周，将 $k$ 个矩形横向拼接。最短长度为 $\sqrt{(4k\pi)^2+(3\pi)^2}$，其中 $k$ 为正整数。
+\aside{端点的多个副本}
+$B$ 与 $B'$ 卷回后是同一点。连接 $AB$ 只经过一条母线，并未绕行。选择不同的终点副本实际上编码了绕行次数。
+\more{不指定绕行次数}
+若两端点所在母线的较小圆心角为 $\theta\in[0,\pi]$，半径为 $r$，高差为 $h$，则沿侧面的最短路径为
+\[
+ \sqrt{r^2\theta^2+h^2}.
+\]
+当 $\theta=\pi$ 时，两个方向的绕行长度相等。
+\more{空间直线的限制}
+两点间的空间线段可能穿过圆柱内部。题设若限定沿表面运动，须先验证所取路径确实位于允许区域内。
+\follow{D5.4}{圆柱内接于圆锥时，半径与高度满足一次关系。由此可计算绕行一周的最短路径。}
+\returnmain
+
+\lesson[提升]{40}{L40}{相似截面与内接圆柱的体积}{圆柱侧面展开后，高是矩形的一条边。若圆柱内接于锥体，高与底面半径还要满足相似条件。}
+\flowexample{正四棱锥底面边长为 $6$，高为 $9$。圆柱下底面位于棱锥底面内，轴与棱锥的高重合。求内接圆柱体积的最大值。}
+设柱高为 $h$，半径为 $r$。过圆柱轴且垂直于底面一边的竖直截面如下。
+\fig{\begin{tikzpicture}[x=.98cm,y=.51cm]
+\fill[pale](-2,0)rectangle(2,3);
+\draw[main](-3,0)--(0,9)--(3,0)--cycle;
+\draw[hot](-2,0)rectangle(2,3);
+\draw[aux](0,9)--(0,0);
+\draw[<->](-3.56,0)--(-3.56,9)node[midway,left]{$9$};
+\draw[light](2.14,3)--(3.45,3)(3.15,0)--(3.45,0);\draw[<->](3.33,0)--(3.33,3)node[midway,right]{$h$};
+\draw[<->](0,1.5)--(2,1.5)node[midway,above]{$r$};
+\draw[<->](-3,-.63)--(3,-.63)node[midway,below]{$6$};
+\end{tikzpicture}}
+\flowstep{最大半径的确定}
+由相似三角形，$r\le3(1-h/9)$。柱高固定时体积随半径增大，故最优时 $3r+h=9$。
+\flowstep{等和配项}
+体积 $V=\pi r^2h$，根据 $r$ 出现两次，把 $3r$ 均分成两项。由三元基本不等式，
+\[
+ \frac94r^2h=\frac{3r}2\cdot\frac{3r}2\cdot h
+ \le\left(\frac{3r/2+3r/2+h}3\right)^3=27.
+\]
+取等时 $h=3,r=2$，故 $V_{\max}=12\pi$。
+\aside{截面方向的选择}
+若截面通过底面正方形的对角线，得到的是正方形外接圆半径。圆柱上底需放入正方形内，起限制作用的是中心到各边的距离。
+\more{无量纲化}
+若棱锥高为 $H$，底面内切圆半径为 $R$，令 $t=h/H$。相应体积的上界为
+\[
+ \pi R^2H\,t(1-t)^2.
+\]
+由
+\[
+ t+\frac{1-t}2+\frac{1-t}2=1
+\]
+可知最大值在 $t=1/3$ 时取得，与具体的 $R,H$ 无关。
+\more{体积比}
+同轴圆锥中也有相同的半径关系。最大圆柱体积为圆锥体积的 $4/9$，正四棱锥中的比值则为 $\pi/9$。
+\follow{D5.4}{在同一个锥体里，侧面积和体积的配项数不同，达到最大值的圆柱高度也不同。}
+\returnmain
+
+\topicpart{探究}{tetraCylinder}{正四面体中的最大圆柱}{}
+正四棱锥的底面换成正三角形以后，圆柱最合适的高度比例不变。真正要重新计算的是底面的内切圆半径。
+\flowexample{在棱长为 $9$ 的正四面体 $P$-$ABC$ 内放入圆柱，使其下底面落在 $\triangle ABC$ 内。求最大体积及此时的底面半径与高。}
+\flowstep{两个不同的半径}
+设 $O$ 为正三角形 $ABC$ 的中心，$M$ 为 $BC$ 中点，则
+\[
+ OA=3\sqrt3,\qquad OM=\frac{3\sqrt3}2,\qquad
+ PO=\sqrt{PA^2-OA^2}=3\sqrt6.
+\]
+求四面体的高用 $OA$，求圆柱的半径用 $OM$。设柱高为 $h$。与底面平行的上截面是相似的正三角形，其中能容纳的最大圆是其内切圆。因此
+\[
+ r\le\frac{3\sqrt3}2\left(1-\frac{h}{3\sqrt6}\right),
+ \qquad 2\sqrt2\,r+h\le3\sqrt6 .
+\]
+\fig{\begin{tikzpicture}[scale=1.05]
+\coordinate(A)at(0,2.12);\coordinate(B)at(-1.836,-1.06);\coordinate(C)at(1.836,-1.06);
+\draw[main](A)--(B)--(C)--cycle;
+\draw[muted](0,0)circle(1.06);
+\draw[hot](0,0)circle(.706667);
+\draw[aux](0,1.41333)--(-1.224,-.70667)--(1.224,-.70667)--cycle;
+\draw[muted](A)--(0,-1.06);
+\pt{0,0}{right}{O}\pt{0,-1.06}{below}{M}
+\pt{A}{above}{A}\pt{B}{left}{B}\pt{C}{right}{C}
+\begin{scope}[xshift=5.4cm]
+\draw[main](-2.12,-1.06)--(0,1.93813)--(1.06,-1.06)--cycle;
+\draw[aux](0,1.93813)--(0,-1.06);
+\draw[hot](-.706667,-1.06)rectangle(.706667,-.060623);
+\pt{-2.12,-1.06}{left}{A}\pt{1.06,-1.06}{right}{M}\pt{0,-1.06}{below}{O}
+\pt{0,1.93813}{above}{P}
+\draw[<->,muted](1.64,-1.06)--(1.64,-.06062)node[midway,right]{$h$};
+\end{scope}
+\end{tikzpicture}}
+\captext{左图是底面及上截面的正射影，右图为平面 $PAM$ 内的截面。}
+\flowstep{等和配项}
+\[
+ 2r^2h=(\sqrt2\,r)(\sqrt2\,r)h
+ \le\left(\frac{2\sqrt2\,r+h}3\right)^3\le6\sqrt6 .
+\]
+取 $h=\sqrt6,r=\sqrt3$ 时，圆柱的轴与 $PO$ 重合，两次等号同时成立，所以最大体积为 $\boxed{3\sqrt6\,\pi}$。
+\aside{不必预设同轴}
+上底面必须放入对应高度的正三角形。三角形内任意一点到三边的距离之和等于其高，可由三个小三角形面积相加得到。因此三段距离的最小值至多是高的三分之一，恰在中心取等。圆柱移动到别处不会更大。
+\more{统一的比例}
+若正棱锥的高为 $H$，底面内切圆半径为 $R$，则
+\[
+ h=H/3,\quad r=2R/3
+\]
+给出体积最大的位置。底面是正方形或正三角形，只影响 $R$ 的求法。
+\more{截面方向}
+平面 $PAM$ 中，截出的三角形左右不对称。圆柱矩形右上角抵住 $PM$，左上角仍有空隙。这不妨碍上底圆与上截面的三条边都相切。
+\follow{sliceVolume}{逐层比较截面的大小，还能把一类曲面围成的旋转体与圆柱联系起来。}
+\returnmain
+
+\extend{同一圆锥中的两类最优圆柱}{在底面半径为 $R$、高为 $H$ 的圆锥内放置同轴圆柱，底面共面。侧面积最大的圆柱和体积最大的圆柱是否相同？在这两种圆柱上，沿侧面绕行一周的最短路径各是多少？}
+\flowstep{相同的几何约束}
+记圆柱高为 $h$，底面半径为 $r$。两项目标在 $h$ 固定时都随 $r$ 增大，故最优时可令 $r=R(1-h/H)$。写 $t=h/H$，有 $0<t<1$。
+\flowstep{不同的取等条件}
+展开侧面得到矩形，宽为 $2\pi r$，高为 $h$。由两项之和固定，
+\[
+ S_{\text{侧}}=2\pi RHt(1-t)\le\frac{\pi RH}{2}.
+\]
+等号在 $t=1/2$ 时成立。体积则为
+\[
+ V=\pi R^2H t(1-t)^2\le\frac4{27}\pi R^2H,
+\]
+等号在 $t=1/3$ 时成立。一个目标中半径只出现一次，另一个出现两次，最优高度随之改变。
+\flowstep{展开后的路径}
+设起点和终点是同一条母线的下、上端点。在侧面上绕一周，最短路程恰为展开矩形的对角线。代入两组半径和高度，
+\[
+ L_{\text{侧}}=\sqrt{\pi^2 R^2+H^2/4},\qquad
+ L_{\text{体}}=\frac13\sqrt{16\pi^2R^2+H^2}.
+\]
+\aside{长度的比较}
+若进一步比较这两条最短路径的大小，则
+\[
+ L_{\text{体}}^2-L_{\text{侧}}^2
+ =\frac{28\pi^2R^2-5H^2}{36}.
+\]
+因此两者的大小还取决于圆锥的高与底面半径之比。体积较大的圆柱并不总有更长的绕行路径。
+\more{一般方法}
+涉及柱、锥组合时，轴截面给出长度约束，展开图给出侧面积和路径。两种平面图解决的是不同环节，不能用展开图上的长度替代空间直线段。
+\follow{L75}{写出 $t(1-t)^2$ 后，也能用导数考察它在 $(0,1)$ 的增减，独立验证 $t=1/3$ 的取等条件。}
+\returnmain
+
+\topicpart{拓展}{sliceVolume}{等高处的截面积与旋转体体积}{}
+把一个立体沿某个方向切成许多很薄的层。若两个等高立体在每个相同高度处的平行截面面积都相等，它们的体积相等。这一结论叫作\areaPrinciple{}。它允许把难以直接计算体积的立体与圆柱、圆锥等熟悉的立体相比较。
+\flowexample{平面区域由双曲线 $x^2/4-y^2=1$ 的右支、它的一条渐近线 $x=2y$ 及直线 $y=0,y=2$ 围成。将该区域绕 $y$ 轴旋转一周，求旋转体体积。}
+\flowstep{固定高度的截面}
+双曲线右支可写成 $x=2\sqrt{1+y^2}$，渐近线是曲线不断接近的一条直线。固定 $y=t$，$0\le t\le2$。区域在这条水平线上的部分为
+\[
+ 2t\le x\le2\sqrt{1+t^2}.
+\]
+将这条线段绕纵轴旋转，就得到一个圆环。$t=0$ 时，圆环退化为圆面。
+\fig{\begin{tikzpicture}[scale=1.22]
+\axes{-.27}{4.96}{-.24}{2.59}
+\fill[pale](0,0)--(4,2)--(4.472136,2)--plot[domain=2:0,samples=65]({2*sqrt(1+(\x)^2)},\x)--cycle;
+\draw[main,domain=0:2.27,samples=72]plot({2*sqrt(1+(\x)^2)},\x);
+\draw[muted](0,0)--(4.48,2.24);
+\draw[aux](0,2)node[left]{$2$}--(4,2);
+\draw[muted](4,2)--(4.472136,2);
+\draw[aux](0,.75)node[left]{$t$}--(1.5,.75);
+\draw[hot](1.5,.75)--(2.5,.75);
+\begin{scope}[xshift=7.83cm,yshift=1.25cm,scale=.54]
+\fill[even odd rule,pale](0,0)circle(2.5)(0,0)circle(1.5);
+\draw[main](0,0)circle(2.5);\draw[muted](0,0)circle(1.5);
+\draw[aux](0,0)--(1.5,0);\draw[hot](1.5,0)--(2.5,0);
+\pt{0,0}{below}{O}
+\end{scope}
+\end{tikzpicture}}
+\captext{左图的水平线段绕轴旋转后扫出右图的圆环。图中取 $t=3/4$。}
+\flowstep{与圆柱比较}
+圆环的面积为
+\[
+ S(t)=\pi\left[4(1+t^2)-4t^2\right]=4\pi.
+\]
+这个面积与高度无关。将旋转体与半径为 $2$、高为 $2$ 的圆柱放在同一水平面上，两者任意等高截面的面积都相同。由\areaPrinciple{}，所求体积为 $\boxed{8\pi}$。
+\aside{两个不同的量}
+圆环越来越窄，面积为什么不变？把宽度有理化，得
+\[
+ R-r=\frac4{R+r}.
+\]
+圆环越向外移，半径和越大，宽度恰按相反的比例缩小，所以
+\[
+ \pi(R-r)(R+r)=4\pi .
+\]
+\more{渐近线的含义}
+在 $y>0$ 时，曲线上点与直线上同高点的横坐标之差为
+\[
+ \frac{2}{\sqrt{1+y^2}+y}.
+\]
+当 $y$ 增大时，它趋于 $0$。这说明直线 $x=2y$ 为什么会出现在这道题中。
+\more{参数的推广}
+换成 $x^2/a^2-y^2/b^2=1$ 与直线 $x=ay/b$，仍有 $R^2-r^2=a^2$。若高度为 $H$，体积为 $\pi a^2H$，与 $b$ 无关。
+\follow{L51}{认识双曲线的标准方程以后，可以由两个平方项之差直接求出渐近线。}
+\returnmain
+
+\topicpart{探究}{sphereRing}{球体钻孔后的体积}{}
+若圆环的面积随高度改变，还可以寻找一个在各个高度处都与它等面积的简单立体。
+\flowexample{沿球的一条直径钻一个圆柱形通孔，剩余部分的高为 $6$。能否只凭这个条件求出剩余部分的体积？}
+\flowstep{把已知的高度写进截面面积}
+设球半径为 $R$，孔半径为 $r$，剩余部分的半高为 $a=3$。在过孔轴的截面内，孔壁与球面相交处到球心的距离为 $R$，故 $R^2-r^2=a^2$。
+\fig{\begin{tikzpicture}[scale=1.12]
+\def\tt{.88}
+\pgfmathsetmacro{\xx}{sqrt(4-\tt*\tt)}
+\pgfmathsetmacro{\yy}{sqrt(2.56-\tt*\tt)}
+\fill[pale](1.2,-1.6)arc(-53.130102:53.130102:2)--cycle;
+\fill[pale](-1.2,1.6)arc(126.869898:233.130102:2)--cycle;
+\draw[aux](0,0)circle(2);
+\draw[main](1.2,-1.6)arc(-53.130102:53.130102:2)--cycle;
+\draw[main](-1.2,1.6)arc(126.869898:233.130102:2)--cycle;
+\draw[muted](0,0)--node[below left,pos=.35]{$R$}(-1.2,1.6)--node[below,pos=.60]{$r$}(0,1.6)--node[right,pos=.25]{$a$}(0,0);
+\draw[light](0,-1.9)--(0,0)(0,1.6)--(0,2.13);
+\draw[light](-2.12,0)--(2.14,0);
+\node[below right]at(0,0){$O$};
+\draw[aux](-2.07,\tt)--(6.87,\tt);
+\draw[hot](-\xx,\tt)--(-1.2,\tt)(1.2,\tt)--(\xx,\tt);
+\draw[muted,<->](2.4,0)--node[right]{$t$}(2.4,\tt);
+\draw[light](2.1,0)--(6.9,0);
+\begin{scope}[shift={(5,0)}]
+\draw[main](0,0)circle(1.6);
+\draw[light](0,-1.76)--(0,1.8);
+\draw[muted](0,0)--node[below right]{$a$}(-1.05,-1.20727);
+\draw[hot](-\yy,\tt)--(\yy,\tt);
+\node[below right]at(0,0){$O'$};
+\end{scope}
+\end{tikzpicture}}
+\captext{两立体的轴截面。左侧两段绕轴扫成圆环，右侧一段绕轴扫成圆面。}
+\flowstep{消去两个未知半径}
+距球心所在水平面 $t$ 处，圆环的外半径为 $\sqrt{R^2-t^2}$，内半径为 $r$。只要 $0\le t\le a$，就有
+\[
+ S(t)=\pi(R^2-t^2-r^2)=\pi(a^2-t^2).
+\]
+右式恰好是半径为 $a$ 的球在同样高度处的截面积。两立体的高度也相同，所以剩余部分的体积为
+\[
+ V=\frac43\pi a^3=\boxed{36\pi}.
+\]
+\aside{球的体积公式}
+把半径为 $a$ 的上半球与一个半径、高均为 $a$ 的圆柱放在同一平面上。从圆柱中挖去一个圆锥，圆锥顶点在下底面中心，底面是圆柱的上底面。
+\more{一个截面，两种形状}
+在高 $t$ 处，半球的截面半径为 $\sqrt{a^2-t^2}$。圆柱中挖去的圆锥截面半径由相似可知等于 $t$，故所余圆环面积也是
+\[
+ \pi a^2-\pi t^2.
+\]
+比较体积即得
+\[
+ \begin{aligned}
+ V_{\text{半球}}&=\pi a^3-\frac13\pi a^3\\
+ &=\frac23\pi a^3 .
+ \end{aligned}
+\]
+\more{改变球半径}
+固定剩余高度，让原球逐渐变大。虽然孔半径也增大，任意一个固定高度处的圆环面积却保持不变。若已知的只是孔半径，结论还成立吗？此时 $R^2-r^2$ 仍可变化，体积不能唯一确定。
+\returnmain
+
+\practice
+\printprob{R5.4}
+\printprob{L39}
+\printprob{D5.4}
+\printprob{L40}
+\flowstop
+
+\pre{空间截面与球心位置}
+\task{01\enspace 正射影}{一条线段长为 $10$，两端点到同一平面的距离为 $2,8$。求线段在平面上的正射影长度。}
+\task{02\enspace 截面半径}{一个球的两个平行截面半径分别为 $2\sqrt6$ 和 $3$，截面距离为 $3$。求球的半径。}
+\task{03\enspace 球心连线}{棱长为 $1$ 的正方体内有两个外切球，分别与一对相对顶点处的三个面相切，求两球半径之和。}
+\fig{\begin{tikzpicture}[scale=.72]
+\draw[main](0,0)circle(2.5);
+\draw[hot](-2.449,-.5)--(2.449,-.5)node[right]{$2\sqrt6$};
+\draw[hot](-1.5,-2)--(1.5,-2)node[right=3pt]{$3$};
+\draw[aux](0,0)node[above]{$O$}--(0,-2);
+\draw[<->](-.48,-.5)--(-.48,-2)node[midway,left]{$3$};
+\begin{scope}[xshift=8cm]
+\draw[muted](0,-2)rectangle(5.657,2);
+\draw[aux](0,-2)--(5.657,2);
+\draw[main](1.414214,-1)circle(1);\draw[main](3.4848,.4641)circle(1.5359);
+\end{scope}
+\end{tikzpicture}}
+\captext{左图为球的轴截面，右图为沿正方体一条体对角线所作的对角截面。}
+\splitans
+\explain{01}{若两端同侧，法向位移为 $8-2=6$，投影长为 $\sqrt{100-36}=8$。若异侧，法向位移为 $10$，投影长为 $0$。}{点面距离不含方向。异侧时两端的距离相加，正射影可能退化为一个点。}
+\explain{02}{以大截面为坐标零点，向小截面方向为正，球心坐标为 $z$。由 $z^2+24=(z-3)^2+9$ 得 $z=-1$，所以 $R=5$。}{使用有向坐标可同时涵盖同侧和异侧，计算后再判断位置。}
+\explain{03}{设半径和为 $s$。两个球心都在体对角线上，各自距相应顶点为半径的 $\sqrt3$ 倍。由外切得 $\sqrt3s+s=\sqrt3$，故 $s=(3-\sqrt3)/2$。}{对角截面的长宽比为 $\sqrt2:1$。球心距按体对角线计算。}
+
+\post{四面体的体积与夹角}{三条共点棱及其夹角所确定的体积公式。}
+\eg{在四面体 $OABC$ 中，$OA=a,OB=b,OC=c$。记 $\angle BOC=\alpha$，$\angle COA=\beta$，$\angle AOB=\gamma$，用已知量表示体积。}
+\step{平面投影的坐标}
+取 $O$ 为原点，$OA$ 沿 $x$ 轴，$B$ 在 $xy$ 平面内且纵坐标为正，即 $B=(b\cos\gamma,b\sin\gamma,0)$。设 $C=(u,v,h)$，令 $h>0$。由数量积，
+\[
+ u=c\cos\beta,\quad
+ u\cos\gamma+v\sin\gamma=c\cos\alpha.
+\]
+故 $v=c(\cos\alpha-\cos\beta\cos\gamma)/\sin\gamma$。
+\step{高度与体积}
+由 $h^2=c^2-u^2-v^2$，同乘 $\sin^2\gamma$ 并展开，得
+\[
+ \begin{aligned}
+ h^2\sin^2\gamma&=c^2D,\\
+ D&=1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma\\
+ &\quad+2\cos\alpha\cos\beta\cos\gamma.
+ \end{aligned}
+\]
+代入 $V=ab\sin\gamma\cdot h/6$，得
+\[
+ \boxed{V=\frac{abc}{6}\sqrt D}.
+\]
+当三个夹角均为 $60^\circ$ 时，$D=1-3/4+1/4=1/2$，故 $V=abc/(6\sqrt2)$。
+\insight{可实现性}
+选取三个角时，分别满足 $0<\alpha,\beta,\gamma<\pi$ 仍不够。还须保证 $D>0$。由上述建系过程可见，这一条件正是存在实数高度 $h>0$ 的要求。
+\more{退化的几何意义}
+若三个夹角均为 $120^\circ$，则 $D=0$。三条射线可以在同一平面内等角分布，但无法构成非退化四面体。
+\more{特例复核}
+三棱两两垂直时，$D=1$，得 $V=abc/6$。
+
+若三棱长均为 $a$ 且夹角均为 $60^\circ$，四面体为正四面体，体积为 $\sqrt2a^3/12$。
+\finish{当 $\alpha=\beta=90^\circ$ 时，用初等几何说明所得公式。}{$OC$ 垂直于平面 $OAB$，底面积为 $ab\sin\gamma/2$，高为 $c$。故 $V=abc\sin\gamma/6$，与 $D=1-\cos^2\gamma$ 相符。}

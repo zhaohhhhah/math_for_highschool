@@ -1,0 +1,59 @@
+% 本册只收一节。册外的内容标明正册节号，册内的互见使用本册页码。
+\clearpage
+\newcommand{\otherpart}[2]{\expandafter\gdef\csname bookpart#1\endcsname{#2}}
+\otherpart{L20}{第 3.2 节}
+\otherpart{F8-3}{第 8.2 节}
+\otherpart{L61}{第 8.3 节}
+\otherpart{post8}{第 8 章综合应用}
+\otherpart{L67}{第 9.2 节}
+\otherpart{F9-3}{第 9.2 节}
+\otherpart{L69}{第 9.3 节}
+\expandafter\def\csname r@L61\endcsname{{8.3}{}{}{}{}}
+\renewcommand{\sectlink}[1]{正册\csname bookpart#1\endcsname}
+\NewCommandCopy{\samepart}{\follow}
+\renewcommand{\follow}[3][后续应用]{%
+\ifcsname bookpart#2\endcsname
+\par\addvspace{7pt}\begin{minipage}[t]{\linewidth}\sidefont
+{\sffamily\bfseries\color{warm}#1}\par\nobreak
+{\fontsize{9.7}{14}\selectfont\color{sea}见正册\csname bookpart#2\endcsname}\par\nobreak
+{\fontsize{10.4}{16.4}\selectfont\color{muted}#3\par}\end{minipage}\par
+\else\samepart[#1]{#2}{#3}\fi}
+\fancyhead[LO,RE]{\footnotesize\color{muted}双弦与第二条椭圆}
+\setcounter{u}{8}\gdef\uname{弦、切线与坐标变换}
+\bodyfont\pdfbookmark[0]{椭圆与圆的对应}{focusedSection}
+\input{section84}
+\clearpage\bodyfont\gdef\runhead{分层练习解答}
+\pagelabel{AS8.4}{8.4}{椭圆与圆的对应}
+\pdfbookmark[0]{分层练习解答}{focusedSolutions}
+\singletitle{练习 8.4\quad 椭圆与圆的对应\hfill{\large 解答}}
+\def\ansskip{8pt}
+\showans{F8-4}\vspace{4mm}\showans{L62}\vspace{4mm}
+\showans{L63}\vspace{4mm}\showans{D8.4}\vspace{5mm}
+\fig{\begin{tikzpicture}[scale=1.52]
+\draw[light](-2.28,0)--(2.27,0)(0,-1.17)--(0,1.17);
+\draw[main](0,0)ellipse(2 and 1);
+\draw[hot](-1.73205,.5)--(1.73205,.5);
+\draw[muted](-1.73205,.5)--(0,0)--(1.73205,.5);
+\pt{-1.73205,.5}{above left}{A}\pt{1.73205,.5}{above right}{B}
+\node[dot]at(0,.5){};\node[fill=white,inner sep=.57pt] at(.03,.745){$P$};\node[dot]at(0,0){};\node[fill=white,inner sep=.57pt] at(.01,-.22){$O$};
+\begin{scope}[xshift=5.14cm]
+\draw[light](-2.28,0)--(2.27,0)(0,-1.17)--(0,1.17);
+\draw[main](0,0)ellipse(2 and 1);
+\foreach\k in {-.86,-.36,.20,.54,1.31}{
+\pgfmathsetmacro{\xm}{-2*\k/(1+4*\k*\k)}
+\pgfmathsetmacro{\ym}{.5+\k*\xm}
+\pgfmathsetmacro{\ddx}{sqrt((1-\xm*\xm/4-\ym*\ym)/(.25+\k*\k))}
+\draw[muted,line width=.53pt]({\xm-\ddx},{\ym-\k*\ddx})--({\xm+\ddx},{\ym+\k*\ddx});
+\fill[clay](\xm,\ym)circle[radius=1.42pt];}
+\draw[hot](0,.25)ellipse(.5 and .25);
+\node[dot]at(0,.5){};\node[fill=white,inner sep=.57pt] at(.03,.745){$P$};\node[dot]at(0,0){};\node[fill=white,inner sep=.57pt] at(.01,-.22){$O$};
+\end{scope}
+\end{tikzpicture}}
+\captext{左图为面积最大时的水平弦，右图为过同一点的动弦与中点所在的椭圆。}
+\vspace{3mm}
+\step{两道题中同一个中点的作用}
+横坐标缩小到原来的一半后，记弦中点为 $M'$。圆心到弦的垂足正是 $M'$，所以第 3 题里的距离 $d$ 就是 $O'M'$。在第 4 题所得的圆上，离 $O'$ 最远的点是 $P'$，这时 $M'=P'$，且 $d=1/2$。因此左图中达到最大面积的那条弦，恰好经过右图中点轨迹的最高点，并以它为中点。
+\step{轨迹中两个特殊点的检验}
+若 $M'$ 不在直径 $O'P'$ 的两个端点，由圆周角定理，直线 $M'P'$ 垂直于 $O'M'$。过 $M'$ 作这条直线，就能还原出一条以 $M'$ 为中点的弦。若 $M'=O'$，还原出的弦是纵轴上的直径。若 $M'=P'$，则取过 $P'$ 的水平弦。这两个位置都允许，故轨迹是完整的椭圆。
+\vfill
+\input{trials}

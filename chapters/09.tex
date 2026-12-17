@@ -1,0 +1,1366 @@
+\unit{9}{圆锥曲线的定点与定值}
+\opening{在椭圆 $x^2/4+y^2=1$ 上取右顶点 $B(2,0)$ 和上顶点 $D(0,1)$。两点处的切线交于 $T(2,1)$。若让两切点在椭圆上移动，始终保持两切线垂直，$T$ 将走出一条怎样的曲线？连接两个切点的直线是否总与一个定圆相切？}
+{\begin{tikzpicture}[scale=1.55]
+\axes{-2.53}{3.04}{-1.37}{2.22}
+\draw[main](0,0)ellipse(2 and 1);
+\draw[hot](0,1)--(2,1)--(2,0);
+\draw[muted](0,1)--(2,0);
+\draw[muted](1.77,1)--(1.77,.77)--(2,.77);
+\draw[aux](0,0)--(2,1);
+\pt{0,0}{below left}{O}\pt{2,1}{above right}{T}\pt{2,0}{below right}{B}\pt{0,1}{above left}{D}
+\end{tikzpicture}}
+{初始位置恰为矩形的一角，$OT=\sqrt5$。}
+{第八章末，垂直的是从中心引向两端点的半径。这里垂直的是两个端点处的切线。顶点位置恰好同时满足两种条件，仅凭这一幅图还无法区分它们。}
+
+
+\topic{1}{极点、极线与定点线}
+
+\ground{F9-1}{圆的切点弦与极线}{}
+\flowstep{从圆外一点出发}
+设单位圆的圆心为 $O$，从 $P(2,0)$ 向圆作两条切线，切点为 $A,B$。令 $H=AB\cap OP$。由两直角三角形全等，$AB\perp OP$。再由 $\triangle OHA\sim\triangle OAP$ 得
+\[
+ OH\cdot OP=OA^2=1,\quad OH=\frac12.
+\]
+因此两切点的连线为 $x=1/2$。
+\fig{\begin{tikzpicture}[scale=2.28]
+\draw[main](0,0)circle(1);
+\draw[aux](-1.26,0)--(2,0);
+\draw[muted](0,0)--(.5,.866025)--(2,0)--(.5,-.866025)--cycle;
+\draw[hot](.5,-1.3)--(.5,1.3);
+\draw[muted](.415,.7188)--(.5622,.6338)--(.6472,.781);
+\pt{0,0}{below left}{O}\pt{2,0}{right}{P}\pt{.5,0}{below left}{H}
+\pt{.5,.866025}{above right}{A}\pt{.5,-.866025}{below right}{B}
+\end{tikzpicture}}
+\flowstep{切点坐标的消去}
+若 $P=(u,v)$，切点为 $A=(x,y)$，则 $\va{OA}\perp\va{AP}$。展开数量积得
+\[
+ x(u-x)+y(v-y)=0\quad\Longrightarrow\quad ux+vy=1.
+\]
+两个切点都满足这一式子。把直线 $ux+vy=1$ 称为 $P$ 关于单位圆的\key{极线}，称 $P$ 为这条直线的\key{极点}。
+\groundnote{圆内的点}
+若 $P=(1/2,0)$，同样的公式给出 $x=2$。这条直线和圆没有公共点，无法用两个实切点来定义它，但代数关系仍有意义。
+\more{圆上的点}
+若 $P=(1,0)$，得到 $x=1$，恰为过 $P$ 的切线。随着外点靠近圆周，原来的两个切点逐渐合并。
+\more{互易关系的直观解释}
+若 $Q$ 在 $P$ 的极线上，则
+\[
+ \va{OP}\cdot\va{OQ}=1.
+\]
+交换两个向量，等式不变。因此 $P$ 也在 $Q$ 的极线上。这一性质只用到了数量积的交换律。
+\follow{L67}{先给出两条切线的交点，就能写出切点弦。交点在圆上运动时，弦与中心的距离未必相同。}
+\returnmain
+
+\lesson[拓展]{65}{L65}{极点、极线与互易性}{把椭圆伸缩到单位圆，极线方程中的两个坐标也要按同样的比例变换。}
+\flowstep{定义与互易关系}
+在椭圆 $x^2/a^2+y^2/b^2=1$ 中，称
+\[
+ \ell_P:\quad \frac{ux}{a^2}+\frac{vy}{b^2}=1
+\]
+为非中心点 $P(u,v)$ 的极线，称 $P$ 为该直线的极点。设 $Q(s,t)$ 也异于中心，则
+\[
+ Q\in\ell_P\iff\frac{us}{a^2}+\frac{vt}{b^2}=1\iff P\in\ell_Q.
+\]
+当 $P$ 在椭圆外部时，$\ell_P$ 即切点弦所在直线。当 $P$ 在椭圆上时，$\ell_P$ 为切线。
+\flowexample{点 $P$ 在直线 $x+2y=4$ 上运动，证明它关于椭圆 $x^2/4+y^2=1$ 的极线恒过定点。}
+将已知直线写为 $x/4+y/2=1$，可见它是 $Q(1,1/2)$ 的极线。因此 $P\in\ell_Q$，由互易性立即得 $Q\in\ell_P$。
+\fig{\begin{tikzpicture}[scale=1.17]
+\draw[main](0,0)ellipse(2 and 1);
+\draw[axis](-2.4,0)--(4.75,0)node[right]{$x$};
+\draw[axis](0,-1.4)--(0,2.6)node[above]{$y$};
+\draw[hot](-.6,2.3)--(4.5,-.25);
+\draw[muted](1,-1.22)--(1,2.22)(-.54,1.27)--(3.2,-.6);
+\pt{1,.5}{below left}{Q}\pt{4,0}{above right}{P_1}\pt{2,1}{above right}{P_2}
+\end{tikzpicture}}
+\captext{$P_1=(4,0)$ 与 $P_2=(2,1)$ 的极线都经过 $Q$。}
+\aside{极线的实交点}
+将椭圆化为单位圆，点 $P$ 对应 $P'=(u/a,v/b)$，极线变为
+\[
+ (u/a)X+(v/b)Y=1.
+\]
+圆心到该线的距离为 $1/|OP'|$。所以外点的极线割圆、曲线上点的极线切圆、内点的极线与圆不相交。
+\more{极点的反求}
+若直线为 $mx+ny=1$，则极点为 $(a^2m,b^2n)$。过中心的直线无法归一为这一形式，本节只讨论有限极点。
+\more{定点的唯一性}
+若动点至少取两个不重合的位置，本例相应两条极线相交于 $Q$。定点由其中任意两条极线即可唯一确定。
+\thread{切点弦}{将 $T(2,1)$ 代入，得到 $x/2+y=1$，正是 $BD$ 的方程。$BD$ 上任一点的极线都经过 $T$。}
+\returnmain
+
+\topicpart{探究}{harmonic}{极线与调和分点}{}
+从椭圆外一点 $P$ 出发，每作一条割线就得到两个交点 $A,B$。若在这条线上按固定的比例关系再添一点，这些新点怎样排成一条直线？
+\flowexample{对椭圆 $x^2/a^2+y^2/b^2=1$，由外点 $P(h,k)$ 引一条割线，依次交椭圆于 $A,B$。设割线与 $P$ 的极线交于 $H$。证明
+\[
+ \boxed{\frac2{PH}=\frac1{PA}+\frac1{PB}}.
+\]}
+\fig{\begin{tikzpicture}[scale=1.54]
+\draw[main](0,0)ellipse(2 and 1.4);
+\coordinate(P)at(4,0);
+\draw[hot](1,-1.68)--(1,1.73);
+\foreach\t in {-.38,0,.22}{
+ \pgfmathsetmacro{\aa}{.25+\t*\t/1.96}
+ \pgfmathsetmacro{\da}{(1-sqrt(1-3*\aa))/\aa}
+ \pgfmathsetmacro{\db}{(1+sqrt(1-3*\aa))/\aa}
+ \draw[muted](P)--({4-\db},{\t*\db});
+ \node[dot,inner sep=1.23pt]at({4-\da},{\t*\da}){};
+ \node[dot,inner sep=1.23pt]at({4-\db},{\t*\db}){};
+ \node[ring,inner sep=1.29pt]at(1,{3*\t}){};}
+\draw[aux](1,1.212436)--(P)--(1,-1.212436);
+\pt{P}{right}{P}
+\node[left]at(-2,0){$B$};\node[below left]at(2,0){$A$};\node[below left]at(1,0){$H$};
+\node[warm,left]at(1,1.65){$\ell_P$};
+\end{tikzpicture}}
+\captext{三条割线上的空心点都在极线 $\ell_P$ 上。虚线是由 $P$ 引出的两条切线。}
+\flowstep{用距离作参数}
+取从 $P$ 指向 $A$ 的单位向量 $(u,v)$。割线上点的坐标为 $(h+tu,k+tv)$。记
+\[
+ C=\frac{h^2}{a^2}+\frac{k^2}{b^2}-1,\quad
+ B_0=\frac{hu}{a^2}+\frac{kv}{b^2},\quad
+ A_0=\frac{u^2}{a^2}+\frac{v^2}{b^2}.
+\]
+代入椭圆，得 $A_0t^2+2B_0t+C=0$，两根为 $PA,PB$。由韦达定理，
+\[
+ \frac1{PA}+\frac1{PB}=-\frac{2B_0}{C}.
+\]
+代入极线 $hx/a^2+ky/b^2=1$，则 $C+B_0t=0$。由于 $C>0$，两根为正，故 $B_0<0$，从而 $PH=-C/B_0$，所证即得。
+\flowstep{由比例反求极线}
+若另按 $PH=2PA\cdot PB/(PA+PB)$ 定义 $H$，把这个参数代回就有 $C+B_0PH=0$。故这些点全在同一条极线上。又 $PA<PH<PB$，且
+\[
+ \frac{HA}{HB}=\frac{PH-PA}{PB-PH}=\frac{PA}{PB}.
+\]
+这正是 $H,P$ 对线段 $AB$ 的内、外分比相等。
+\aside{从调和平均数到图形}
+两个正数 $a,b$ 的调和平均数为
+\[
+ H(a,b)=\frac{2ab}{a+b}.
+\]
+它的倒数是两数倒数的算术平均数。正文说明，$PH$ 正好是 $PA,PB$ 的调和平均数。
+\more{在长轴上验算}
+取 $a=2$，$P=(4,0)$。极线是 $x=1$。长轴上
+\[
+ PA=2,\; PB=6,\; PH=3.
+\]
+可以直接检验
+\[
+ \frac12+\frac16=\frac23.
+\]
+当割线转动时，三个距离都在改变，等式一直成立。
+\more{轨迹的范围}
+就外点而言，$H$ 位于 $A,B$ 之间，因此在椭圆内部。反过来，取极线在椭圆内部的任一点 $H$，直线 $PH$ 必为割线，刚才的计算仍成立。故轨迹是两个切点之间的开线段。
+\more{内部的出发点}
+若 $P$ 在椭圆内且异于中心，应使用有向参数，一根正、一根负。若 $B_0=0$，割线与极线平行，不能将 $-C/B_0$ 当作有限距离。
+\follow[方法联系]{L32}{在圆与距离比轨迹中，内、外分点已经成对出现。这里借助一条极线，同时给出每条割线上的内分点。}
+\returnmain
+
+\ground{F9-2}{过定点的直线与有理参数}{要证明一条动直线恰是另一点的极线，可以先把动点的两个坐标写成同一参数的有理式。}
+\flowstep{圆上的第二个点}
+在单位圆上固定 $A(-1,0)$。过 $A$ 作直线 $y=t(x+1)$。联立圆的方程得
+\[
+ x^2+t^2(x+1)^2-1
+ =(x+1)[(1+t^2)x+t^2-1]=0.
+\]
+根 $-1$ 对应已知点，故另一个交点为
+\[
+ P=\left(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\right).
+\]
+\fig{\begin{tikzpicture}[scale=2.45]
+\axes{-1.36}{1.52}{-1.16}{1.37}
+\draw[main](0,0)circle(1);
+\draw[hot](-1.23,-.115)--(1.32,1.16);
+\draw[aux](.6,.8)--(.6,0);
+\pt{-1,0}{below left}{A}\pt{.6,.8}{above}{P}
+\node[warm]at(.95,1.25){$t=1/2$};
+\end{tikzpicture}}
+\flowstep{从圆到椭圆}
+两坐标都是关于 $t$ 的多项式之比，故称这种写法为有理参数表示。将横坐标加倍，得到椭圆 $x^2/4+y^2=1$ 上的点
+\[
+ P'=\left(\frac{2(1-t^2)}{1+t^2},\frac{2t}{1+t^2}\right).
+\]
+此时直线 $A'P'$ 的斜率改为 $t/2$。所以给定 $P'$ 时，有 $t=2y/(x+2)$。
+\groundnote{遗漏的一个点}
+任意圆上异于 $A$ 的点与 $A$ 的连线都有有限斜率。反过来，任一有限斜率都给出另一个交点。因此只遗漏固定点 $A$ 本身。
+\more{几个特殊参数}
+在单位圆上，
+\[
+ \begin{array}{c|c}
+ t&P\\\midrule
+ 0&(1,0)\\
+ 1&(0,1)\\
+ -1&(0,-1)
+ \end{array}
+\]
+若后续运算中出现 $1-t$ 或 $1+t$ 作分母，应考察对应直线是否重合或平行。
+\more{与三角参数的关系}
+若 $P=(\cos\theta,\sin\theta)$ 且 $P\ne A$，由半角关系得
+\[
+ t=\frac{\sin\theta}{1+\cos\theta}
+ =\tan\frac{\theta}2.
+\]
+选用有理参数后，交点计算可直接进行因式分解。
+\follow{L66}{参数 $t$ 取 $0,1,-1$ 时会对应特殊位置。联立各条直线之前，先检查哪些位置需要排除。}
+\returnmain
+
+\lesson[拓展]{66}{L66}{内接完全四边形的定点线}{令 $A$ 为左顶点，$P$ 为第四个点。四点可配成三组互不共端点的连线，每组交出一个点。}
+\flowexample{椭圆 $x^2/4+y^2=1$ 上固定 $A(-2,0),B(2,0),D(0,1)$，另取动点 $P$。设 $M=AD\cap BP$，$N=AB\cap DP$。在交点均有定义时，证明 $MN$ 过定点。}
+\fig{\begin{tikzpicture}[scale=1.38]
+\draw[main](0,0)ellipse(2 and 1);
+\draw[muted](-2,0)--(1,1.5)--(2,0)(-2,0)--(4,0)--(0,1)(-2,0)--(1.6,.6)(0,1)--(2,0);
+\draw[hot](1,1.5)--(4,0);
+\pt{-2,0}{left}{A}\pt{2,0}{below right}{B}\pt{0,1}{above left}{D}\pt{1.6,.6}{above right}{P}
+\pt{1,1.5}{above}{M}\pt{4,0}{right}{N}\pt{2,1}{above right}{T}\pt{1,.5}{below}{Q}
+\end{tikzpicture}}
+\flowstep{有理参数与直线交点}
+令 $P=\left(2(1-t^2)/(1+t^2),2t/(1+t^2)\right)$，其中 $t\notin\{0,1,-1\}$，并排除 $P=A$。由 $AD:y=x/2+1$ 与 $BP:2ty=2-x$ 得
+\[
+ M=\left(\frac{2(1-t)}{1+t},\frac2{1+t}\right).
+\]
+又 $DP:(1-t)x+2(1+t)y=2(1+t)$，故 $N=(2(1+t)/(1-t),0)$。
+\flowstep{共线的验证}
+将 $M,N$ 代入 $(1-t)x+4ty=2(1+t)$，均成立。令 $x=2$，则 $y=1$，故 $MN$ 恒过 $T(2,1)$。
+\aside{定点的几何来源}
+设 $Q=AP\cap BD$。由 $AP:2y=t(x+2)$，可得
+\[
+ Q=\left(\frac{2(1-t)}{1+t},
+ \frac{2t}{1+t}\right).
+\]
+因此 $Q$ 的极线恰为
+\[
+ (1-t)x+4ty=2(1+t),
+\]
+即 $MN$。而 $Q$ 在固定直线 $BD$ 上，$BD$ 的极点正是 $T$。
+\more{参数的校验}
+由 $t=2y/(x+2)$ 可恢复任一异于 $A$ 的椭圆点。$t=0,1$ 分别对应 $B,D$。$t=-1$ 时 $AD$ 与 $BP$ 平行，不产生有限交点 $M$。
+\more{结论的层次}
+主栏直接证明共线，旁栏说明定点为何与动点无关，并在本构型内验证了极线关系。
+\follow{D9.1}{利用 $BD$ 与 $T$ 之间的极线关系，可以反过来从一族过定点的直线找出它们的极点轨迹。}
+\returnmain
+
+\extend{过定点的直线与极点轨迹}{仍取 $T=(2,1)$。直线 $\ell$ 过 $T$ 且不过中心 $O$。它关于椭圆 $x^2/4+y^2=1$ 的极点 $Q$ 在什么曲线上运动？其中哪些直线是椭圆的割线？}
+\flowstep{由直线反求点}
+因 $\ell$ 不过原点，设 $\ell:mx+ny=1$。过 $T$ 给出 $2m+n=1$。由极线方程得 $Q=(4m,n)$，消去 $m,n$ 得
+\[
+ x_Q/2+y_Q=1.
+\]
+反之，若 $Q=(u,v)$ 在这条直线上，则它不可能是原点，且 $ux/4+vy=1$ 代入 $T$ 后成立。因此轨迹是整条直线 $BD$。
+\flowstep{按极点位置分类}
+直线 $BD$ 交椭圆于 $B,D$，开线段 $BD$ 在椭圆内部，两侧延长线在外部。利用点和极线的位置关系，
+\[
+ \begin{array}{c|c}
+ Q\text{ 所在位置}&\ell\text{ 与椭圆的关系}\\\midrule
+ \text{开线段 }BD&\text{相离}\\
+ B\text{ 或 }D&\text{相切}\\
+ BD\text{ 两侧延长线}&\text{相交于两点}
+ \end{array}
+\]
+\flowstep{一个位置的核验}
+取 $Q=(1,1/2)$，则 $\ell:x+2y=4$。用 $X=x/2,Y=y$ 伸缩后，直线为 $X+Y=2$，到单位圆圆心的距离为 $\sqrt2>1$，与表中第一行相符。
+\aside{双向对应的意义}
+“点在直线上”与“直线经过某点”可以互换。把一族过 $T$ 的直线换成一组在 $BD$ 上的点，原来关于运动方向的分类，就变成直线上三个区段的分类。
+\more{遗漏方向}
+直线 $OT$ 无法写成 $mx+ny=1$，在本书采用的有限极点定义下没有相应极点。题中已明确把它排除。
+\follow{D9.2}{现在固定的是切线交点。若交点本身开始运动，只要知道它的轨迹，就能用相同方程求切点弦的位置。}
+\returnmain
+
+\practice
+\printprob{F9-1}
+\printprob{F9-2}
+\printprob{L65}
+\printprob{D9.1}
+\printprob{L66}
+\flowstop
+
+\topic{2}{垂直切线与共轭方向}
+
+\lesson[拓展]{67}{L67}{相互垂直的切线与蒙日圆}{}
+\flowstep{切线的斜率条件}
+对椭圆 $x^2/a^2+y^2/b^2=1$，直线 $y=kx+m$ 相切当且仅当 $m^2=a^2k^2+b^2$。这可由联立后二次方程的判别式为零得到。
+\flowexample{从 $P(u,v)$ 引椭圆的两条切线，若两切线垂直，求 $P$ 的轨迹。}
+当两斜率均存在时，代入 $m=v-ku$，得
+\[
+ (u^2-a^2)k^2-2uvk+v^2-b^2=0.
+\]
+两根乘积为 $-1$，故
+\[
+ \frac{v^2-b^2}{u^2-a^2}=-1\quad\Longrightarrow\quad u^2+v^2=a^2+b^2.
+\]
+\fig{\begin{tikzpicture}[scale=1.02]
+\draw[main](0,0)ellipse(2 and 1);
+\draw[muted,dashed](0,0)circle(2.23607);
+\draw[hot](0,1)--(2,1)--(2,0);
+\draw[muted](1.77,1)--(1.77,.77)--(2,.77);
+\draw[aux](0,0)--(2,1);
+\pt{2,1}{right}{P}\pt{0,1}{above}{B}\pt{2,0}{below left}{A}\pt{0,0}{below}{O}
+\end{tikzpicture}}
+\flowstep{特殊方向与充分性}
+若有竖直切线，另一条必水平，交点 $(\pm a,\pm b)$ 也在该圆上。反之，圆上除这四点外，$u^2\ne a^2$，斜率方程两根乘积为 $-1$，故有两个异号实根。四个特殊点亦符合。所求轨迹即上述圆。
+\aside{由图形提出猜想}
+四条顶点切线围成一个矩形，四角均满足垂直条件。若猜测轨迹为同心圆，其半径只能为 $\sqrt{a^2+b^2}$。其余方向仍要由代数证明。
+\more{与垂直弦定圆的区别}
+若 $OA\perp OB$，弦 $AB$ 与半径
+\[
+ r=\frac{ab}{\sqrt{a^2+b^2}}
+\]
+的圆相切。若垂直的是两条切线，其交点在半径 $R=\sqrt{a^2+b^2}$ 的圆上。两个半径满足 $rR=ab$。
+\more{圆的特例}
+取 $a=b$，则 $R=\sqrt2a$。两切点、圆心与外点构成正方形，$OP$ 为其对角线。
+\follow{D9.2}{切线交点的轨迹是同心圆。将这个点的坐标代入极线方程，即可进一步考察切点弦到中心的距离。}
+\returnmain
+
+\topicpart{探究}{squareRecip}{直角三角形的高与倒数平方和}{}
+蒙日圆的半径由 $a^2+b^2$ 决定。若将两个方向互相垂直的切线换成半径，出现的常数便是 $1/a^2+1/b^2$。这两种关系能否用同一个直角三角形来辨认？
+\flowstep{定圆的另一种证明}
+在椭圆 $x^2/a^2+y^2/b^2=1$ 上取 $P,Q$，使 $OP\perp OQ$。设 $OP$ 的方向角为 $\theta$，将两条射线分别代入椭圆方程，得
+\[
+ \frac1{OP^2}=\frac{\cos^2\theta}{a^2}+\frac{\sin^2\theta}{b^2},
+ \qquad
+ \frac1{OQ^2}=\frac{\sin^2\theta}{a^2}+\frac{\cos^2\theta}{b^2}.
+\]
+令 $OH\perp PQ$，直角三角形的面积公式给出 $OH\cdot PQ=OP\cdot OQ$。两式相加，结合勾股定理，
+\[
+ \boxed{\frac1{OH^2}=\frac1{OP^2}+\frac1{OQ^2}
+ =\frac1{a^2}+\frac1{b^2}} .
+\]
+\flowexample{改令 $P$ 在直线 $y=2\sqrt2$ 上，$Q$ 在椭圆 $x^2/8+y^2/4=1$ 上，仍有 $OP\perp OQ$。证明 $PQ$ 仍与一个定圆相切，求 $OP^2+4OQ^2$ 的最小值。}
+\fig{\begin{tikzpicture}[scale=1.16]
+\axes{-4.1}{4.24}{-2.47}{3.48}
+\draw[main](0,0)ellipse(2.828427 and 2);
+\draw[muted,dashed](0,0)circle(2);
+\draw[muted](-3.8,2.828427)--(3.8,2.828427);
+\coordinate(P)at(2,2.828427);\coordinate(Q)at(-2,1.414214);
+\coordinate(H)at($(Q)!(0,0)!(P)$);
+\draw[muted](P)--(0,0)--(Q);
+\draw[aux](0,0)--(H);
+\draw[hot](Q)--(P);
+\pt{P}{above}{P}\pt{Q}{above left}{Q}\pt{0,0}{below left}{O}
+\pt{H}{above left}{H}
+\end{tikzpicture}}
+\captext{虚线圆的半径为 $2$。图中 $P=(2,2\sqrt2)$，$Q=(-2,\sqrt2)$。}
+由 $OP\sin\theta=2\sqrt2$，故 $1/OP^2=\sin^2\theta/8$，而 $1/OQ^2=\sin^2\theta/8+\cos^2\theta/4$。相加仍为常数 $1/4$，所以 $OH=2$。由柯西不等式，
+\[
+ (OP^2+4OQ^2)\left(\frac1{OP^2}+\frac1{OQ^2}\right)\ge(1+2)^2 .
+\]
+因此最小值为 $36$，取等条件 $OP^2=2OQ^2$ 在图示位置能够满足。
+\aside{斜边与两直角边}
+直角三角形中，
+\[
+ OH=\frac{OP\cdot OQ}{PQ}.
+\]
+平方取倒数，分子 $PQ^2$ 可拆成 $OP^2+OQ^2$。正是这一步使一个圆的半径和两条半径的倒数平方和联系起来。
+\more{由式子反推直线}
+若 $Q$ 在给定椭圆上，且要求 $OH=2$，则另一条直角边必须满足
+\[
+ \frac1{OP^2}=\frac{\sin^2\theta}{8}.
+\]
+将 $OP\sin\theta$ 看成纵坐标，便知 $P$ 在两条直线 $y=\pm2\sqrt2$ 上。再加 $y_P>0$，就得到正文的题设。
+\more{改求面积}
+由均值不等式，
+\[
+ \frac14=\frac1{OP^2}+\frac1{OQ^2}
+ \ge\frac2{OP\cdot OQ},
+\]
+故 $S_{OPQ}\ge4$。取 $P=(0,2\sqrt2)$ 与 $Q=(2\sqrt2,0)$ 即可取等。此时两个直角边相等，与正文的最优位置不同。
+\more{换成双曲线}
+若 $P,Q$ 均在 $x^2/a^2-y^2/b^2=1$ 上，倒数平方和改为
+\[
+ 1/a^2-1/b^2 .
+\]
+它必须为正，所以要有 $b>a$。此时取 $\theta=\pi/4$，两条垂直射线确实都与双曲线相交。
+\follow{L68}{垂直方向和共轭方向一般不同。把两条半径伸缩到圆上后再要求垂直，得到的定值也会改变。}
+\returnmain
+
+\topicpart{探究}{slopeEnvelope}{切线斜率积与外点的轨迹}{}
+把“垂直”换成给定的负斜率积，同一个斜率方程会给出另一条椭圆。反方向看，由外点的位置，也能还原两条切线的斜率积。
+\flowexample{设 $P(u,v)$ 为椭圆 $x^2/2+y^2=1$ 外一点。过 $P$ 作两条斜率均存在的切线，若斜率积为 $-c$，其中 $1/2\le c\le1$，求 $OP$ 的取值范围。}
+由 $(u^2-2)k^2-2uvk+v^2-1=0$ 得
+\[
+ \frac{v^2-1}{u^2-2}=-c,\qquad cu^2+v^2=1+2c.
+\]
+因此 $OP^2=1+2c+(1-c)u^2$，且 $0\le u^2\le2+1/c$。得到
+\[
+ 2\le 1+2c\le OP^2\le2+1/c\le4.
+\]
+只要取 $c=1/2$，就有 $OP^2=2+u^2/2$。当 $u^2$ 取遍 $[0,4]$ 时，须剔除 $u^2=2$ 对应的值 $3$，因为此时有一条竖直切线。这个缺口可以由 $c=1,u=0,v=\sqrt3$ 补上。故 $\boxed{\sqrt2\le OP\le2}$。
+\fig{\begin{tikzpicture}[scale=1.5]
+\axes{-2.43}{2.47}{-2.03}{2.04}
+\draw[main](0,0)ellipse(1.414214 and 1);
+\draw[warm,thick](0,0)ellipse(2 and 1.414214);
+\draw[muted,dashed](0,0)circle(1.732051);
+\foreach\s in {-1,1}{\foreach\t in {-1,1}{\node[ring]at({\s*1.414214},\t){};}}
+\end{tikzpicture}}
+\captext{外侧的椭圆取 $c=1/2$，虚线圆取 $c=1$。四个空心点是两条轨迹共同的缺口。}
+\aside{先看切线是否存在}
+对一般的 $c>0$，可把方程写成
+\[
+ \frac{u^2}{2+1/c}+\frac{v^2}{1+2c}=1.
+\]
+两条半轴都比原椭圆对应的半轴长，故每一点都是原椭圆的外点。
+\more{消去分母后的增点}
+$u^2=2$ 时必有 $v^2=1$，不论取怎样的 $c$，四个点都满足整理后的方程。可是在原来的切线问题中，这四点各对应一条竖直线与一条水平线，有限斜率的积没有定义。
+\more{可达性的检查}
+当 $c<1$，$OP^2=3$ 只能在 $u^2=2$ 时成立。当 $c=1$，整个轨迹都满足 $OP^2=3$。后一个取值补上了前一族曲线遗漏的长度。
+\follow[方法联系]{chordRatio}{用一个参数给出范围后，须回到直线的表示中检查遗漏方向，再判断其他参数能否恢复该值。}
+\returnmain
+
+\ground{F9-3}{平行弦的中点与共轭方向}{同样是从圆到椭圆的伸缩，平行与中点关系能够保留，垂直关系则需要重新辨认。}
+\flowstep{圆中的两条直径}
+在单位圆内取一组平行弦，过圆心作垂线，垂足都是弦的中点。因此，这组弦的中点都在同一条直径上。交换两条直径的作用，这个结论仍成立。
+\fig{\begin{tikzpicture}[scale=1.52]
+\foreach \k/\z/\a in {1/0/1,2/3.88/1.8}{
+\begin{scope}[shift={(\z,0)},xscale=\a]
+\draw[main](0,0)circle(1);
+\begin{scope}[rotate=42]
+\foreach \d in {-.72,-.4,.4,.72}{
+\draw[light](\d,{-sqrt(1-(\d)^2)})--(\d,{sqrt(1-(\d)^2)});
+\node[dot,inner sep=1.12pt]at(\d,0){};}
+\draw[hot](-1,0)--(1,0);\draw[muted](0,-1)--(0,1);
+\end{scope}
+\node[above right]at(42:1){$A\ifnum\k=1 '\fi$};
+\node[above left]at(132:1){$B\ifnum\k=1 '\fi$};
+\end{scope}}
+\end{tikzpicture}}
+\captext{左图为单位圆。横向伸长后，弦中点仍在加粗的直径上，两条直径的夹角发生改变。}
+\flowstep{伸缩后仍成立的关系}
+用 $x=aX,y=bY$ 将圆变为椭圆。左图中与 $O'B'$ 平行的弦，变为右图中与 $OB$ 平行的弦。由于中点与平行关系均保持，这些弦的中点仍在 $OA$ 所在的直线上。称这样成对出现的两条直径为\key{共轭直径}。
+\flowstep{斜率的识别}
+原来的两个方向若均有斜率，乘积为 $-1$。变换后两斜率各乘 $b/a$，所以
+\[
+ k_{OA}k_{OB}=-\frac{b^2}{a^2}.
+\]
+\groundnote{与切线的联系}
+圆上 $A'$ 处的切线与 $O'B'$ 平行。伸缩后，切线变为椭圆在 $A$ 处的切线，仍平行于 $OB$。这正是\sectlink{L68}中采用的定义。
+\more{切线的保留}
+变换可逆，直线变为直线，公共点的个数不变。与单位圆仅有一个公共点的直线，变换后与椭圆也只有一个公共点，因而仍是切线。
+\more{用坐标检验}
+对椭圆 $x^2/4+y^2=1$，一组斜率为 $1$ 的平行弦，其弦中点所在直径的斜率为 $-1/4$。可以用\sectlink{L55}的点差法独立验证。
+\follow{L69}{把共轭直径变回单位圆的垂直直径，就可用勾股定理和相交弦定理同时计算两段长度。}
+\returnmain
+
+\lesson[提升]{68}{L68}{共轭半径与平方和不变量}{根据单位圆中两条垂直半径的参数，伸缩后可直接写出一对共轭半径。}
+\flowstep{共轭半径的参数表示}
+在椭圆上取
+\[
+ A=(a\cos t,b\sin t),\quad B=(-a\sin t,b\cos t).
+\]
+单位圆中对应的两条半径互相垂直。伸缩后，$OB$ 平行于 $A$ 处切线，$OA$ 平行于 $B$ 处切线。称 $OA,OB$ 为一对共轭半径。
+\fig{\begin{tikzpicture}[scale=1.19]
+\draw[main](0,0)ellipse(3 and 1.65);
+\coordinate(A)at(2.598,.825);\coordinate(B)at(-1.5,1.429);
+\draw[hot](A)--(0,0)--(B);
+\draw[muted]($(A)+(.9,-.857)$)--($(A)+(-1.425,1.357)$);
+\draw[muted]($(B)+(-1.3,-.4125)$)--($(B)+(1.82,.578)$);
+\pt{0,0}{below}{O}\pt{2.598,.825}{right}{A}\pt{-1.5,1.429}{above left}{B}
+\end{tikzpicture}}
+\flowstep{两个不变量}
+由平方和与面积公式，
+\[
+ \begin{aligned}
+ OA^2+OB^2&=a^2(\cos^2t+\sin^2t)+b^2=a^2+b^2,\\
+ 2S_{OAB}&=|x_Ay_B-x_By_A|=ab.
+ \end{aligned}
+\]
+\flowexample{若 $x^2/12+y^2/4=1$ 上两点 $A,B$ 满足 $k_{OA}k_{OB}=-1/3$，求 $OA^2+OB^2$ 及 $S_{OAB}$。}
+变换到单位圆后斜率积为 $-1$，故为共轭半径，所求分别为 $16$ 与 $2\sqrt3$。
+\aside{切线方向的验证}
+$A$ 处切线为
+\[
+ \frac{x\cos t}a+\frac{y\sin t}b=1.
+\]
+其法向量与 $\va{OB}$ 的数量积为 $-\cos t\sin t+\sin t\cos t=0$，即证平行。
+\more{乘积与面积}
+虽然面积固定，但 $OA\cdot OB$ 一般会变化。由
+\[
+ OA\cdot OB\ge 2S_{OAB}=ab
+\]
+及平方和固定，得
+\[
+ OA\cdot OB\le\frac{a^2+b^2}2.
+\]
+最小值在两半径沿坐标轴时取得，最大值在二者等长时取得。
+\more{方向的例外}
+斜率乘积不能描述沿两坐标轴的半径。参数式能统一覆盖这一情形。
+\follow{L70}{若两切线的斜率积恰为 $-b^2/a^2$，就可将它们视作共轭方向，平方和随即确定。}
+\returnmain
+
+\topicpart{拓展}{commonAxes}{公共顶点与四个斜率的平方和}{}
+\flowexample{椭圆 $x^2/a^2+y^2/b^2=1$ 与双曲线 $x^2/a^2-y^2/b^2=1$ 共用顶点 $A(-a,0),B(a,0)$，$a>b>0$。二者的右焦点分别为 $F_1,F_2$。在第一象限，点 $P$ 在双曲线上，点 $Q$ 在椭圆上，满足
+\[
+ \va{AP}+\va{BP}=\lambda(\va{AQ}+\va{BQ}),\quad
+ \lambda>1,\qquad QF_1\parallel PF_2 .
+\]
+求 $AP,BP,AQ,BQ$ 四条直线的斜率平方和。}
+\flowstep{先找同一条射线}
+由于 $O$ 是 $AB$ 中点，向量等式化为 $\va{OP}=\lambda\va{OQ}$。又 $QF_1\parallel PF_2$，由相似三角形得到
+\[
+ \frac{OP}{OQ}=\frac{OF_2}{OF_1}
+ =\frac{\sqrt{a^2+b^2}}{\sqrt{a^2-b^2}}.
+\]
+设 $OP$ 斜率为 $s$。将 $y=sx$ 分别代入两曲线方程，得
+\[
+ \frac{x_P^2}{x_Q^2}=\frac{b^2+a^2s^2}{b^2-a^2s^2}
+ =\frac{a^2+b^2}{a^2-b^2}.
+\]
+于是 $s^2=b^4/a^4$，由象限知 $s=b^2/a^2$。
+\fig{\begin{tikzpicture}[scale=1.46]
+\axes{-2.43}{3.69}{-1.74}{2.04}
+\draw[main](0,0)ellipse(2 and 1.5);
+\draw[sea,line width=.83pt,domain=-1.3:1.96,samples=80]plot({2*sqrt(1+(\x)^2/2.25)},\x);
+\coordinate(P)at(3.023716,1.70084);\coordinate(Q)at(1.6,.9);
+\draw[muted](0,0)--(P);
+\draw[hot](1.322876,0)--(Q)(2.5,0)--(P);
+\draw[aux](-2,0)--(P)--(2,0)--(Q)--(-2,0);
+\pt{-2,0}{below left}{A}\pt{2,0}{below left}{B}
+\pt{0,0}{below left}{O}\pt{1.322876,0}{below}{F_1}\pt{2.5,0}{below}{F_2}
+\pt{P}{right}{P}\node[dot]at(Q){};\node[right,yshift=-2pt]at(Q){$Q$};
+\end{tikzpicture}}
+\captext{两个焦点的距离比决定同一射线上的两个交点的距离比。}
+\flowstep{先相加，后平方}
+记四条直线的斜率依次为 $k_1,k_2,k_3,k_4$。利用曲线方程，
+\[
+ k_1k_2=\frac{b^2}{a^2},\quad k_3k_4=-\frac{b^2}{a^2},
+ \qquad k_1+k_2=\frac{2x_Py_P}{x_P^2-a^2}
+ =\frac{2b^2}{a^2s}=2 .
+\]
+同理 $k_3+k_4=-2$。两组乘积抵消，所求即为
+\[
+ (k_1+k_2)^2+(k_3+k_4)^2-2(k_1k_2+k_3k_4)=\boxed8 .
+\]
+\aside{先发现相反数}
+相同的两个顶点，配上椭圆和双曲线，可得符号相反的两组斜率积。看到四个平方相加时，就可以先拼成两个和的平方，再检查交叉项能否相消。
+\more{横坐标的大小}
+第一象限内 $x_P>a$，而 $0<x_Q<a$。所以 $k_1,k_2$ 均为正，$k_3,k_4$ 异号。两组和的符号也不同。
+\more{从斜率反看存在性}
+双曲线的渐近线斜率为 $b/a$。由于 $0<b/a<1$，
+\[
+ 0<\frac{b^2}{a^2}<\frac ba .
+\]
+所以所得射线确实与双曲线、椭圆各有一个第一象限交点。
+\more{直线上的比例}
+当两点在同一条过原点的射线上时，向量的倍数、横坐标的比和到原点的距离比相等。若只知道两点横坐标成比例，不能直接推出它们与原点共线。
+\follow[方法联系]{confocal}{同一曲线的两个顶点发出的两条连线有固定的斜率积。这里同时使用两种曲线的顶点关系。}
+\returnmain
+
+\topicpart{拓展}{focalTrap}{中心对称与焦点梯形的面积}{}
+\flowexample{椭圆 $x^2/3+y^2=1$ 的两焦点为 $F_1,F_2$，$A,B$ 是上半椭圆上的两个不同点，且 $\va{AF_2}=\lambda\va{BF_1}$。求四边形 $ABF_1F_2$ 面积的最大值及取到最大值时的 $\lambda$。}
+\flowstep{将平行边接在同一条直线上}
+将 $A$ 关于中心 $O$ 对称到 $M$。因 $\va{F_1M}=\va{AF_2}$，$B,F_1,M$ 共线。又 $A,M$ 在横轴两侧，故 $F_1$ 位于 $BM$ 内。在平行四边形 $AF_2MF_1$ 中，$F_2M\parallel AF_1$。因此以 $AF_1$ 为底、顶点分别为 $F_2,M$ 的两三角形等高，于是
+\[
+ S_{ABF_1F_2}=S_{ABF_1}+S_{AF_1F_2}
+ =S_{ABF_1}+S_{AF_1M}=S_{ABM}.
+\]
+\fig{\begin{tikzpicture}[scale=2.05]
+\coordinate(A)at(1.673033,.258819);\coordinate(M)at(-1.673033,-.258819);
+\coordinate(B)at(-.448288,.965926);
+\coordinate(U)at(-1.414214,0);\coordinate(V)at(1.414214,0);
+\fill[pale](A)--(B)--(U)--(V)--cycle;
+\draw[main](0,0)ellipse(1.732051 and 1);
+\draw[muted](B)--(A)--(V)--(U)--(B)--(M);
+\draw[aux](U)--(A)--(M)--(V);
+\draw[hot](B)--(M)(A)--(V);
+\pt{B}{above}{B}\pt{A}{above right}{A}\pt{M}{below left}{M}
+\pt{U}{above left}{F_1}\pt{V}{below right}{F_2}\node[dot]at(0,0){};\node[above,yshift=6pt]at(0,0){$O$};
+\end{tikzpicture}}
+\flowstep{单位圆中的直角三角形}
+令 $X=x/\sqrt3,Y=y$，所得单位圆中 $A'M'$ 为直径。因此 $\angle A'B'M'=90^\circ$，两直角边的平方和为 $4$。故
+\[
+ S_{ABM}=\frac{\sqrt3}{2} A'B'\cdot B'M'\le\sqrt3 .
+\]
+等号要求 $A'B'=B'M'=\sqrt2$，即 $O'$ 到弦 $B'M'$ 的距离为 $1/\sqrt2$。由于 $O'F'_1=\sqrt{2/3}$，过 $F'_1$ 恰有两条弦满足条件。
+\flowstep{等号时的分点比}
+作垂足 $H'$，它平分弦 $B'M'$。有
+\[
+ H'B'=1/\sqrt2,\qquad H'F'_1=\sqrt{2/3-1/2}=1/\sqrt6 .
+\]
+故面积最大值为 $\boxed{\sqrt3}$，此时
+\[
+ \lambda=\frac{F'_1M'}{B'F'_1}
+ =\frac{\sqrt3\pm1}{\sqrt3\mp1}=\boxed{2\pm\sqrt3}.
+\]
+\aside{从对称点看共线}
+$A$ 与 $M$ 关于原点对称，两焦点也关于原点对称，因此 $AF_2MF_1$ 的两条对角线互相平分。由 $\va{AF_2}=\lambda\va{BF_1}$，一组平行线被移到了同一直线上。
+\more{两种极大位置}
+图中 $F_1$ 靠近 $M$，得到 $2-\sqrt3$。把 $B'M'$ 换成关于横轴对称的另一条弦，规定上方点仍为 $B'$，则远近互换，比值变为 $2+\sqrt3$。
+\more{同一条弦上的比}
+原图与圆中的三角形通常不相似，边长比一般会变。但 $F_1M$ 与 $BF_1$ 在同一直线上，所以它们的比恰好能传到圆上。
+\more{取等的边界}
+若焦点伸缩后的距离小于 $1/\sqrt2$，过它的直线到圆心的距离不可能达到 $1/\sqrt2$。这时面积上界虽然仍成立，却取不到。
+\follow[方法联系]{L63}{三角形面积在伸缩下同乘一个常数。将椭圆上的最值问题转移到圆上后，还必须验证弦能经过指定点。}
+\returnmain
+
+\topicpart{例题}{twoDiagonals}{中点连线与两条对角线的方向}{}
+\flowexample{过椭圆 $x^2/2+y^2=1$ 的左焦点 $(-1,0)$ 作不垂直于 $y$ 轴的弦 $AB$，记其中点为 $M$。直线 $OM$ 与双曲线 $x^2/2-y^2=1$ 有两个交点 $P,Q$。求四边形 $APBQ$ 的面积最小值。}
+\flowstep{由弦确定直径的方向}
+为包括竖直弦，设 $AB$ 为 $x=my-1$。代入椭圆，得到
+\[
+ (m^2+2)y^2-2my-1=0,\qquad
+ M\left(-\frac2{m^2+2},\frac m{m^2+2}\right).
+\]
+故 $OM$ 为 $y=-mx/2$，代入双曲线得 $(2-m^2)x^2=4$。有两个交点的条件是 $m^2<2$。
+\fig{\begin{tikzpicture}[scale=1.75]
+\axes{-2.68}{2.77}{-1.46}{1.56}
+\draw[main](0,0)ellipse(1.414214 and 1);
+\foreach \s in {-1,1}\draw[muted,domain=-1.36:1.37,samples=54]plot({\s*sqrt(2+2*(\x)^2)},\x);
+\pgfmathsetmacro{\ya}{(.8+sqrt(3.28))/2.64}\pgfmathsetmacro{\yb}{(.8-sqrt(3.28))/2.64}
+\coordinate(A)at({.8*\ya-1},\ya);\coordinate(B)at({.8*\yb-1},\yb);
+\coordinate(P)at(1.714986,-.685994);\coordinate(Q)at(-1.714986,.685994);
+\draw[aux](A)--(P)--(B)--(Q)--cycle;
+\draw[hot](A)--(B)(P)--(Q);
+\pt{A}{above left}{A}\pt{B}{below left}{B}\pt{P}{right}{P}\pt{Q}{left}{Q}
+\node[dot]at(-.757576,.30303){};\node[below,xshift=3pt,yshift=-1pt]at(-.757576,.30303){$M$};\pt{0,0}{above right}{O}
+\end{tikzpicture}}
+\captext{两条对角线在 $M$ 相交。它们通常不垂直，面积还与夹角有关。}
+\flowstep{直接比较面积}
+由两根之差，
+\[
+ |y_A-y_B|=\frac{2\sqrt{2(m^2+1)}}{m^2+2},\qquad
+ |x_P-x_Q|=\frac4{\sqrt{2-m^2}}.
+\]
+两条对角线的方向向量可取 $(m,1)$ 与 $(1,-m/2)$。由坐标面积公式，
+\[
+ \begin{aligned}
+ S&=\frac12|y_A-y_B|\,|x_P-x_Q|\,\left|-\frac{m^2}2-1\right|\\
+ &=2\sqrt2\sqrt{\frac{1+m^2}{2-m^2}}\ge2.
+ \end{aligned}
+\]
+当且仅当 $m=0$ 时取等，此时 $AB$ 竖直，$PQ$ 水平。
+\aside{点差法的捷径}
+将两端点的椭圆方程相减，整理为
+\[
+ \begin{aligned}
+ &x_M(x_A-x_B)\\
+ &\quad+2y_M(y_A-y_B)=0 .
+ \end{aligned}
+\]
+由于 $x_A-x_B=m(y_A-y_B)$，有 $mx_M+2y_M=0$。不求中点的具体坐标也能确定 $OM$。
+\more{为什么可以分割面积}
+由 $|x_M|\le1$，且双曲线上点的横坐标绝对值至少为 $\sqrt2$，可知 $M$ 必在线段 $PQ$ 内。它又是 $AB$ 的中点，两条对角线在内部相交。
+\more{面积中的交叉项}
+若对角线向量为 $(u,v)$ 和 $(p,q)$，四边形的面积为
+\[
+ \tfrac12|uq-vp|.
+\]
+可把对角线交点作为原点，沿其中一条对角线分割四边形，将两块三角形的面积相加。
+\follow[方法联系]{F8-3}{由坐标直接求面积，可以把倾斜角和两条长度中的根式合并处理。}
+\returnmain
+
+\lesson[拓展]{70}{L70}{动圆切线与椭圆共轭方向}{反过来，可以先给出一组运动的切线，再从斜率积判断所对应的椭圆半径是否共轭。}
+\flowexample{点 $Q(u,v)$ 在椭圆 $x^2/12+y^2/4=1$ 上运动。以 $Q$ 为圆心、$\sqrt3$ 为半径作圆。过原点作圆的两条切线，分别与椭圆交于 $A,B$（每条任取一个交点）。求 $OA^2+OB^2$。}
+\flowstep{切线存在性}
+$OQ\ge2>\sqrt3$，恒有两条不同切线。若两条切线均非竖直直线，设其方程为 $y=kx$。由点到直线的距离，
+\[
+ (ku-v)^2=3(1+k^2).
+\]
+故斜率方程为 $(u^2-3)k^2-2uvk+v^2-3=0$。利用 $u^2+3v^2=12$ 得
+\[
+ k_1k_2=\frac{v^2-3}{u^2-3}=-\frac13.
+\]
+\flowstep{共轭关系的识别}
+上式恰为 $-b^2/a^2$，因此两条半径共轭，得
+\[
+ \boxed{OA^2+OB^2=12+4=16}.
+\]
+\fig{\begin{tikzpicture}[scale=1.02]
+\draw[main](0,0)ellipse(3.464 and 2);
+\draw[muted](1.732,1.732)circle(1.732);
+\draw[hot](0,2.12)--(0,0)--(3.65,0);
+\pt{0,0}{below left}{O}\pt{0,2}{above left}{A}\pt{3.464,0}{right}{B}\pt{1.732,1.732}{above right}{Q}
+\draw[aux](0,1.732)--(1.732,1.732)--(1.732,0);
+\end{tikzpicture}}
+若存在竖直切线，则 $u^2=3$，由椭圆方程知 $v^2=3$。此时两坐标轴均为切线，结论仍成立。
+\aside{半径的来源}
+设一般椭圆上动圆半径为 $r$。若希望两切线方向共轭，应有
+\[
+ \frac{v^2-r^2}{u^2-r^2}
+ =-\frac{b^2}{a^2}.
+\]
+整理为
+\[
+ a^2v^2+b^2u^2
+ =(a^2+b^2)r^2.
+\]
+左端恒为 $a^2b^2$，故
+\[
+ r=\frac{ab}{\sqrt{a^2+b^2}}.
+\]
+\more{两类构型的联系}
+这一半径与垂直半径所张弦的定圆半径相同。前者从动点到过原点直线的距离出发，后者从原点到动弦的距离出发，化简后都出现了 $a^{-2}+b^{-2}$。
+\follow{D9.2}{与动圆相切的半径和与椭圆相切的直线，所用垂直条件不同。应逐一核对直角的顶点。}
+\returnmain
+
+\topicpart{例题}{tangentMid}{切点与弦中点的重合}{}
+切线与半径垂直，弦与中点又满足点差法给出的斜率积。如果半径的终点恰为弦的中点，两条性质就可以同时应用。
+\flowexample{圆 $M:(x+m)^2+y^2=m^2\ (m>0)$ 在椭圆 $x^2/a^2+y^2/b^2=1\ (a>b>0)$ 内部。椭圆的弦 $AB$ 与圆相切于 $D$，且 $D$ 为弦的中点。若 $MD$ 的斜率为 $-2\sqrt2$，求椭圆的离心率。}
+\flowstep{两个候选的切点}
+圆心为 $M(-m,0)$。半径所在直线有方向向量 $(1,-2\sqrt2)$，其模为 $3$，故
+\[
+ D=M\pm\frac m3(1,-2\sqrt2).
+\]
+由于 $AB\perp MD$，$k_{AB}=\sqrt2/4$。另一方面，$D$ 为椭圆弦中点，故 $k_{AB}k_{OD}=-b^2/a^2<0$，从而 $k_{OD}<0$。
+\fig{\begin{tikzpicture}[scale=1.16]
+\axes{-4.53}{4.55}{-2.25}{2.47}
+\draw[main](0,0)ellipse(4 and 2);
+\draw[muted](-1,0)circle(1);
+\coordinate(A)at(1.333333,1.885618);\coordinate(B)at(-4,0);
+\coordinate(D)at(-1.333333,.942809);\coordinate(V)at(-.666667,-.942809);
+\draw[hot](A)--(B);
+\draw[aux](D)--(V)--(0,0)--(D);
+\begin{scope}[shift={(D)},rotate=19.4712]
+\draw[muted](.23,0)--(.23,-.23)--(0,-.23);
+\end{scope}
+\pt{A}{above right}{A}\pt{B}{below left}{B}
+\pt{-1,0}{below left}{M}\pt{0,0}{below right}{O}
+\pt{D}{above left}{D}\pt{V}{below right}{D'}
+\end{tikzpicture}}
+\captext{直线 $MD$ 与圆相交于两点，只有上方的 $D$ 才能同时成为弦中点。}
+两个候选点的横坐标均为负，因此须取纵坐标为正的一点。此时 $D=(-4m/3,2\sqrt2m/3)$，所以
+\[
+ k_{OD}=-\frac{\sqrt2}{2},\qquad
+ \frac{b^2}{a^2}=-k_{AB}k_{OD}=\frac14.
+\]
+故 $\boxed{e=\sqrt3/2}$。
+\aside{半径的两个方向}
+给出直线 $MD$ 的斜率，尚未指定从 $M$ 出发沿哪个方向走。若取另一个端点
+\[
+ D'=-\frac{2m}3(1,\sqrt2),
+\]
+则 $k_{OD'}=\sqrt2$。此时过 $D'$ 的圆切线与 $OD'$ 的斜率积为正，不符合弦中点条件。
+\more{还可确定什么}
+半轴的比已经确定，半轴本身还没有确定。图中取 $m=1,a=4,b=2$，直线为
+\[
+ y=\frac{\sqrt2}{4}x+\sqrt2 .
+\]
+代入椭圆得到两个横坐标 $-4,4/3$，它们的平均数正是 $-4/3$。因此上述构型可以实现。
+\follow[方法联系]{midproof}{把中点写成坐标后，先用点差法确定它与方向的关系，再利用点在直线上的条件，可以得到整条轨迹。}
+\returnmain
+
+\extend{垂直切线的切点弦}{回到章首问题。过 $T(u,v)$ 向 $x^2/4+y^2=1$ 引两条互相垂直的切线。证明切点弦与椭圆中心的距离会改变，并求它的取值范围。}
+\flowstep{由交点轨迹得到弦心距}
+据蒙日圆的结论，$u^2+v^2=5$。切点弦为 $ux/4+vy=1$，其到原点的距离为
+\[
+ d=\frac1{\sqrt{u^2/16+v^2}}
+ =\frac1{\sqrt{5-15u^2/16}}.
+\]
+$u^2$ 从 $0$ 变化到 $5$，分母从 $\sqrt5$ 变到 $\sqrt5/4$，故
+\[
+ \boxed{\frac1{\sqrt5}\le d\le\frac4{\sqrt5}}.
+\]
+两个端点分别在 $T=(0,\pm\sqrt5)$ 与 $T=(\pm\sqrt5,0)$ 时取得。
+\flowstep{能否与一个偏心的定圆相切}
+取 $T=(0,\pm\sqrt5)$，得到两条直线 $y=\pm1/\sqrt5$。若存在同一个与它们都相切的圆，其圆心必在 $x$ 轴上，半径必为 $1/\sqrt5$。再取 $T=(\pm\sqrt5,0)$，两条直线 $x=\pm4/\sqrt5$ 要求半径为 $4/\sqrt5$，矛盾。因此不存在这样的定圆。
+\flowstep{与第八章的比较}
+若垂直的是两条半径，弦到中心的距离恒为 $2/\sqrt5$。若垂直的是切线，保持不变的量则是 $OT=\sqrt5$。两种条件只有在少数位置会同时成立。
+\aside{为什么还要检查偏心圆}
+$d$ 的变化只能排除以原点为圆心的定圆。若问题没有指定圆心，必须再排除其他圆心的可能性。两对平行弦正好给出了互相矛盾的半径要求。
+\more{重合的四个位置}
+当 $d=2/\sqrt5$ 时，代入主栏的距离公式得 $u^2=4$，进而 $v^2=1$。这四个位置恰为四条顶点切线围成的矩形的四个顶点。
+\follow{L69}{若换成共轭半径，原图中丢失的直角在单位圆中重新出现。利用这种对应可以找到新的不变量。}
+\returnmain
+
+\practice
+\printprob{F9-3}
+\printprob{L67}
+\printprob{L68}
+\printprob{L70}
+\printprob{D9.2}
+\flowstop
+
+\topic{3}{线段比与双弦定值}
+
+\lesson[提升]{69}{L69}{定比分点与仿射圆幂}{}
+\flowexample{在以 $O$ 为中心的椭圆上，$OA,OB$ 为一对共轭半径。取 $M$ 使 $\va{OM}=\frac23\va{OA}$。直线 $BM$ 再交椭圆于 $N$。证明 $BM/BN$ 为定值。}
+\flowstep{保留线段比的变换}
+将椭圆伸缩为单位圆。变换后 $O'A'\perp O'B'$，$O'M'=2/3$。由于 $B,M,N$ 共线，变换前后的 $BM/BN$ 相同。以下省略撇号。
+\fig{\begin{tikzpicture}[scale=2.14]
+\draw[main](0,0)circle(1);
+\draw[muted](0,-1)node[below]{$D$}--(0,1)node[above]{$A$}(0,0)node[below left]{$O$}--(1,0)node[right]{$B$};
+\draw[hot](1,0)--(-.384615,.923077);
+\pt{0,.6667}{right}{M}\pt{-.384615,.923077}{above left}{N}
+\draw[muted](0,.108)--(.108,.108)--(.108,0);
+\end{tikzpicture}}
+\flowstep{圆幂与相似比}
+记 $D$ 为 $A$ 的对径点。由相交弦定理及勾股定理，
+\[
+ BM\cdot MN=AM\cdot MD=\frac59,\qquad BM^2=\frac{13}9.
+\]
+故
+\[
+ \frac{BM}{BN}=\frac{BM^2}{BM^2+BM\cdot MN}
+ =\boxed{\frac{13}{18}}.
+\]
+\aside{变换中的不变量}
+同一直线上的每条线段都以相同比例伸缩，故分点比不变。但不同方向上的长度比例可能不同，原图中不宜直接使用圆幂定理。
+\more{统一参数}
+若 $\va{OM}=s\va{OA}$，$0<s<1$，则在单位圆中
+\[
+ BM^2=1+s^2,
+\]
+\[
+ BM\cdot MN=1-s^2.
+\]
+两式相加后含参项相消，故
+\[
+ \frac{BM}{BN}=\frac{1+s^2}2.
+\]
+\more{极限位置}
+当 $s$ 趋于 $0$ 时，$M$ 趋于圆心，比例趋于 $1/2$。当 $s$ 趋于 $1$ 时，$M,N$ 均趋于 $A$，比例趋于 $1$。
+\follow{D9.3}{同一弦上的线段比在伸缩前后保持不变。若改为抛物线，直接把弦中点的坐标参数化也可以研究定值。}
+\returnmain
+
+\topicpart{探究}{parallelDivision}{平行线与同一个分点参数}{}
+在一个有两条割线的图形中，若所求结论含有平行关系，可以先问两条线上是否有相同的分点比。这样就能同时减少两个交点的未知坐标。
+\flowexample{椭圆 $x^2/4+y^2=1$ 的左顶点为 $A$，下顶点为 $B$。点 $P=(3,t)$，直线 $PA,PB$ 分别再交椭圆于 $D,C$。能否使四边形 $ABCD$ 为梯形且 $CD\parallel AB$？}
+\fig{\begin{tikzpicture}[scale=1.67]
+\draw[sea,thick](0,0)ellipse(2 and 1);
+\draw[aux](3,-1.16)--(3,1.89)node[above]{$x=3$};
+\coordinate(A)at(-2,0);\coordinate(B)at(0,-1);\coordinate(P)at(3,1.5);
+\coordinate(D)at(.941176,.882353);\coordinate(C)at(1.764706,.470588);
+\draw[muted](A)--(P)--(B);
+\draw[hot](A)--(B)(D)--(C);
+\pt{A}{left}{A}\pt{B}{below}{B}\pt{P}{right}{P}
+\pt{C}{right}{C}\pt{D}{above left}{D}
+\end{tikzpicture}}
+\flowstep{两条割线上的同一比例}
+当 $P,A,B$ 不共线时，$CD\parallel AB$ 等价于存在同一实数 $\lambda$，使
+\[
+ D=A+\lambda(P-A),\qquad C=B+\lambda(P-B).
+\]
+将 $D=(-2+5\lambda,\lambda t)$，$C=(3\lambda,-1+\lambda(t+1))$ 分别代入椭圆，约去已知的根 $\lambda=0$，得
+\[
+ \lambda=\frac{20}{25+4t^2}
+ =\frac{8(t+1)}{9+4(t+1)^2}.
+\]
+整理后 $(2t-3)(4t^2+5)=0$，唯一实根为 $t=3/2$。此时 $P,A,B$ 不共线， $\lambda=10/17$，两点都在相应线段内部，四点互异，故所求点为 $\boxed{P(3,3/2)}$。
+\flowstep{定比条件的另一种用法}
+在 $x^2/4+y^2=1$ 内取 $P=(1,1/4)$。若两条弦 $AC,BD$ 分别满足 $\va{AP}=2\va{PC},\ \va{BP}=2\va{PD}$，求 $AB$ 的方程。
+设 $A=(x,y)$，则 $C=((3-x)/2,(3/4-y)/2)$。把 $C$ 代入椭圆，利用 $x^2+4y^2=4$ 消去二次项，
+\[
+ (3-x)^2+4(3/4-y)^2=16
+ \quad\Longrightarrow\quad x+y=-1/8.
+\]
+$B$ 也满足此式，故 $AB$ 的方程为 $x+y+1/8=0$。
+\aside{先作一次向量减法}
+若分点参数相同，便有
+\[
+ \va{DC}=(1-\lambda)\va{AB}.
+\]
+反过来，若两直线平行，在 $\triangle PAB$ 中用相似比即可恢复同一参数。三点共线时没有这个三角形，必须另行排除。
+\more{比值与有向线段}
+若 $\va{AP}=\lambda\va{PB}$，以任意点为参考原点，有
+\[
+ \bm p=\frac{\bm a+\lambda\bm b}{1+\lambda}.
+\]
+$\lambda=-1$ 会导致 $A=B$，因而不表示两不同点所确定的分点。
+\more{抛物线上的短解}
+在 $y^2=4x$ 上取 $A,B$，若 $P(2,1)$ 满足
+\[
+ \va{AP}=\tfrac17\va{PB},
+\]
+则 $\bm b=8\bm p-7\bm a$。令 $A=(s^2,2s)$，得到
+\[
+ (8-14s)^2=4(16-7s^2).
+\]
+故 $s=0$ 或 $1$，直线 $AB$ 的斜率分别为 $1/2,-1$。
+\more{两点存在的检验}
+第二题得到的直线到原点的距离小于 $1$，故穿过椭圆内部，确有两个交点。按同一分点比还原 $C,D$，两点也都在椭圆上。
+\follow{L71}{两条弦过同一点时，若分点比没有给出，可改用同一参数表示各自的中点。}
+\returnmain
+
+\topicpart{探究}{sameRatio}{等面积与直线上的两个比}{}
+把分点参数写在一条弦上，可以求直线与坐标轴的交点。若两条直线上的分点比同时出现，则它们的乘积恰好表示一对三角形的面积比。
+\flowexample{在椭圆 $x^2/2+y^2=1$ 上，过右焦点 $F(1,0)$ 作非水平弦 $AB$。过点 $A$ 作水平线与右准线 $x=2$ 交于 $D$。证明 $BD$ 经过定点。}
+设弦为 $x=my+1$。联立可得
+\[
+ (m^2+2)y^2+2my-1=0,\qquad y_A+y_B=2my_Ay_B .
+\]
+在直线 $BD$ 上，令纵坐标为零，交点的横坐标为
+\[
+ \frac{2y_B-x_By_A}{y_B-y_A}
+ =1+\frac{y_B-my_Ay_B}{y_B-y_A}=\frac32.
+\]
+所以 $BD$ 过 $(3/2,0)$。这里没有分别求出 $A,B$ 的坐标。
+\flowexample{椭圆 $x^2+3y^2=4$ 上有一对关于原点对称的点 $A(-1,1)$ 与 $B(1,-1)$。取椭圆上异于 $A,B$ 的点 $P$，直线 $PA,PB$ 分别与 $x=3$ 交于 $M,N$。若两交点存在且 $S_{PAB}=S_{PMN}$，求 $P$。}
+\fig{\begin{tikzpicture}[scale=1.64]
+\coordinate(A)at(-1,1);\coordinate(B)at(1,-1);\coordinate(P)at(1.666667,.638285);
+\coordinate(M)at(3,.457428);\coordinate(N)at(3,3.914854);
+\draw[main](0,0)ellipse(2 and 1.154701);
+\draw[aux](3,-1.23)--(3,4.15);
+\draw[muted](A)--(M)(B)--(N);
+\draw[hot](P)--(A)--(B)--cycle (P)--(N)--(M)--cycle;
+\pt{A}{above left}{A}\pt{B}{below}{B}\node[dot]at(P){};\node[above left,yshift=4pt]at(P){$P$};
+\pt{M}{right}{M}\pt{N}{right}{N}
+\end{tikzpicture}}
+设 $P=(x,y)$。用两边及夹角的正弦计算面积，两夹角相等或互补，故
+\[
+ 1=\frac{S_{PMN}}{S_{PAB}}=\frac{PM}{PA}\frac{PN}{PB}
+ =\frac{|3-x|}{|x+1|}\frac{|3-x|}{|x-1|}.
+\]
+即 $(3-x)^2=|x^2-1|$。当 $|x|<1$ 时无实解，当 $|x|>1$ 时得 $x=5/3$。代回椭圆得
+\[
+ \boxed{P=(5/3,\ \pm\sqrt{33}/9)} .
+\]
+\aside{把纵坐标作为参数}
+第一题若用 $y=k(x-1)$，须另查竖直弦。题设已经排除水平弦，直接用 $x=my+1$ 就能一次覆盖所有允许的方向。
+\more{消去乘积}
+两根之和与积的分母相同，消去分母后有
+\[
+ my_Ay_B=\frac{y_A+y_B}2.
+\]
+代入截距公式，剩下的分子恰好是分母的一半。定点来自这个消去关系。
+\more{正弦的作用}
+面积比可以直接写成两个长度比的乘积，是因为同一组直线组成的角只有相等或互补两种可能。若两三角形对应的边并不在同一直线上，就不能略去正弦因子。
+\more{绝对值不能提前去掉}
+若 $|x|<1$，应解
+\[
+ (3-x)^2=1-x^2.
+\]
+整理为 $x^2-3x+4=0$，判别式为负。若 $x=\pm1$，有一条直线竖直，题设已经排除。
+\follow{L71}{将横坐标写成纵坐标的一次式，还能借助两根之和得到一组倒斜率定值。}
+\returnmain
+
+\lesson[提升]{71}{L71}{抛物线双弦与倒斜率定值}{上一题中保留的是线段比。对右开口抛物线，两个端点的横纵坐标差之比还能写成纵坐标的和。}
+\flowexample{过定点 $H(3,4)$ 作 $y^2=4x$ 的两条不同割线 $AB,CD$，其中点为 $M,N$。对纵坐标不同的两点定义 $s_{UV}=(x_U-x_V)/(y_U-y_V)$。证明}
+\[
+ s_{AD}+s_{BC}-s_{MN}=2.
+\]
+\flowstep{倒斜率的可加性}
+因 $x=y^2/4$，故 $s_{UV}=(y_U+y_V)/4$ 对曲线上任意两异点成立。立即有
+\[
+ s_{AD}+s_{BC}=s_{AB}+s_{CD}.
+\]
+令 $s_{AB}=m,s_{CD}=n$，则 $m\ne n$。
+\flowstep{中点的参数方程}
+写 $AB:x=m(y-4)+3$，与抛物线联立得
+\[
+ y^2-4my+16m-12=0.
+\]
+由韦达定理，$y_M=2m$，再代回直线得 $x_M=2m^2-4m+3$。同理 $N=(2n^2-4n+3,2n)$。所以
+\[
+ s_{MN}=\frac{2m^2-4m-2n^2+4n}{2m-2n}=m+n-2.
+\]
+两式相减即得原结论。此处 $M,N$ 一般不在原抛物线上，不能直接套用曲线上两点的公式。
+\aside{为何选倒斜率}
+右开口抛物线上，两个不同点的纵坐标必不相同，因此可统一使用 $\Delta x/\Delta y$。竖直弦也有此量，其值为 $0$。
+\more{交点存在条件}
+由判别式，
+\[
+ 16(m-1)(m-3)>0.
+\]
+故 $m<1$ 或 $m>3$，另一割线的参数同理。仅有 $m\ne n$ 还不足以保证都是割线。
+\more{常数的来源}
+将 $H$ 改为 $(h,k)$，则中点变为
+\[
+ (2m^2-km+h,2m).
+\]
+横坐标差消去了 $h$，故最终常数只由纵坐标决定，为 $k/2$。
+\follow{D9.3}{用参数消去弦的方向之后，可以得到所有弦中点所在的曲线。双交点的判别式会在轨迹上留下缺口。}
+\returnmain
+
+\extend{过定点的弦中点轨迹}{在抛物线 $y^2=4x$ 上，过 $H(3,4)$ 的直线截得两个不同的点。设两交点的中点为 $M$。求 $M$ 的轨迹，说明它是否为一条完整的抛物线。}
+\flowstep{消去弦的方向}
+沿用 $x=m(y-4)+3$，则 $x_M=2m^2-4m+3,y_M=2m$。消去 $m$ 得
+\[
+ x_M=\frac12(y_M-2)^2+1.
+\]
+然而，只有 $m<1$ 或 $m>3$ 时才有两个不同交点。因此还要限制 $y_M<2$ 或 $y_M>6$。
+\fig{\begin{tikzpicture}[x=.62cm,y=.66cm]
+\axes{-.7}{13.8}{-1.26}{7.78}
+\draw[muted,dashed,domain=-1:7.2,samples=100]plot({(\x)^2/4},\x);
+\draw[light,domain=2:6,samples=55]plot({.5*(\x-2)^2+1},\x);
+\draw[main,domain=-1.05:2,samples=60]plot({.5*(\x-2)^2+1},\x);
+\draw[main,domain=6:6.96,samples=35]plot({.5*(\x-2)^2+1},\x);
+\draw[hot,dashed](0,1)--(5,6)(-.5,2.8333)--(12.6,7.2);
+\pt{3,4}{above left}{H}\hollow{1,2}{right}{(1,2)}\hollow{9,6}{below right}{(9,6)}
+\end{tikzpicture}}
+\captext{两处空心点对应两条切线。粗实线为可取轨迹，中间的浅色部分应删去。}
+\flowstep{反向验证}
+任取上述两段曲线上的点 $(x_0,y_0)$，令 $m=y_0/2$。于是 $m<1$ 或 $m>3$，交点方程有两个不同实根。由根与系数的关系，中点的纵坐标为 $y_0$，再代回直线得横坐标恰为 $x_0$。
+\flowstep{临界点的含义}
+$m=1,3$ 时，直线与抛物线相切，交点重合。此时虽然仍可代入中点公式，但不满足“两个不同点”的条件。
+\aside{点差法的另一条路}
+设中点为 $(u,v)$，两端纵坐标为 $v+t,v-t$。两横坐标的平均值为
+\[
+ u=\frac{v^2+t^2}{4}.
+\]
+要求 $t\ne0$，故 $4u>v^2$。将 $u=(v-2)^2/2+1$ 代入，得
+\[
+ (v-2)(v-6)>0.
+\]
+这与判别式得到的范围相同。
+\more{定点自身的检验}
+$(3,4)$ 虽满足消元后的等式，却在应删去的中间部分。过 $H$ 的弦不可能以 $H$ 为中点，因为 $H$ 在原抛物线的外侧。
+\follow{post9}{切线交点也能走出一条抛物线。是否有遗漏部分，要看能否从轨迹上的任一点反求两个不同参数。}
+\returnmain
+
+\topicpart{拓展}{closure}{抛物线内接三角形的闭合}{}
+\flowexample{在抛物线 $y^2=x$ 上取三个不同的点 $U,V,W$。若直线 $UV,UW$ 均与圆 $(x-2)^2+y^2=1$ 相切，证明 $VW$ 也与这个圆相切。}
+当 $U$ 为原点时，另外两点关于 $x$ 轴对称。两条斜边所在直线为 $x=\pm\sqrt3\,y$，所以 $V,W$ 的横坐标都等于 $3$。此时第三边所在直线 $x=3$ 确实与圆相切。把 $U$ 移出原点，原有的对称性消失了。
+\fig{\begin{tikzpicture}[scale=1.14]
+\foreach\off/\t/\p/\q in {0/0/1.7320508/-1.7320508,5.35/2/.2152504/-1.5485838}{
+\begin{scope}[xshift=\off cm]
+\draw[main,domain=-2.075:2.075,samples=75]plot({(\x)^2},\x);
+\draw[warm,line width=.91pt](2,0)circle(1);
+\coordinate(U)at({\t*\t},\t);\coordinate(V)at({\p*\p},\p);\coordinate(W)at({\q*\q},\q);
+\draw[muted,line width=.88pt](V)--(U)--(W);\draw[hot](W)--(V);
+\ifdim\t pt=0pt
+\pt{U}{left}{U}\pt{V}{above left}{V}
+\else
+\pt{U}{above left}{U}\pt{V}{left}{V}
+\fi
+\pt{W}{below left}{W}\node[dot]at(2,0){};
+\end{scope}}
+\end{tikzpicture}}
+\captext{两图取 $U=(0,0)$ 和 $U=(4,2)$。红色弦 $VW$ 随 $U$ 的移动而改变方向。}
+\flowstep{同一点引出的两条切线}
+设 $P(t)=(t^2,t)$，$U=P(u),V=P(v),W=P(w)$。直线 $UV$ 的方程为
+\[
+ x-(u+v)y+uv=0.
+\]
+圆心到这条直线的距离等于 $1$，故 $(2+uv)^2=1+(u+v)^2$。将 $v$ 换成 $w$ 也成立。于是 $v,w$ 是同一个方程
+\[
+ (u^2-1)t^2+2ut+3-u^2=0
+\]
+的两个不同根。由韦达定理，
+\[
+ v+w=-\frac{2u}{u^2-1},\qquad vw=\frac{3-u^2}{u^2-1}.
+\]
+\flowstep{用第三条弦检验}
+现在考察 $VW$。只需把同一个相切条件中的 $u,v$ 换成 $v,w$。由于
+\[
+ (2+vw)^2=\frac{(u^2+1)^2}{(u^2-1)^2}
+          =1+\frac{4u^2}{(u^2-1)^2}=1+(v+w)^2,
+\]
+所以第三条直线与圆相切。三条弦首尾相接，构成了一个闭合三角形。
+\aside{为什么选纵坐标}
+抛物线的横坐标是纵坐标的平方，所以弦方程对两个参数完全对称。前两条边共用一个参数 $u$，另外两个参数自然成为一元二次方程的根。
+\more{参数的例外}
+若 $u=\pm1$，关于 $t$ 的方程退化为一次方程，只能找到一个有限的参数，无法得到题设中的三个点。
+
+若 $u^2\ne1$，判别式为
+\[
+ 4\bigl[(u^2-\tfrac32)^2
+      +\tfrac34\bigr]>0.
+\]
+代入 $t=u$，左端为 $u^4+3>0$。因此两个根既互不相等，也都不同于 $u$。
+\more{边与边所在的直线}
+点到直线的距离等于半径，可以说明直线与圆相切。若要判断圆是否为三角形的内切圆，还应检查三个切点是否都在线段上。
+\follow{closingCircle}{固定抛物线，把圆心与半径改为参数。闭合条件将给出它们之间的关系。}
+\returnmain
+
+\topicpart{拓展}{closingCircle}{闭合条件与圆心的反求}{}
+半径为 $r>0$ 的圆，圆心在抛物线 $y^2=x$ 的轴上，记为 $(m,0)$。要求上述闭合性质对无穷多个不同的起点成立，求 $m$ 与 $r$ 的关系。
+\flowstep{保留圆心坐标}
+相切条件变为
+\[
+ (m+ut)^2=r^2\bigl[1+(u+t)^2\bigr].
+\]
+令 $h=u^2-r^2$，则 $v,w$ 是方程
+\[
+ ht^2+2u(m-r^2)t+m^2-r^2(1+u^2)=0
+\]
+的两根。先排除 $h=0$ 的两个取值，得
+\[
+ v+w=\frac{-2u(m-r^2)}h,\qquad
+ vw=\frac{m^2-r^2-r^2u^2}h.
+\]
+\flowstep{先看最高次项}
+若第三条直线也相切，就有 $(m+vw)^2=r^2[1+(v+w)^2]$。代入并乘以 $h^2$，得
+\[
+ \begin{aligned}
+ &[(m-r^2)u^2+m^2-mr^2-r^2]^2\\
+ &\qquad=r^2[(u^2-r^2)^2+4u^2(m-r^2)^2].
+ \end{aligned}
+\]
+等式对无穷多个 $u$ 成立，两边对应幂次的系数必相等。比较 $u^4$ 的系数，便有 $(m-r^2)^2=r^2$，即
+\[
+ \boxed{m=r^2+r\quad\text{或}\quad m=r^2-r}.
+\]
+\flowstep{检验其余各项}
+记 $d=m-r^2$。把 $d^2=r^2$ 代回，得 $m^2-mr^2-r^2=dr^2$。左边变为 $r^2(u^2+r^2)^2$，右边也化为同一式。因此条件充分。取足够大的 $|u|$ 时，点 $P(u)$ 在圆外，有两条不同的切线，除去有限个特殊位置即可得到无穷多组三点。
+\flowstep{两个圆心的几何位置}
+对 $y^2=4x$ 和半径为 $2$ 的圆，按旁栏的比例换算，得到两个圆心。左图的三个切点都在三角形的边上，右图有两个切点在边的延长线上。
+\fig{\begin{tikzpicture}
+\begin{scope}[scale=.535]
+\draw[main,domain=-4.85:4.85,samples=80]plot({\x*\x/4},\x);
+\draw[muted](0,0)--(5,4.472136)--(5,-4.472136)--cycle;
+\draw[hot](3,0)circle(2);
+\node[dot]at(3,0){};\node[below]at(3,-4.86){$(3,0)$};
+\end{scope}
+\begin{scope}[xshift=5.14cm,yshift=-.88cm,scale=.398]
+\draw[main,domain=-3.64:7.05,samples=110]plot({\x*\x/4},\x);
+\coordinate(U)at(4,4);\coordinate(Z)at(-1,0);
+\pgfmathsetmacro{\pv}{(4+sqrt(37))/3}
+\pgfmathsetmacro{\pw}{(4-sqrt(37))/3}
+\coordinate(V)at({\pv*\pv},{2*\pv});\coordinate(W)at({\pw*\pw},{2*\pw});
+\draw[hot](Z)circle(2);
+\draw[muted](U)--(V)--(W)--cycle;
+\foreach\first/\last in {U/V,U/W,V/W}{%
+\coordinate(T)at($(\first)!(Z)!(\last)$);
+\draw[aux](\first)--(T);\fill[ink](T)circle[radius=2.75pt];}
+\draw[muted](U)--(V)--(W)--cycle;
+\foreach\ptname in {U,V,W,Z}{\node[dot]at(\ptname){};}
+\node[below]at(3.2,-4.32){$(-1,0)$};
+\end{scope}
+\end{tikzpicture}}
+\aside{恒等式的依据}
+两个多项式若在无穷多个不同的实数处取值相同，作差后就有无穷多个零点。第 \ref*{L6} 节的因式定理说明，非零多项式不可能有这么多零点。
+
+\more{原题中的另一个圆}
+令 $r=1$，除去 $m=2$，还得到 $m=0$。此时圆心与抛物线顶点重合。从顶点无法向这个圆引切线，因而应从别的位置出发。
+
+\more{换一条抛物线}
+若抛物线为 $y^2=4x$，圆的半径为 $2$，横纵坐标同时除以 $4$，抛物线化为 $Y^2=X$，半径变为 $1/2$。新圆心的横坐标为
+\[
+ \frac14\pm\frac12.
+\]
+恢复原来的比例，圆心为 $(3,0)$ 或 $(-1,0)$。
+\more{结论的范围}
+这是一类庞塞莱闭合问题。这里证明的是抛物线与轴上定圆组成的三角形情形。若改变边数或圆心位置，须重新建立相应的闭合条件。
+\returnmain
+
+\practice
+\printprob{R9.3}
+\printprob{D9.3}
+\printprob{L69}
+\printprob{L71}
+\flowstop
+
+\topic{4}{圆锥截面与焦点}
+
+\ground{F9-4}{圆锥、轴截面与球的切线}{}
+\flowstep{从平面到空间}
+将直角三角形的一条直角边固定为轴，绕轴旋转一周，斜边扫过的侧面就是圆锥面。斜边所在的直线称为母线。延长母线越过锥顶，可以得到上下两叶。
+
+经过锥轴的平面称为轴截面所在平面。它与一叶的交线是夹角固定的两条射线。球心在锥轴上时，截到的圆是球的大圆。
+\fig{\begin{tikzpicture}[scale=.83]
+\draw[muted](-3.2,0)--(0,6.4)--(3.2,0);
+\draw[aux](0,-.28)--(0,6.6);
+\draw[main](0,2.4)circle(1.78885);
+\draw[hot](0,2.4)--(1.6,3.2);
+\draw[aux](-1.6,3.2)--(1.6,3.2);
+\draw[muted](1.343,3.071)--(1.472,2.814)--(1.729,2.943);
+\pt{0,6.4}{above left}{V}\pt{0,2.4}{below left}{C}\pt{1.6,3.2}{right}{M}\pt{2.6,1.2}{right}{P}
+\end{tikzpicture}}
+\flowstep{切圆与等长关系}
+若截面圆与母线相切于 $M$，则 $CM\perp VM$。绕轴旋转，切点 $M$ 描出一个与锥轴垂直的圆，圆上各点与锥顶的距离都等于 $VM$。
+
+设球外一点 $P$ 向球引切线，切于 $M$。在直角三角形 $PCM$ 中有 $PM=\sqrt{PC^2-r^2}$。对同一个 $P$ 和同一个球，这个长度与切点的选择无关。
+\groundnote{球与平面相切}
+若球心到平面的距离恰为半径，平面与球只有一个公共点 $F$，它就是垂足。平面内任一经过 $F$ 的直线都垂直于 $CF$，故都是球的切线。
+\more{截面中的斜线}
+研究一张斜截平面时，选取经过锥轴且垂直于它的平面来观察。两平面的交线在图中表现为一条斜线。球心到这条线的垂距恰是球心到斜截平面的距离。
+\more{内切圆与旁切圆}
+圆心在角平分线上的圆，若与角的一边相切，也与另一边相切。再要求它与第三边所在直线相切，可在第三边两侧分别得到内切圆和一个旁切圆。\sectlink{L72}用到这一构造。
+\follow{L72}{在斜截平面两侧各放一个球，每个球给出一对相等的切线段。两对长度相加，恰好落在同一条母线上。}
+\returnmain
+
+\lesson[拓展]{72}{L72}{丹德林球与圆锥截线}{椭圆的两个焦点，正好是两只球与斜截平面的切点。}
+\flowstep{几何构型}
+设一个斜平面截直圆锥的一叶，截线闭合且非圆。在截面两侧各置一个内切于圆锥并与截平面相切的球。球与截平面的切点记为 $F_1,F_2$，与锥面的切点分别组成两个平行圆。
+\fig{\begin{tikzpicture}[scale=.53]
+\draw[muted](-5.9,0)--(0,11.8)node[above]{$V$}--(5.9,0);
+\draw[main](0,9.1333)circle(1.19257);\draw[main](0,3.8)circle(3.57771);
+\draw[aux](-1.0667,9.6667)--(1.0667,9.6667)(-3.2,5.4)--(3.2,5.4);
+\draw[hot](-3.35,9.475)--(4.5,5.55);
+\node[dot]at(-.5333,8.0667){};\node[dot]at(1.6,7){};\draw[muted,thin](-.5333,8.0667)--(-2.9,8.0667)node[left]{$F_1$}(1.6,7)--(1.02,4.54)node[below left]{$F_2$};
+\pt{2.6667,6.4667}{above right}{P}
+\pt{1.0667,9.6667}{right}{M}\pt{3.2,5.4}{right}{N}
+\end{tikzpicture}}
+\captext{轴截面示意。图中的斜线为截平面与轴截面的交线。}
+\flowstep{距离和不变的证明}
+任取截线上一点 $P$，过它的圆锥母线与两切圆分别交于 $M,N$。从同一点向同一球所引切线段等长，故
+\[
+ PF_1=PM,\qquad PF_2=PN.
+\]
+因 $P$ 在 $M,N$ 之间，$PF_1+PF_2=MN$。两个切圆固定，每条母线被其截得的长度都相等，故距离和为常数。两切点就是椭圆的焦点。
+\aside{球的存在依据}
+取经过锥轴且垂直于截平面的轴截面。两母线与斜截线围成三角形。取其内切圆和位于斜截线另一侧的旁切圆，圆心都在锥轴上。绕锥轴旋转两个圆得到相应的球。
+\more{切线段等长}
+设球心为 $C$，球半径为 $r$，由直角三角形可得
+\[
+ PM^2=PC^2-r^2.
+\]
+右端与接触位置无关。这一论证与平面圆幂定理的切线情形完全一致。
+\more{双曲线情形}
+若截面穿过两叶，在每一叶各取一个切球，$P$ 位于两接触点所夹线段之外。此时两段长度相减得到 $|PF_1-PF_2|=MN$，因而引出双曲线定义。
+\follow{D9.4}{若截平面平行于一条母线，可以用一只球和切圆所在平面，构造抛物线的焦点与准线。}
+\returnmain
+
+\topicpart{拓展}{cylinder}{双叶截线与圆柱的斜截面}{}
+\flowstep{两只球与距离差}
+当截平面穿过圆锥的两叶，在每叶中各放一个与锥面及截平面都相切的球。设两球与截平面相切于 $F_1,F_2$。取截线上的点 $P$，过 $P$ 的母线与两球分别相切于 $M,N$。
+\fig{\begin{tikzpicture}[scale=1.01]
+\draw[muted](-1.98,-3.96)--(1.98,3.96)(-1.98,3.96)--(1.98,-3.96);
+\draw[aux](0,-3.78)--(0,3.78);
+\draw[main](0,2.23607)circle(1)(0,-2.23607)circle(1);
+\draw[aux](-.894427,1.788854)--(.894427,1.788854)(-.894427,-1.788854)--(.894427,-1.788854);
+\draw[hot](1,-3.75)--(1,3.75);
+\node[dot]at(0,0){};\node[left,xshift=-3pt]at(0,0){$V$};
+\node[dot]at(1,2.23607){};\draw[muted,thin](1,2.23607)--(1.71,2.66)node[right]{$F_1$};
+\node[dot]at(1,-2.23607){};\draw[muted,thin](1,-2.23607)--(1.74,-2.72)node[right]{$F_2$};
+\pt{-.894427,-1.788854}{left}{N}
+\node[dot]at(.894427,1.788854){};\draw[muted](.894427,1.788854)--(.34,1.04)--(-.19,1.04)node[left,fill=white,inner sep=.5pt]{$M$};
+\node[dot]at(1,2){};\draw[muted](1,2)--(1.71,1.45)node[right]{$P$};
+\begin{scope}[xshift=5.23cm]
+\draw[muted](-1,-2.5)rectangle(1,2.5);
+\draw[main](0,-1.5)circle(1)(0,1.5)circle(1);
+\draw[aux](0,-2.5)--(0,2.5)(-1,1.5)--(1,1.5)(-1,-1.5)--(1,-1.5);
+\draw[hot](-1.08,-1.20748)--(1.08,1.20748);
+\draw[muted](0,1.5)--(.745356,.833333)(0,-1.5)--(-.745356,-.833333);
+\pt{0,1.5}{above left}{O_1}\pt{0,-1.5}{below right}{O_2}
+\pt{1,1.5}{right}{M}\pt{1,-1.5}{right}{N}
+\node[dot]at(.745356,.833333){};\draw[muted](.745356,.833333)--(1.49,.33)node[right]{$F_1$};
+\node[dot]at(-.745356,-.833333){};\draw[muted](-.745356,-.833333)--(-1.47,-.37)node[left]{$F_2$};
+\pt{0,0}{above left}{K}
+\end{scope}
+\end{tikzpicture}}
+\captext{左图为截平面穿过圆锥两叶的轴截面，右图为圆柱的轴截面。粗线表示截平面。}
+图中 $P$ 位于线段 $MN$ 的延长线上，因而
+\[
+ |PF_1-PF_2|=|PM-PN|=MN.
+\]
+母线绕轴转动时，两切圆之间沿母线量得的距离 $MN$ 不变，故截线满足双曲线的定义。
+\flowexample{在底面半径为 $1$、高为 $5$ 的圆柱内放入两个半径均为 $1$ 的球。两球分别与上、下底面及侧面相切。一平面从两球之间穿过且与两球相切，求所得截面椭圆的离心率。}
+\flowstep{由母线求长轴}
+两球心的距离为 $5-2=3$。过截线上任一点的母线，与两球相切的点分别位于两个球心的高度，故两切点相距 $3$。沿用椭圆截线的距离和证明，截面椭圆的长轴长为 $2a=3$。
+\flowstep{由球心连线求焦距}
+两个球心到截平面的距离均为 $1$，且在平面两侧。球心连线在截平面上的投影为 $F_1F_2$，沿法线方向的分量长为 $2$，故
+\[
+ 2c=\sqrt{3^2-2^2}=\sqrt5,\qquad
+ \boxed{e=\frac{\sqrt5}3}.
+\]
+\aside{球与切点的位置}
+在左图中，两个球心分居锥顶两侧，截线上一点到两焦点的距离，等于它沿同一条母线到两个切点的距离。只要看清 $M,N,P$ 的顺序，就可以决定用和还是用差。
+\more{圆柱的切圆}
+球和圆柱侧面相切的点构成圆。圆恰在球的赤道位置，不同母线上的切点高度相同。这才保证了两切点间距离都等于球心距。
+\more{斜截线的位置}
+右图中 $K$ 是两球心连线的中点。由对称性，斜截线过 $K$。在直角三角形 $KO_1F_1$ 中，
+\[
+ KO_1=3/2,\quad O_1F_1=1.
+\]
+因而 $KF_1=\sqrt5/2$，同样得到半焦距。
+\more{短轴的检验}
+由 $b^2=a^2-c^2$ 得 $b=1$。垂直于图面、经过 $K$ 的圆柱直径恰在截平面中，它就是短轴。
+\more{结果的推广}
+若底面半径为 $r$，圆柱高为 $h>4r$，两个球半径都为 $r$，则
+\[
+ e=\sqrt{1-\frac{4r^2}{(h-2r)^2}}.
+\]
+当 $h$ 逐渐减小到 $4r$ 时，两球恰好相切，截面也随之成为圆。
+\follow{D9.4}{若截平面平行于圆锥的一条母线，第二个焦点的位置将由一条准线代替。}
+\returnmain
+
+\extend{一个切球与抛物线的准线}{选读。截平面 $\alpha$ 不过锥顶，且恰有一个母线方向与它平行。设一个球内切于圆锥，并与 $\alpha$ 相切于 $F$。球与锥面的切圆所在平面为 $\beta$，令 $l=\alpha\cap\beta$。证明截线上任一点 $P$ 到 $F$ 与到 $l$ 的距离相等。}
+\flowstep{先比较两条切线段}
+过 $P$ 的母线与切圆交于 $M$，过 $P$ 在 $\alpha$ 内作 $PH\perp l$，$H\in l$。由于 $PM$ 与 $PF$ 分别是从同一点向球引出的切线段，所以 $PF=PM$。下面只须证明 $PM=PH$。
+\flowstep{再比较倾斜角}
+$\beta$ 与锥轴垂直，故每一条母线与 $\beta$ 所成的锐角相等，记作 $\theta$。抛物线截面的轴向，即 $\alpha$ 内垂直于 $l$ 的方向，平行于那条与截平面平行的母线，故 $PH$ 与 $\beta$ 所成的角也是 $\theta$。
+\fig{\begin{tikzpicture}[scale=1.07]
+\foreach\t/\L in {0/M,4.65/H}{
+\begin{scope}[xshift=\t cm]
+\draw[muted](-.35,0)--(3.25,0);
+\draw[main](0,0)--(2.55,2.35);
+\draw[aux](2.55,2.35)--(2.55,0)node[below]{$K$};
+\draw[muted](2.32,0)--(2.32,.23)--(2.55,.23);
+\draw[hot](.72,0)arc(0:42.66:.72);\node at(22:1){$\theta$};
+\pt{0,0}{below}{\L}\pt{2.55,2.35}{above}{P}
+\end{scope}}
+\end{tikzpicture}}
+\captext{分别在两个垂直截面内观察。$K$ 为 $P$ 到平面 $\beta$ 的垂足，两图的 $PK$ 相同。}
+\flowstep{同高与同角}
+由 $PK=PM\sin\theta=PH\sin\theta$，得 $PM=PH$。于是 $PF=PH$，即 $P$ 到定点 $F$ 与定直线 $l$ 等距。它们分别是该抛物线的焦点和准线。
+\aside{平行方向的准确含义}
+在圆锥轴截面中，一条斜截线若与一侧母线平行，就会形成抛物线截面。这里取的是与截平面垂直的轴截面，且截平面内只有一条母线方向。若有两条这样的方向，则属于双曲线情形。
+\more{垂直于交线的理由}
+上述轴截面垂直于 $\alpha$，同时含有锥轴，故也垂直于 $\beta$。两平面的交线 $l$ 垂直这个轴截面。因而在 $\alpha$ 内垂直 $l$ 的方向，正好平行于轴截面中的斜截线。
+\follow[方法联系]{L52}{在平面内选取过焦点且垂直准线的方向为坐标轴，利用相同的等距条件即可导出 $y^2=2px$。}
+\returnmain
+
+\topicpart{推广}{sliceAngle}{截平面的倾角与离心率}{}
+把抛物线证明中用到的两段长度保留下来，只改变截平面的倾斜程度，就能用一个比值区分三类截线。
+\flowstep{同一段垂线的两种表示}
+沿用切球、焦点 $F$、切圆所在平面 $\beta$ 及交线 $l$，截平面不过锥顶。记母线与 $\beta$ 所成的角为 $\theta$，截平面与 $\beta$ 所成的角为 $\varphi$，其中 $0<\varphi\le90^\circ$。
+
+从截线上的点 $P$ 向 $\beta$ 作垂线 $PK$，向 $l$ 作垂线 $PH$。如前所证，沿母线量到切点的长度 $PM=PF$。分别从母线和截平面观察，
+\[
+ PK=PM\sin\theta=PH\sin\varphi .
+\]
+故在截线上恒有
+\[
+ \boxed{\frac{PF}{PH}=\frac{\sin\varphi}{\sin\theta}}.
+\]
+点到焦点与对应准线的距离之比就是离心率。于是 $\varphi<\theta$ 时得椭圆，$\varphi=\theta$ 时得抛物线，$\varphi>\theta$ 时得双曲线。
+\flowexample{若母线与切圆所在平面成 $45^\circ$ 角，把截平面与该平面所成的角依次取为 $30^\circ,45^\circ,60^\circ$，求三条截线的离心率。}
+依次代入得 $\sqrt2/2,\ 1,\ \sqrt6/2$。三种截线中，同高关系始终不变，改变的是斜线长度的比。
+\aside{为什么量到交线}
+$PH$ 位于截平面中，且垂直于两平面的交线 $l$。因此 $PH$ 与平面 $\beta$ 所成的角就是两平面的夹角。若从 $P$ 任意连到 $l$ 上一点，这个角一般会变小。
+\more{与平面内的方程相接}
+对椭圆 $x^2/a^2+y^2/b^2=1$，右焦点为 $(c,0)$，右准线为 $x=a^2/c$。由焦半径公式，
+\[
+ \frac{PF}{PH}
+ =\frac{a-cx/a}{a^2/c-x}
+ =\frac ca.
+\]
+双曲线右支相应的分子与分母同时换号，比值仍为 $c/a$。
+\more{水平截面}
+$\varphi=0$ 时两平面平行，有限的交线 $l$ 不再存在。这时截线为圆，离心率为零。不能再作到 $l$ 的垂线。
+\follow[方法联系]{doubleAngle}{离心率给出了从焦点到准线的距离关系，有时还会带来特殊的角度关系。}
+\returnmain
+
+\practice
+\printprob{F9-4}
+\printprob{R9.4}
+\printprob{D9.4}
+\printprob{L72}
+\flowstop
+
+\pre{切线、轨迹与坐标伸缩}
+\task{01\enspace 切点弦}{从点 $T(3,0)$ 向椭圆 $x^2/4+y^2=1$ 引两条切线，切点为 $A,B$。求直线 $AB$ 的方程及弦长。}
+\task{02\enspace 伸缩后的方向}{在单位圆上取两条相互垂直且斜率均存在的半径，将横坐标乘 $2$，纵坐标保持不变。求两条新半径所在直线的斜率积。}
+\task{03\enspace 平移后的焦点}{求抛物线 $x^2=4(y+1)$ 的顶点、焦点和准线。点 $C(2,0)$ 在该抛物线上，它到焦点的距离是多少？}
+\fig{\begin{tikzpicture}[scale=1.55]
+\draw[main](0,0)ellipse(2 and 1);
+\draw[aux](-2.25,0)--(3,0);
+\draw[muted](1.3333,.74536)--(3,0)--(1.3333,-.74536);
+\draw[hot](1.3333,.74536)--(1.3333,-.74536);
+\pt{1.3333,.74536}{above}{A}\pt{1.3333,-.74536}{below}{B}
+\pt{3,0}{right}{T}\pt{0,0}{below}{O}
+\end{tikzpicture}}
+\splitans
+\explain{01}{设切点为 $(u,v)$，切线 $ux/4+vy=1$ 过 $T$，故 $u=4/3$。代回椭圆方程得 $v=\pm\sqrt5/3$，故 $AB$ 所在直线为 $x=4/3$，弦长为 $2\sqrt5/3$。}{切点坐标须同时满足曲线方程和切线过定点的条件。}
+\explain{02}{设原斜率为 $k_1,k_2$，则 $k_1k_2=-1$。伸缩后，横坐标差加倍，两个斜率各减半，斜率积为 $-1/4$。}{两条新半径一般不再垂直。原方向若恰沿两坐标轴，伸缩后仍垂直。}
+\explain{03}{抛物线由 $x^2=4y$ 向下平移 $1$ 个单位得到，顶点为 $(0,-1)$，焦点为 $(0,0)$，准线为 $y=-2$。所求距离为 $2$。}{平移时顶点、焦点和准线同时移动，焦点与顶点的距离保持不变。}
+
+\post{定面积切线三角形与动点轨迹}{从面积的三次关系到焦点、准线的等距关系。}
+\eg{过抛物线 $x^2=4y$ 上两点 $A,B$ 作切线，交于 $C$。若 $S_{\triangle ABC}=4$，求 $C$ 的轨迹。又设 $h$ 为 $C$ 到直线 $y=-2$ 的距离，求使 $|CT|/h$ 恒为 $1$ 的定点 $T$。}
+\step{切线交点与面积}
+设 $A=(2u,u^2)$，$B=(2v,v^2)$。切线分别为 $y=ux-u^2$ 与 $y=vx-v^2$，故 $C=(u+v,uv)$。
+由\sectlink{L59}的面积公式，或将两边向量的行列式取绝对值再减半，得
+\[
+ 4=\frac12|u-v|^3,\qquad (u-v)^2=4.
+\]
+设 $C=(x,y)$，则 $x^2-4y=(u-v)^2=4$。
+\fig{\begin{tikzpicture}[scale=1.02]
+\draw[axis](-3,0)--(4,0)node[right]{$x$};
+\draw[axis](0,-2.25)--(0,2.9)node[above]{$y$};
+\draw[main,domain=-3.25:3.25]plot(\x,{(\x)^2/4});
+\draw[hot,domain=-3.25:3.25]plot(\x,{(\x)^2/4-1});
+\draw[muted](-1,.25)--(3,2.25)--(1,-.75)--cycle;
+\draw[aux](-3,-2)--(3.5,-2)node[right]{$y=-2$};
+\draw[aux](0,0)--(1,-.75)--(1,-2);
+\pt{-1,.25}{above}{A}\pt{3,2.25}{above left}{B}\pt{1,-.75}{below right}{C}\pt{0,0}{above right}{T}
+\end{tikzpicture}}
+\step{轨迹的完备性}
+反之，任取 $x^2=4(y+1)$ 上一点，取 $u=x/2+1$，$v=x/2-1$ 即可还原两切点。故轨迹为整条抛物线。由焦点、准线定义可取 $T=(0,0)$。
+\insight{参数差的几何意义}
+设 $M$ 为弦 $AB$ 的中点，则 $M,C$ 的横坐标相同，纵坐标差为
+\[
+ \frac{u^2+v^2}{2}-uv
+ =\frac{(u-v)^2}{2}.
+\]
+以竖直中线 $CM$ 将三角形分成两半，面积也可写成
+\[
+ \tfrac12 CM\cdot|x_A-x_B|.
+\]
+这解释了立方项的来源。
+\more{定点的唯一性}
+若另有一点 $T'$ 也满足条件，则轨迹上任一点到 $T,T'$ 等距，整条抛物线都在同一条垂直平分线上，矛盾。
+\more{两条曲线的区别}
+切点在原抛物线上，切线交点在向下平移得到的抛物线上。两条曲线的焦点不同。
+\finish{若面积改为 $S>0$，求动点轨迹相对于原抛物线的平移距离。}{由 $|u-v|^3=2S$ 得 $x^2-4y=(2S)^{2/3}$。轨迹由原抛物线下移 $(2S)^{2/3}/4$ 个单位得到。}

@@ -1,0 +1,25 @@
+% 在调用处平移并选定等长的横纵单位
+\coordinate(p)at(1,1);\coordinate(q)at(.8,.2);\coordinate(o)at(0,0);
+\def\weave#1#2#3#4#5#6#7{%
+\draw[lake!#1!mist,line width=.37pt] #3--#5;
+\draw[nocturne!#1!lake,line width=.40pt] #3--#6;
+\draw[mist!#1!lake,line width=.40pt] #6--#2;
+\draw[lake!#1!nocturne,line width=.37pt] #2--#5;}
+\input{threads}
+\draw[nocturne,line width=.92pt](o)ellipse(2 and 1.7320508);
+\draw[white,fill=white,line width=2.3pt](.5,.5)ellipse(.7637626 and .6614378);
+\def\weave#1#2#3#4#5#6#7{%
+\draw[clay!#1!sun,line width=.36pt] #4--#7;}
+\input{threads}
+\draw[clay,line width=1.15pt](.5,.5)ellipse(.7637626 and .6614378);
+% k=3/5 与 −5，五组作图中的第三组
+\coordinate(a)at(1.3978804,1.2387283);\coordinate(b)at(-1.8303129,-.6981877);
+\coordinate(c)at(.8897583,1.5512084);\coordinate(d)at(1.4403388,-1.2016939);
+\coordinate(e)at(-.2162162,.2702703);\coordinate(f)at(1.1650485,.1747573);
+\draw[nocturne,line width=.76pt](1.61,-2.05)--(.6777778,2.6111111);
+\draw[nocturne,line width=.76pt](-2.06,-.836)--(1.98,1.588);
+\draw[nocturne,line width=.90pt](e)--(f);
+\foreach\z in {a,b,c,d,e,f}{\filldraw[draw=white,line width=.72pt,fill=nocturne](\z)circle[radius=.94mm];}
+\fill[sun](.6777778,2.6111111)circle[radius=2.95mm];
+\filldraw[draw=white,line width=1.15pt,fill=nocturne](p)circle[radius=2.2mm];
+\filldraw[draw=white,line width=1.15pt,fill=sun](q)circle[radius=2.2mm];

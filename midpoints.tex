@@ -1,0 +1,56 @@
+% 原椭圆 3x²+4y²=12，过点 P=(1,1) 的斜率为 k 的弦
+% 沿 (1,k) 方向从中点走到两端。先求中点，再求半弦的横坐标差。
+\newcommand{\pairchord}[4]{%
+\pgfmathsetmacro{\slopek}{#1}
+\pgfmathsetmacro{\denomk}{3+4*\slopek*\slopek}
+\pgfmathsetmacro{\abscissa}{4*\slopek*(\slopek-1)/\denomk}
+\pgfmathsetmacro{\ordinate}{3*(1-\slopek)/\denomk}
+\pgfmathsetmacro{\spanx}{sqrt((12-3*\abscissa*\abscissa-4*\ordinate*\ordinate)/\denomk)}
+\coordinate(#4)at(\abscissa,\ordinate);
+\coordinate(#2)at({\abscissa+\spanx},{\ordinate+\spanx*\slopek});
+\coordinate(#3)at({\abscissa-\spanx},{\ordinate-\spanx*\slopek});}
+\newcommand{\twostrings}[1]{%
+\coordinate(P)at(1,1);\coordinate(Q)at(.8,.2);
+\pairchord{#1}{A}{B}{E}\pairchord{-3/(#1)}{C}{D}{F}}
+\newcommand{\smalltrace}{\draw[sea,dashed,line width=.72pt](.5,.5)ellipse(.7637626 and .6614378);}
+\newcommand{\fivechords}{%
+\foreach \k in {5,2.3,.6,-1,-2.4}{%
+\twostrings{\k}\draw[warm,line width=.84pt](E)--(F);
+\foreach\t in {E,F}{\fill[ink](\t)circle[radius=.64pt];}}}
+% 前五格分别作图，第六格为中点连线的叠合图。
+\newcommand{\fiveviews}{%
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+\foreach \k/\sx/\sy/\showk in {5/0/0/5,2.3/5.32/0/2.3,.6/0/-4.48/0.6,-1/5.32/-4.48/-1,-2.4/0/-8.96/-2.4}{%
+\begin{scope}[shift={(\sx,\sy)}]
+\twostrings{\k}
+\draw[rulecolor,thin](-2.12,0)--(2.12,0)(0,-1.8)--(0,1.8);
+\draw[sea,line width=.81pt](0,0)ellipse(2 and 1.7320508);
+\draw[muted,line width=.64pt](A)--(B)(C)--(D);
+\draw[hot](E)--(F);
+\fill[ink](P)circle[radius=1.65pt];
+\foreach\z in{E,F}{\filldraw[draw=warm,fill=white,line width=.95pt](\z)circle[radius=1.82pt];}
+\node[below=1.5pt]at(0,-1.75){$k=\showk$};
+\end{scope}}
+\begin{scope}[shift={(5.32,-8.96)}]
+\begin{scope}[scale=2.34,shift={(-.5,-.5)}]
+\draw[sea,line width=.88pt](.5,.5)ellipse(.7637626 and .6614378);
+\fivechords
+\filldraw[draw=white,fill=ink,line width=.68pt](.8,.2)circle[radius=1.31pt];
+\draw[muted,thin](.839,.185)--(1.21,.009)node[right=1.3pt]{$Q$};
+\end{scope}
+\node[below=1.5pt]at(0,-1.75){中点连线的交点};
+\end{scope}
+\end{tikzpicture}}
+\newcommand{\markedpair}{%
+\begin{tikzpicture}[scale=2.35]
+\twostrings{.6}
+\draw[light](-2.15,0)--(2.13,0)(0,-1.85)--(0,1.89);
+\draw[main](0,0)ellipse(2 and 1.7320508);
+\smalltrace
+\draw[muted,line width=.95pt](A)--(B)(C)--(D);
+\draw[hot](E)--(F);
+\foreach\z/\pos in {A/above right,B/below left,C/below right,D/above,P/below left,E/above left,F/right}
+{\node[dot,label=\pos:{$\z$}]at(\z){};}
+\node[above right]at(0,0){$O$};
+\node[ring,label=above:{$Q$}]at(Q){};
+\end{tikzpicture}}

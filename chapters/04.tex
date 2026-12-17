@@ -1,0 +1,986 @@
+\unit{4}{三角、向量与平面几何}
+\opening{固定 $A(-2,0),B(2,0)$，点 $C$ 在 $x$ 轴上方运动，且 $CA=2CB$。求 $\triangle ABC$ 面积的最大值，并确定此时 $C$ 的位置。}
+{\begin{tikzpicture}[scale=1.18]
+\draw[axis](-2.6,0)--(5.82,0)node[right]{$x$};
+\draw[axis](0,-.46)--(0,3.24)node[above]{$y$};
+\draw[main](-2,0)--(1.2,1.6)--(2,0);
+\draw[muted,dashed](-2,0)--(4.93333,2.13333)--(2,0);
+\draw[hot](1.2,1.6)--(1.2,0);
+\pt{-2,0}{below}{A}\pt{2,0}{below}{B}\pt{1.2,1.6}{above left}{C_1}\pt{4.93333,2.13333}{above}{C_2}
+\end{tikzpicture}}
+{两种位置都满足 $CA=2CB$。固定的底边为 $AB=4$，面积随高而变。}
+{记 $CB=r$，则 $CA=2r$。由三角形两边之和大于第三边、两边之差小于第三边，得 $r<4<3r$。这说明 $r$ 只能落在 $(4/3,4)$ 内。要确定高度，还需知道边与角如何配合。}
+
+
+\topic{1}{弧度与三角变换}
+
+\ground{F4-1}{角的度量与三角函数}{}
+\flowstep{从角度到弧度}
+半径为 $r$ 的圆上，长度恰为 $r$ 的弧所对的圆心角为 $1$ 弧度。一周的弧长为 $2\pi r$，故一周为 $2\pi$ 弧度。于是 $180^\circ=\pi$ 弧度，$60^\circ=\pi/3$ 弧度。弧度数通常省略单位。
+\flowstep{坐标与边长比}
+取单位圆上的点 $P$，从 $x$ 轴正向逆时针转到 $OP$，转角为 $\theta$。当 $\theta$ 为锐角时，斜边为 $1$，故 $P$ 的横、纵坐标分别为 $\cos\theta,\sin\theta$。这一定义也适用于钝角、负角和超过一周的角。
+\fig{\begin{tikzpicture}[scale=2.13]
+\axes{-1.42}{1.5}{-1.17}{1.23}
+\draw[main](0,0)circle(1);
+\draw[hot](150:1)--(0,0)--(30:1);
+\draw[aux](-.866,0)--(150:1)--(30:1)--(.866,0);
+\node[above right]at(30:1){$P$};\node[above left]at(150:1){$Q$};
+\draw[muted](.43,0)arc(0:30:.43);\node at(15:.674){$\theta$};
+\end{tikzpicture}}
+\flowstep{对称与符号}
+图中 $Q$ 是 $P$ 关于 $y$ 轴的对称点。由横坐标变号、纵坐标不变，
+\[
+ \sin(\pi-\theta)=\sin\theta,\quad
+ \cos(\pi-\theta)=-\cos\theta.
+\]
+点关于 $x$ 轴对称时，横坐标不变，纵坐标变号，故余弦是偶函数，正弦是奇函数。
+\groundnote{常用角的函数值}
+把等边三角形沿高分成两个直角三角形，得到边长比 $1:\sqrt3:2$。等腰直角三角形的边长比为 $1:1:\sqrt2$。
+\[
+\begin{array}{c|cc}
+ \theta&\sin\theta&\cos\theta\\\midrule
+ 0&0&1\\
+ \pi/6&1/2&\sqrt3/2\\
+ \pi/4&\sqrt2/2&\sqrt2/2\\
+ \pi/3&\sqrt3/2&1/2\\
+ \pi/2&1&0
+\end{array}
+\]
+\more{正切与斜率}
+若 $\cos\theta\ne0$，则
+\[
+ \tan\theta=\frac{\sin\theta}{\cos\theta}.
+\]
+这也是直线 $OP$ 的斜率。终边转过半周后斜率不变，因此正切的周期为 $\pi$。
+\more{象限的确定}
+判断符号时先将角增减若干个 $2\pi$，化至 $[0,2\pi)$ 内，再按坐标的正负判断。
+\follow{L27}{同一个正弦值可能属于两个互补角。由正弦定理反求角时，这会产生两组不同三角形。}
+\returnmain
+
+\lesson[基础]{25}{L25}{单位圆与三角函数的周期}{单位圆上转过一整周，端点返回原处。同一三角函数值还可能在一周以内就重复出现。}
+\flowstep{单位圆上的坐标}
+圆心角为 $\theta$ 弧度时，半径为 $r$ 的圆上对应弧长为 $r|\theta|$，扇形面积为 $r^2|\theta|/2$（不超过一周）。在单位圆中，从正 $x$ 轴逆时针转过 $\theta$ 所得端点为 $P(\cos\theta,\sin\theta)$。
+\fig{\begin{tikzpicture}[scale=1.78]
+\axes{-1.35}{1.42}{-1.19}{1.27}
+\draw[main](0,0)circle(1);\draw[hot](0,0)--(125:1)node[above left]{$P$};
+\draw[aux](125:1)--({cos(125)},0)node[below]{$\cos\theta$};
+\draw[aux](125:1)--(0,{sin(125)})node[below right]{$\sin\theta$};
+\draw[hot,->](.36,0)arc(0:125:.36);\node at(52:.51){$\theta$};
+\node[below right]at(1,0){$1$};
+\end{tikzpicture}}
+由 $OP=1$ 有 $\sin^2\theta+\cos^2\theta=1$。当 $\cos\theta\ne0$ 时，直线 $OP$ 的斜率为 $\tan\theta=\sin\theta/\cos\theta$。
+\flowexample{求 $y=2\sin(3x-\pi/2)+1$ 的最小正周期、值域及所有最大值点的横坐标。}
+自变量增加 $2\pi/3$，相位增加 $2\pi$，故最小正周期为 $2\pi/3$。由 $-1\le\sin t\le1$ 得值域 $[-1,3]$。令 $3x-\pi/2=\pi/2+2k\pi$，得
+\[
+ x=\frac\pi3+\frac{2k\pi}3,\qquad k\in\Z.
+\]
+\aside{周期与对称轴}
+对 $A\sin(\omega x+\varphi)+b$，若 $A\omega\ne0$，最小正周期为 $2\pi/|\omega|$。相邻对称轴间距为半个周期。
+\more{倍角的象限}
+若 $\theta$ 是第二象限角，不能直接断定 $\theta/2$ 是第一象限角。由
+\[
+ \theta\in(2k\pi+\tfrac\pi2,
+ 2k\pi+\pi)
+\]
+得半角随 $k$ 的奇偶性落在第一或第三象限。若已知 $\theta$ 为三角形内角，则半角必为锐角。
+\more{正切的定义域}
+当终边落在纵轴上时，正切无定义。正切的最小正周期为 $\pi$，恰对应同一直线的两条相反射线。
+\follow{L79}{乘上 $x$ 后，正弦的零点位置保留，波峰的高度却会改变，因此不能直接沿用正弦函数的周期。}
+\returnmain
+
+\lesson[专题]{26}{L26}{三角恒等变换与辅助角}{同一个角的正弦、余弦同时出现时，可以尝试把两项合并为一次相位平移。}
+\flowstep{和差公式的统一表示}
+由单位向量的数量积可得
+\[
+ \cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta.
+\]
+将 $\beta$ 换为 $-\beta$ 可得余弦和角公式。由余角关系进一步得到
+\[
+ \sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta.
+\]
+令 $\alpha=\beta=x$，即得 $\sin2x=2\sin x\cos x$ 与 $\cos2x=1-2\sin^2x=2\cos^2x-1$。
+\flowexample{求 $f(x)=\sqrt3\sin x+\cos x$ 在 $[0,\pi/4]$ 上的值域。}
+由 $(\sqrt3/2,1/2)=(\cos(\pi/6),\sin(\pi/6))$，
+\[
+ f(x)=2\sin(x+\pi/6),\quad x+\pi/6\in[\pi/6,5\pi/12].
+\]
+此段正弦递增，故值域为 $[1,(\sqrt6+\sqrt2)/2]$。
+\fig{\begin{tikzpicture}[x=2.05cm,y=1.36cm]
+\draw[axis](-.25,0)--(3.45,0)node[right]{$t$};\draw[axis](0,-.2)--(0,2.35)node[above]{$y$};
+\draw[light,domain=0:3.14159,samples=80]plot(\x,{2*sin(deg(\x))});
+\draw[main,domain=.5236:1.309]plot(\x,{2*sin(deg(\x))});
+\foreach \x/\t in {.5236/{\pi/6},1.309/{5\pi/12},3.14159/\pi}{\draw[aux](\x,0)node[below]{$\t$}--(\x,{2*sin(deg(\x))});}
+\draw[aux](0,2)node[left]{$2$}--(1.571,2);
+\end{tikzpicture}}
+\captext{深色部分为允许的相位区间，未包含峰值点。}
+\aside{辅助角的确定}
+对于 $a\sin x+b\cos x$，令 $R=\sqrt{a^2+b^2}>0$，取
+\[
+ \cos\varphi=a/R,\quad
+\]
+\[
+ \sin\varphi=b/R.
+\]
+则原式为 $R\sin(x+\varphi)$。只用正切值确定角度时，应结合 $a,b$ 的符号选择象限。
+\more{半角代换}
+令 $t=\tan(x/2)$，由倍角公式得
+\[
+ \sin x=\frac{2t}{1+t^2},
+\quad
+\]
+\[
+ \cos x=\frac{1-t^2}{1+t^2}.
+\]
+此代换无法表示 $x=(2k+1)\pi$。解方程时应将这些角单独检验。
+\more{等号的限制}
+全域振幅仅给出区间最值的候选值。还须判断取等相位是否在题设范围内。
+\follow{L53}{将 $\sin\theta$ 与 $1\pm\cos\theta$ 化成半角函数，可以把焦点三角形的面积写成一个正切或余切。}
+\returnmain
+
+\topicpart{变式}{trigChain}{倍角链与三角函数的积}{}
+当几个角之间的差看不出规律时，可以先把正弦改写成余弦，或将一个角换成它的余角。若出现连续倍增的角，就可以逐次使用 $\sin 2x=2\sin x\cos x$。
+\flowexample{求 $\sin6^\circ\sin42^\circ\sin66^\circ\sin78^\circ$ 的值。}
+保留第一项，把后三个正弦改成余角的余弦，再按角度从小到大排列，得
+\[
+ P=\sin6^\circ\cos12^\circ\cos24^\circ\cos48^\circ.
+\]
+最小的角为 $6^\circ$。要得到 $\sin12^\circ$，还缺一个 $\cos6^\circ$。两边同乘这个因子，四次使用倍角公式，
+\[
+ \begin{aligned}
+ P\cos6^\circ
+ &=\tfrac12\sin12^\circ\cos12^\circ\cos24^\circ\cos48^\circ\\
+ &=\tfrac14\sin24^\circ\cos24^\circ\cos48^\circ\\
+ &=\tfrac18\sin48^\circ\cos48^\circ
+ =\tfrac1{16}\sin96^\circ.
+ \end{aligned}
+\]
+因为 $\sin96^\circ=\cos6^\circ\ne0$，两边约去 $\cos6^\circ$，得 $\boxed{P=1/16}$。
+\flowstep{一般形式}
+从任意角 $x$ 出发，若 $n$ 为正整数，重复同样的步骤，得
+\[
+ \sin x\prod_{j=0}^{n-1}\cos(2^jx)=\frac{\sin(2^nx)}{2^n}.
+\]
+这里连乘符号表示把 $j=0,1,\ldots,n-1$ 对应的各项相乘。等式对所有实数 $x$ 成立。若要除去左边的 $\sin x$，则须先排除 $x=k\pi$。
+\aside{从结果反找角度}
+若把末项 $\sin96^\circ$ 写成 $\cos6^\circ$，就能预先看出最小角为 $6^\circ$ 的特殊性。求值题中最后出现的角往往会与起始角互余或互补。
+\more{另一种起点}
+对于 $\cos x\cos2x\cos4x$，有时题中没有 $\sin x$。可以先乘再除，得到
+\[
+ \frac{\sin8x}{8\sin x}.
+\]
+这个式子在 $\sin x=0$ 时没有意义，原来的乘积却可以直接代值。
+\more{首项的变化}
+若第一项改为 $\sin84^\circ$，首项由 $\sin6^\circ$ 变成了 $\cos6^\circ$，整个乘积就变为 $\tfrac1{16}\cot6^\circ$。
+\follow[方法联系]{L22}{裂项相消也需要先看清前后项之间差了几步，再决定补上哪个因子。}
+\returnmain
+
+\extend{坐标与角度的双重表示}{在章首构型中，以 $B$ 为起点，令射线 $BC$ 与 $x$ 轴正向所成的角为 $\theta\in(0,\pi)$。已知 $CB=r$。当 $r=2$ 时，求点 $C$ 的坐标和三角形面积。}
+\flowstep{用方向表示坐标}
+把单位圆上与 $\theta$ 对应的点沿半径放大 $r$ 倍，再向右平移 $2$ 个单位，就得到
+\[
+ C=(2+r\cos\theta,r\sin\theta).
+\]
+由 $CA=2r$ 可得
+\[
+ (4+r\cos\theta)^2+r^2\sin^2\theta=4r^2.
+\]
+利用 $\cos^2\theta+\sin^2\theta=1$ 消去平方项，整理得 $16+8r\cos\theta=3r^2$。
+\flowstep{确定角的象限}
+取 $r=2$，得到 $\cos\theta=-1/4$。点 $C$ 在上半平面，故 $\sin\theta=\sqrt{15}/4$，从而
+\[
+ C=\left(\frac32,\frac{\sqrt{15}}2\right),\qquad S=\sqrt{15}.
+\]
+\fig{\begin{tikzpicture}[scale=1.3]
+\draw[axis](-2.53,0)--(3.77,0)node[right]{$x$};
+\draw[main](-2,0)--(1.5,1.93649)--(2,0);
+\draw[aux](1.5,1.93649)--(1.5,0);
+\draw[hot](2.62,0)arc(0:104.4775:.62);\node at(2.54,.74){$\theta$};
+\pt{-2,0}{below}{A}\pt{2,0}{below}{B}\pt{1.5,1.93649}{above}{C}
+\end{tikzpicture}}
+\transition{现在让 $r$ 再次变化。角 $\theta$ 与 $r$ 满足同一等式，因此不能在固定边长的同时任意指定高。}
+\aside{外角与内角}
+$\theta$ 是从 $x$ 轴正向量起的角。三角形内角 $B$ 则从射线 $BA$ 量起，故 $B=\pi-\theta$。两者正弦相同、余弦相反。
+\more{坐标与余弦定理}
+把 $\cos\theta$ 换成 $-\cos B$，原式成为
+\[
+ (2r)^2=4^2+r^2-8r\cos B,
+\]
+恰好是余弦定理。坐标法与边角法只是选择了不同的角作为未知量。
+\follow{D4.2}{保留参数 $r$，把 $S=2r\sin B$ 平方，再用余弦定理消去 $B$，即可只对 $r^2$ 求最值。}
+\returnmain
+
+\practice
+\printprob{F4-1}
+\printprob{L25}
+\printprob{L26}
+\printprob{D4.1}
+\flowstop
+
+\topic{2}{向量与三角形的边角关系}
+
+\ground{F4-2}{向量的坐标与数量积}{}
+\flowstep{起点与终点}
+从 $A(1,2)$ 到 $B(4,3)$，向右走 $3$，向上走 $1$。这段位移记作 $\va{AB}=(3,1)$。坐标相减的顺序为终点减起点。连续经过 $A,B,C$，则 $\va{AB}+\va{BC}=\va{AC}$。
+\flowstep{投影的正负}
+设 $\bm u,\bm v$ 为两个非零向量，夹角为 $\theta$。将起点放在一起，沿 $\bm v$ 的正方向量取 $\bm u$ 的垂直投影，所得有向长度为 $|\bm u|\cos\theta$。
+\fig{\begin{tikzpicture}[scale=1.02]
+\draw[axis](-2.36,0)--(5.14,0);
+\draw[main,->](0,0)--(4.2,0)node[below]{$\bm v$};
+\draw[hot,->](0,0)--(2.5,2.33)node[above]{$\bm u$};
+\draw[aux](2.5,2.33)--(2.5,0)node[below]{$H$};
+\draw[muted](2.28,0)--(2.28,.22)--(2.5,.22);
+\draw[muted](.74,0)arc(0:43:.74);\node at(21:1.07){$\theta$};
+\node[below]at(0,0){$O$};
+\draw[muted,->](0,0)--(-1.7,1.7)node[above]{$\bm w$};
+\draw[aux](-1.7,1.7)--(-1.7,0)node[below]{$K$};
+\end{tikzpicture}}
+\captext{$\bm u$ 沿 $\bm v$ 的投影数量为正，$\bm w$ 沿该方向的投影数量为负。}
+\flowstep{数量积与坐标公式}
+定义 $\bm u\cdot\bm v=|\bm u||\bm v|\cos\theta$。在以两条垂直的单位向量为基底的坐标系中，同方向单位向量的数量积为 $1$，垂直的两单位向量数量积为 $0$。由分配律展开得
+\[
+ (x_1,y_1)\cdot(x_2,y_2)=x_1x_2+y_1y_2.
+\]
+特别地，$\bm u\cdot\bm u=|\bm u|^2$。
+\groundnote{分配律的直观依据}
+把两段连续位移正投影到同一直线上，总的有向长度等于两段有向长度之和。再乘方向向量的长度，就得到数量积对加法的分配律。
+\more{余弦定理}
+在三角形中取
+\[
+ \bm u=\va{AB},\quad
+ \bm v=\va{AC}.
+\]
+则 $\va{BC}=\bm v-\bm u$。将差向量与自身作数量积，
+\[
+ \begin{aligned}
+ a^2&=b^2+c^2\\
+ &\quad-2bc\cos A.
+ \end{aligned}
+\]
+若 $A$ 为直角，便得到勾股定理。反过来，已知三边，可先由上式求 $\cos A$。
+\more{零向量}
+零向量与任何向量的数量积规定为 $0$，但它没有确定的方向，不能代入夹角的余弦公式。
+\follow{L35}{空间中也可沿一个方向作投影。将这个方向选为平面法向量，投影长度就给出点面距离。}
+\returnmain
+
+\ground{F4-3}{圆周角、弦长与正弦定理}{由两边与夹角可以求第三边。若只知道一边和它的对角，外接圆提供了另一种联系。}
+\flowstep{同弧所对的角}
+在圆中，圆周角的两边分别通过弧的两个端点，顶点在这段弧以外。它的大小等于同弧所对圆心角的一半。先考虑一边经过圆心的情形。
+\fig{\begin{tikzpicture}[scale=1.79]
+\draw[main](0,0)circle(1.38);
+\coordinate(A)at(156:1.38);\coordinate(B)at(-24:1.38);\coordinate(C)at(54:1.38);
+\draw[hot](A)--(B)--(C)--cycle;
+\draw[muted](0,0)--(C);
+\draw[muted](-24:.43)arc(-24:54:.43);
+\draw[muted]($(A)+(-24:.52)$)arc(-24:15:.52);
+\node[above left]at(A){$A$};\node[below right]at(B){$B$};\node[above right]at(C){$C$};\node[below left]at(0,0){$O$};
+\end{tikzpicture}}
+图中 $AB$ 为直径，$OA=OC$，故 $\angle OAC=\angle ACO$。$\angle BOC$ 为 $\triangle AOC$ 的外角，等于 $2\angle BAC$。一般位置可过圆周角顶点作直径，将角拆成两个这样的角相加或相减。
+\flowstep{弦的长度}
+设圆半径为 $R$，弦 $BC$ 所对圆周角为 $A$。当 $A$ 为锐角时，过 $O$ 作弦的垂线，将 $BC$ 平分，得 $BC=2R\sin A$。钝角情形用补角，直角情形弦为直径，公式都成立。
+\flowstep{三条边的共同常数}
+对 $\triangle ABC$ 的外接圆分别应用弦长公式，得
+\[
+ \frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C}=2R.
+\]
+\groundnote{图形中的补角}
+若两个圆周角的顶点位于同一条弦的两侧，它们所对的两段弧合成一周，故两个圆周角互补。这也说明圆内接四边形的对角互补。
+\more{面积公式}
+以边 $c=AB$ 为底。由 $C$ 到直线 $AB$ 的距离为 $b\sin A$，故
+\[
+ S=\frac12bc\sin A.
+\]
+钝角情形垂足在边的延长线上，此时仍有 $\sin(\pi-A)=\sin A$。再代入 $\sin A=a/(2R)$，得
+\[
+ S=\frac{abc}{4R}.
+\]
+\more{两解的来源}
+已知角的正弦，只能确定弦长。圆周角的顶点可以落在弦的两侧，故有时会产生一锐一钝两个候选角。
+\follow{L31}{用相等的圆周角寻找相似三角形，就能得到割线段乘积不变的结论。}
+\returnmain
+
+\lesson[基础]{27}{L27}{正弦定理与两解问题}{由 $a/\sin A=b/\sin B$ 求出 $\sin B$ 后，$B$ 的可能值还须满足三角形内角和。}
+\flowstep{边角关系}
+在 $\triangle ABC$ 中，$a,b,c$ 依次为角 $A,B,C$ 的对边，$R$ 为外接圆半径。由弦长公式有
+\[
+ \frac a{\sin A}=\frac b{\sin B}=\frac c{\sin C}=2R.
+\]
+面积为 $S=\frac12bc\sin A=abc/(4R)$。
+\flowexample{已知 $A=30^\circ$，$b=6$，$a=4$，判断三角形个数并求 $c$。}
+以 $A$ 为原点，射线 $AB$ 为正横轴，取 $C(3\sqrt3,3)$。以 $C$ 为圆心、$4$ 为半径作圆，与射线有两个交点。
+\fig{\begin{tikzpicture}[scale=.89]
+\coordinate(A)at(0,0);\coordinate(C)at(5.196,3);
+\draw[axis](A)--(9.3,0);\draw[main](A)--(C);
+\draw[hot](2.078, .496)arc(218.8:321.2:4);
+\draw[main](2.55,0)--(C)--(7.842,0);\draw[aux](C)--(5.196,0);
+\draw[muted](4.92,0)--(4.92,.276)--(5.196,.276);
+\pt{0,0}{below}{A}\pt{5.196,3}{above}{C}\pt{2.55,0}{below left}{B_1}\pt{7.842,0}{below right}{B_2}
+\node[below]at(5.196,0){$H$};\node at(1.38,.33){$30^\circ$};
+\end{tikzpicture}}
+由 $CH=3$，得 $HB_i=\sqrt{4^2-3^2}=\sqrt7$。故 $c=3\sqrt3\pm\sqrt7$，两值均为正。
+\flowstep{锐角条件下的解数}
+当 $A$ 为锐角，记 $h=b\sin A$。若 $a<h$ 则无解，若 $a=h$ 则一解，若 $h<a<b$ 则两解，若 $a\ge b$ 则一解。其中 $a=b$ 时另一个交点为 $A$，应排除退化三角形。
+\aside{补角的筛选}
+由正弦定理得 $\sin B=3/4$。若锐角解为 $B_0$，钝角候选为 $\pi-B_0$。因 $\sin B_0>\sin A$ 且 $A$ 为锐角，得 $B_0>A$，故两个候选都满足 $A+B<\pi$。
+\more{钝角与直角}
+若 $A\ge90^\circ$，则 $A$ 为最大角，须有 $a>b$。此时 $C$ 到射线 $AB$ 上的点的距离从 $b$ 开始严格增大，因此 $a>b$ 也是有一解的充分条件。
+\more{余弦定理的验证}
+由 $a^2=b^2+c^2-2bc\cos A$ 得
+\[
+ c^2-6\sqrt3c+20=0.
+\]
+其两根正好对应圆与射线的两个交点。
+\thread{角的选择}{章首有 $\sin B=2\sin A$。单独给出 $A$ 时，可能出现两个不同的 $B$。用正弦值代替角时要保留两支。}
+\returnmain
+
+\lesson[专题]{28}{L28}{余弦定理与倍角三角形}{两角的正弦之比给出边长之比。反过来，边长的二次关系也可以通过余弦定理还原成角的关系。}
+\flowexample{在 $\triangle ABC$ 中，若 $a^2=b^2+bc$，求 $A$ 与 $B$ 的关系。}
+\flowstep{由余弦定理消去平方项}
+两式相减并利用 $c>0$，
+\[
+ b^2+bc=b^2+c^2-2bc\cos A
+ \quad\Longrightarrow\quad c-b=2b\cos A.
+\]
+由正弦定理，$\sin C-\sin B=2\sin B\cos A$。代入 $\sin C=\sin(A+B)$，并用
+\[
+ 2\sin B\cos A=\sin(A+B)-\sin(A-B),
+\]
+可得 $\sin B=\sin(A-B)$。
+\flowstep{角的范围与增解排除}
+由 $a>b$ 知 $A>B$，故 $B,A-B\in(0,\pi)$。两角相等或互补。若互补，则 $A=\pi$，与三角形内角条件矛盾。因此 $A-B=B$，即 $\boxed{A=2B}$。
+\fig{\begin{tikzpicture}[scale=1.02]
+\coordinate(A)at(0,4);\coordinate(B)at(6.928,0);\coordinate(C)at(0,0);
+\draw[main](A)--(B)--(C)--cycle;
+\draw[aux](A)--(2.309,0)node[below]{$D$};\draw[hot](A)++(-90:.68)arc(-90:-30:.68);\draw[hot](B)++(150:1.1)arc(150:180:1.1);
+\node at(.37,2.77){$2B$};\node at(5.45,.37){$B$};
+\pt{0,4}{above}{A}\pt{6.928,0}{below}{B}\pt{0,0}{below}{C}
+\end{tikzpicture}}
+\captext{当 $B=30^\circ$ 时，$A=60^\circ$，虚线 $AD$ 为角平分线。}
+\aside{几何证法}
+反过来，若 $A=2B$，在 $BC$ 上取 $D$，使 $AD$ 平分 $A$。由 $\angle BAD=B$ 得 $AD=BD$。
+
+又 $\triangle ACD\sim\triangle BCA$，故
+\[
+ \frac{CD}{CA}=\frac{CA}{CB},
+\quad CD=\frac{b^2}a.
+\]
+由角平分线定理，
+\[
+ CD=\frac{ab}{b+c}.
+\]
+联立即得 $a^2=b(b+c)$。这表明题设与结论互为充要条件。
+\more{范围的附加信息}
+$C=\pi-3B>0$ 给出 $0<B<\pi/3$。利用倍角关系进一步求最值时，应保留这一约束。
+\follow{L53}{焦点三角形中，已知的是两边之和或差。平方后与余弦定理相减，正好留下两边的乘积。}
+\returnmain
+
+\extend{由边角关系求面积上界}{仍设 $CA=2CB$，令 $CB=r$。试只用边长和角的关系求章首三角形面积的最大值。}
+\flowstep{把面积化为一个变量}
+余弦定理给出 $(2r)^2=16+r^2-8r\cos B$，故
+\[
+ \cos B=\frac{16-3r^2}{8r}.
+\]
+面积 $S=2r\sin B$。由于内角 $B$ 的正弦为正，比较面积可以改为比较面积的平方，
+\[
+ \begin{aligned}
+ S^2&=4r^2-\frac{(16-3r^2)^2}{16}\\
+ &=10r^2-\frac9{16}r^4-16.
+ \end{aligned}
+\]
+\flowstep{配方与取等}
+令 $t=r^2$。以 $t$ 为自变量，右端恰为一个二次式，
+\[
+ S^2=\frac{256}{9}-\frac9{16}\left(t-\frac{80}9\right)^2.
+\]
+所以 $S\le16/3$。当 $r=4\sqrt5/3$ 时，$4/3<r<4$，三边可以构成三角形，故上界能达到。
+\flowstep{还原最高点}
+上一节求得 $x_C=2+r\cos\theta$。因 $\cos\theta=-\cos B$，有
+\[
+ x_C=2-\frac{16-3r^2}{8}=\frac{3r^2}{8}=\frac{10}3.
+\]
+又 $y_C=S/2=8/3$，故 $C=(10/3,8/3)$。
+\aside{取等点的位置}
+最高点的横坐标大于 $2$。这表示垂足在 $AB$ 的延长线上，角 $B$ 为钝角。若预先把垂足限制在线段 $AB$ 内，所得结果会偏小。
+\more{平方的条件}
+这里面积为正，平方保持大小顺序。若比较的量可能为负数，平方后得到的往往只是绝对值的大小次序。
+\follow{D4.3}{最高点的横坐标 $10/3$ 还可以在运算开始前就确定。关键在于把两个距离平方展开后消去一次项。}
+\returnmain
+
+\practice
+\printprob{F4-2}
+\printprob{F4-3}
+\printprob{L27}
+\printprob{L28}
+\printprob{D4.2}
+\flowstop
+
+\topic{3}{向量恒等式与面积比}
+
+\lesson[基础]{29}{L29}{向量的数量积与四点恒等式}{}
+\flowstep{数量积的两种表示}
+设非零向量 $\bm u=(x_1,y_1),\bm v=(x_2,y_2)$ 夹角为 $\theta\in[0,\pi]$，则
+\[
+ \bm u\cdot\bm v=|\bm u||\bm v|\cos\theta=x_1x_2+y_1y_2.
+\]
+向量 $\bm u$ 在 $\bm v$ 方向上的投影数量为 $\bm u\cdot\bm v/|\bm v|$，可以为负。
+\flowexample{设 $M$ 是 $BC$ 的中点。证明 $\va{AB}\cdot\va{AC}=AM^2-BC^2/4$，并推导中线长公式。}
+\fig{\begin{tikzpicture}[scale=.96]
+\draw[main](0,0)node[below]{$B$}--(2.5,3)node[above]{$A$}--(7,0)node[below]{$C$}--cycle;
+\draw[hot,->](2.5,3)--(3.5,0)node[below]{$M$};
+\foreach\x in {1.75,5.25}{\draw(\x-.07,-.13)--(\x+.07,.13);}
+\end{tikzpicture}}
+令 $\bm u=\va{AM},\bm v=\va{MC}$。由 $\va{AB}=\bm u-\bm v$ 与 $\va{AC}=\bm u+\bm v$，相乘即得结论。再由余弦定理，
+\[
+ AM^2=\frac{b^2+c^2-a^2}{2}+\frac{a^2}4
+ =\frac{2b^2+2c^2-a^2}{4}.
+\]
+\flowstep{四点恒等式}
+对任意四点，将距离平方写为位置向量之差的平方，展开并合并，得
+\[
+ 2\va{AC}\cdot\va{BD}=AD^2+BC^2-AB^2-CD^2.
+\]
+据此，无须建立坐标系也能由四边长判定两条对角线是否垂直。
+\aside{方向与符号}
+将 $\va{BD}$ 换成 $\va{DB}$，数量积变号。可取正方形以外的矩形检验符号。例如 $A(0,0)$、$B(3,0)$、$C(3,2)$、$D(0,2)$，则
+\[
+ (3,2)\cdot(-3,2)=-5.
+\]
+\more{中点的构造依据}
+两条向量的和与差分别沿中线与底边，故数量积可由两段长度唯一确定。一般地，
+\[
+ 4\bm u\cdot\bm v
+ =|\bm u+\bm v|^2
+\]
+\[
+ {}-|\bm u-\bm v|^2.
+\]
+该恒等式也称极化恒等式。
+\more{垂直判断}
+当两向量均非零时，数量积为零等价于垂直。零向量没有确定的方向。
+\follow{L55}{用两端点方程相减时，平方差分解出的和对应中点，差则对应弦的方向。}
+\returnmain
+
+\lesson[提升]{30}{L30}{重心坐标与面积比}{中点是两端点的等权平均。若用不相等的权数，向量关系就会记录一般的分点比。}
+\flowstep{位置向量的唯一表示}
+若 $A,B,C$ 不共线，$u+v+w=1$ 且
+\[
+ \va{OP}=u\va{OA}+v\va{OB}+w\va{OC},
+\]
+则 $\va{AP}=v\va{AB}+w\va{AC}$。由于 $\va{AB},\va{AC}$ 不共线，系数唯一。若 $u,v,w>0$，则 $P$ 在三角形内部，并有
+\[
+ S_{PBC}:S_{PCA}:S_{PAB}=u:v:w.
+\]
+\fig{\begin{tikzpicture}[scale=.87]
+\coordinate(A)at(0,0);\coordinate(B)at(8,0);\coordinate(C)at(2.6,4.3);\coordinate(P)at(3.7,2.15);
+\fill[pale](A)--(P)--(B)--cycle;
+\draw[main](A)node[below]{$A$}--(B)node[below]{$B$}--(C)node[above]{$C$}--cycle;
+\draw[hot](A)--(P)--(B)(C)--(P);\node[above right]at(P){$P$};
+\node at(1.95,2.1){$v$};\node at(4.82,2.05){$u$};\node at(3.9,.8){$w$};
+\end{tikzpicture}}
+\captext{字母表示相应小三角形占总面积的比例。}
+\reason{以 $AB$ 为底，因 $\va{AP}=v\va{AB}+w\va{AC}$，垂直于 $AB$ 的分量为 $\va{AC}$ 相应分量的 $w$ 倍，故 $S_{PAB}=wS_{ABC}$。其余同理。}
+\flowexample{若 $\va{PA}+2\va{PB}+3\va{PC}=\bm0$，$2\va{QA}+3\va{QB}+5\va{QC}=\bm0$，求 $\va{QP}$。}
+以 $A$ 为原点，$\va{AP}=\frac13\va{AB}+\frac12\va{AC}$，$\va{AQ}=\frac3{10}\va{AB}+\frac12\va{AC}$。相减得 $\va{QP}=\frac1{30}\va{AB}$。
+\aside{归一化的作用}
+对 $P$ 的关系式，将系数同除以 $6$，得到权重 $(1/6,1/3,1/2)$。对 $Q$ 同除以 $10$，得到 $(1/5,3/10,1/2)$。
+
+两点关于 $C$ 的权重相同，故到 $AB$ 的有向距离相同。由此在计算前即可判断 $PQ\parallel AB$。
+\more{重心的特例}
+三权重均为 $1/3$ 时，$P$ 为重心 $G$，满足
+\[
+ \va{GA}+\va{GB}+\va{GC}
+ =\bm0.
+\]
+若 $M$ 为 $BC$ 的中点，则 $\va{AG}=\frac23\va{AM}$。
+\more{负权重}
+点移至三角形外部时，须采用有向面积。直接以普通面积比作为权重将丢失方向。
+\follow{post4}{当边长平方的系数不相同时，取相应的加权分点为参照点，能消去展开式中的交叉项。}
+\returnmain
+
+\topicpart{探究}{weights}{循环分点与面积比}{}
+\flowexample{在 $\triangle ABC$ 内，$M,N,O$ 依次在线段 $AO,BM,CN$ 上。已知
+\[
+ \frac{AO}{AM}=\frac{BM}{BN}=\frac{CN}{CO}=\frac32.
+\]
+求 $S_{BOC}/S_{ABC}$。}
+\fig{\begin{tikzpicture}[scale=1.13]
+\coordinate(A)at(3.5,4.88);\coordinate(B)at(0,0);\coordinate(C)at(8,0);
+\coordinate(M)at(4.18421,2.31158);\coordinate(N)at(2.78947,1.54105);\coordinate(O)at(4.526316,1.02737);
+\fill[pale](B)--(O)--(C)--cycle;
+\draw[main](A)node[above]{$A$}--(B)node[below]{$B$}--(C)node[below]{$C$}--cycle;
+\draw[hot](A)--(O)(B)--(M)(C)--(N);
+\draw[muted](B)--(O);
+\pt{M}{right}{M}\pt{N}{above left}{N}\pt{O}{below}{O}
+\end{tikzpicture}}
+\flowstep{按分点顺序消元}
+任取参考点 $X$，用 $\bm a,\bm b,\bm c,\bm m,\bm n,\bm o$ 表示从 $X$ 指向相应点的位置向量。由 $AM:MO=2:1$ 及另外两个分点条件，
+\[
+ 3\bm m=\bm a+2\bm o,\quad
+ 3\bm n=\bm b+2\bm m,\quad
+ 3\bm o=\bm c+2\bm n.
+\]
+从最后一式开始，依次代入 $\bm n,\bm m$，得到
+\[
+ 27\bm o=9\bm c+6\bm b+4\bm a+8\bm o.
+\]
+于是 $\bm o=(4\bm a+6\bm b+9\bm c)/19$。故 $\boxed{S_{BOC}/S_{ABC}=4/19}$。
+\flowstep{只追踪一个高度}
+记 $A$ 到 $BC$ 的距离为 $1$ 个单位，$M,N,O$ 到 $BC$ 的距离依次为 $m,n,o$。点 $B,C$ 的高度均为 $0$，所以
+\[
+ m=\frac{1+2o}3,\qquad n=\frac{2m}3,\qquad o=\frac{2n}3.
+\]
+由 $o=4(1+2o)/27$ 得 $o=4/19$。同底三角形的面积比恰为高之比。
+\aside{从质点到权重}
+若在线段两端 $A,O$ 分别放置质量为 $1,2$ 的质点，平衡点 $M$ 满足
+\[
+ 1\cdot AM=2\cdot MO.
+\]
+质量较大的一端离平衡点较近。写成向量，便是正文第一式。
+
+\more{为何出现十九}
+沿三个分点代入一周，原来的 $\bm o$ 乘上了 $(2/3)^3$。把这一项移回左侧，分母自然出现 $3^3-2^3=19$。
+
+\more{分点比例的推广}
+如果三个分点都取相同的比例
+\[
+ \frac{AM}{AO}=\frac{BN}{BM}=\frac{CO}{CN}=t
+\]
+且 $0<t<1$，则高度方程变成
+\[
+ o=t^2(1-t+to).
+\]
+由此得到
+\[
+ \frac{S_{BOC}}{S_{ABC}}
+ =\frac{t^2}{1+t+t^2}.
+\]
+\follow{F8-4}{三点共线以及线段上的分点比在坐标伸缩下保持不变。这个面积比因此与原三角形的形状无关。}
+\returnmain
+
+\extend{距离平方差与外分点}{不设角度，直接从 $CA^2-4CB^2=0$ 出发。能否在 $AB$ 所在直线上找到一个定点 $D$，使 $CD$ 的长度不随 $C$ 改变？}
+\flowstep{用同一起点展开}
+用 $\bm u=\va{DC}$ 表示动向量。则
+\[
+ \begin{aligned}
+ CA^2-4CB^2
+ &=(\va{DA}-\bm u)^2-4(\va{DB}-\bm u)^2\\
+ &=DA^2-4DB^2-3|\bm u|^2\\
+ &\quad-2(\va{DA}-4\va{DB})\cdot\bm u.
+ \end{aligned}
+\]
+式中向量的平方表示它与自身的数量积。若能让最后一项恒为零，就可直接求出 $|\bm u|$。
+\flowstep{确定参照点}
+令 $\va{DA}=4\va{DB}$。若 $D=(d,0)$，由 $-2-d=4(2-d)$ 得 $d=10/3$。此时 $DA=16/3$，$DB=4/3$，代入得
+\[
+ CD^2=\frac13(DA^2-4DB^2)=\frac{64}9.
+\]
+\fig{\begin{tikzpicture}[scale=1.18]
+\draw[axis](-2.55,0)--(5.47,0);
+\draw[main](-2,0)--(3.33333,2.66667)--(2,0);
+\draw[hot](3.33333,2.66667)--(3.33333,0);
+\draw[muted](3.1,0)--(3.1,.233)--(3.33333,.233);
+\pt{-2,0}{below}{A}\pt{2,0}{below}{B}\pt{3.33333,0}{below}{D}\pt{3.33333,2.66667}{above}{C}
+\end{tikzpicture}}
+\captext{取得最大高度时，$CD$ 竖直，$D$ 位于 $AB$ 的延长线上。}
+由 $y_C\le CD=8/3$ 再次得到 $S\le16/3$。这一推导中的等式都可以反向使用，因此上方半圆弧上的点都满足题意。
+\aside{外分点的来由}
+这里的系数 $1,-4$ 异号，要求 $\va{DA},\va{DB}$ 同向。取在 $A,B$ 之间的点无法满足这一点。因此参照点落在线段外。
+\more{与中点的联系}
+若改为 $CA^2+CB^2$，交叉项中出现 $\va{DA}+\va{DB}$，令它等于零就得到中点。正权重的加权平均与负权重的外分点都可以由同一展开得到。
+\follow{post4}{在章末的 $b^2+2c^2$ 中，两个系数同号。使交叉项消失的点在底边内部，分点比为 $1:2$。}
+\returnmain
+
+\practice
+\printprob{L29}
+\printprob{R4.3}
+\printprob{L30}
+\printprob{D4.3}
+\flowstop
+
+\topic{4}{圆与距离比轨迹}
+
+\lesson[提升]{31}{L31}{圆幂定理与托勒密不等式}{}
+\flowstep{相交弦与切割线}
+两直线过点 $P$，分别与同一圆交于 $A,B$ 和 $C,D$。由圆周角及对顶角或公共角可证相似，从而 $PA\cdot PB=PC\cdot PD$。当 $P$ 在圆外，且 $PT$ 为切线时，上式还等于 $PT^2$。
+\fig{\begin{tikzpicture}[scale=.95]
+\draw[main](0,0)circle(2);\draw[hot](-2.4,0)--(4,0)--(1,1.732);
+\draw[aux](0,0)--(1,1.732);
+\pt{-2,0}{below left}{B}\pt{2,0}{below right}{A}\pt{4,0}{right}{P}\pt{1,1.732}{above}{T}\pt{0,0}{below}{O}
+\draw[muted](.89,1.542)--(1.08,1.432)--(1.19,1.622);
+\end{tikzpicture}}
+\flowstep{托勒密不等式}
+对平面上任意四点，恒有
+\[
+ AC\cdot BD\le AB\cdot CD+AD\cdot BC.
+\]
+记四点对应复数依次为 $a,b,c,d$。由恒等式
+\[
+ (a-c)(b-d)=(a-b)(c-d)+(a-d)(b-c)
+\]
+及复数模的三角不等式即可证明。若 $ABCD$ 为按圆周顺序排列的凸圆内接四边形，等号成立。
+\flowexample{圆内接四边形的边长依次为 $3,4,5,6$，一条对角线长为 $x$，求另一条对角线长。}
+两对角线之积为 $3\cdot5+4\cdot6=39$，故所求为 $39/x$。
+\aside{圆幂的符号}
+取圆心 $O$、半径 $r$，过 $P$ 的直线到圆心的垂足为 $H$。由半弦长可得
+\[
+ PA\cdot PB
+ =|PO^2-r^2|.
+\]
+若使用有向线段，乘积就是 $PO^2-r^2$，圆内为负，圆外为正。
+\more{等号的几何理由}
+对凸圆内接四边形，在 $AC$ 上取 $E$ 使 $\angle ABE=\angle DBC$。由同弧所对圆周角相等，可得
+\[
+ \triangle ABE\sim\triangle DBC,
+\]
+\[
+ \triangle CBE\sim\triangle DBA.
+\]
+从而 $AE\cdot BD=AB\cdot CD$，$CE\cdot BD=BC\cdot AD$。两式相加即得等号。
+\more{顺序的要求}
+顶点未按圆周顺序给出时，应先辨认哪两条线段为对角线。
+\follow{L69}{椭圆压缩为单位圆后，可以在圆中计算相交弦的线段乘积，再把同一直线上的比值带回去。}
+\returnmain
+
+\topicpart{探究}{squareChord}{弦上正方形与顶点的距离}{}
+\flowexample{取单位圆上的两点 $A,B$，以弦 $AB$ 为边作正方形 $ABCD$，允许向两侧作图。求圆心 $O$ 到点 $C$ 的距离范围。}
+\flowstep{同一个不等式的两次使用}
+托勒密不等式中换一个乘积放在左端，就可分别给出上、下界。用 $OA=OB=1$、$BC=AB$、$AC=\sqrt2\,AB$，得
+\[
+ \begin{aligned}
+ AC\cdot OB&\le AB\cdot OC+AO\cdot BC,\\
+ AB\cdot OC&\le AC\cdot OB+AO\cdot BC .
+ \end{aligned}
+\]
+同除以 $AB>0$，便有 $\sqrt2-1\le OC\le\sqrt2+1$。
+\fig{\begin{tikzpicture}[scale=1.53]
+\foreach\off/\ang/\s in {0/22.5/-1,3.71/67.5/1}{
+ \begin{scope}[xshift=\off cm]
+ \pgfmathsetmacro{\u}{sin(\ang)}\pgfmathsetmacro{\v}{cos(\ang)}
+ \coordinate(O)at(0,0);\coordinate(A)at(-\u,\v);\coordinate(B)at(\u,\v);
+ \coordinate(C)at(\u,{\v+2*\s*\u});\coordinate(D)at(-\u,{\v+2*\s*\u});
+ \draw[main](0,0)circle(1);
+ \draw[muted](A)--(B)--(C)--(D)--cycle;
+ \draw[aux](O)--(A)(O)--(B);
+ \draw[hot](O)--(C);
+ \ifdim\s pt<0pt
+ \pt{A}{above left}{A}\pt{B}{above right}{B}\pt{C}{right}{C}\pt{D}{left}{D}
+ \else
+ \pt{A}{left}{A}\pt{B}{right}{B}\pt{C}{above right}{C}\pt{D}{above left}{D}
+ \fi
+ \pt{O}{below}{O}
+ \end{scope}}
+\end{tikzpicture}}
+\captext{左图取 $OC$ 的最小值，右图取最大值。两幅图中 $O,A,B,C$ 均共圆。}
+\flowstep{端点与中间值}
+设弦长为 $2\sin\theta$，$0<\theta\le\pi/2$，则圆心到弦的距离为 $\cos\theta$。取弦水平且在圆心上方，由勾股定理，
+\[
+ \begin{aligned}
+ OC^2&=\sin^2\theta+(\cos\theta\pm2\sin\theta)^2\\
+     &=3-2\cos2\theta\pm2\sin2\theta.
+ \end{aligned}
+\]
+取负号且 $\theta=\pi/8$ 得最小值 $(\sqrt2-1)^2$。取正号且 $\theta=3\pi/8$ 得最大值 $(\sqrt2+1)^2$。当 $\theta=\pi/2$ 时两式都等于 $5$，两段连续变化的范围在这里相接。因此
+\[
+ \boxed{OC\in[\sqrt2-1,\sqrt2+1]}.
+\]
+\aside{为什么用四个点}
+要估计的 $OC$ 本身是四点之间的一段距离。再选 $AB$ 与它配成乘积，剩下的两组乘积就都含有已知半径和弦长的倍数，可以把弦长约去。
+\more{等号时的次序}
+左图 $AC,OB$ 是四点所成圆内接四边形的两条对角线。右图的两条对角线换成 $AB,OC$。因此两次不等式的等号出现在不同构型。
+\more{为何还要证中间值}
+不等式只给出上下界。题目中的正方形可向两侧作出，应检查两条取值区间是否相接。用同一条直径作边，两种作法恰好给出相同的距离 $\sqrt5$。
+\follow{sixEdges}{若把四个点移到空间，三组对棱乘积仍满足三角不等式，甚至可以用它们表示外接球半径。}
+\returnmain
+
+\topicpart{探究}{cyclicArea}{定边四边形的面积与共圆条件}{}
+托勒密不等式的等号把四点共圆与对角线的乘积联系起来。若固定四条边，改求面积的最大值，等号也会出现在四点共圆时。
+\flowexample{凸四边形 $ABCD$ 中，$AB=2,\ BC=4,\ CD=5,\ DA=3$。求它的面积最大值。}
+\flowstep{用公共对角线分成两个三角形}
+记 $AC=t$。由三角形两边之和与差，知 $2<t<6$。置 $m=t^2/4$，则 $1<m<9$。由余弦定理和三角形面积公式，
+\[
+ \begin{aligned}
+ S_{ABC}^2&=16-\frac{(20-t^2)^2}{16}
+               =(9-m)(m-1),\\
+ S_{ACD}^2&=\frac{225}4-\frac{(34-t^2)^2}{16}
+               =(16-m)(m-1).
+ \end{aligned}
+\]
+\flowstep{交换两个因子的位置}
+把两项中的因子交错排列，利用柯西不等式，
+\[
+ \begin{aligned}
+ S&=\sqrt{9-m}\sqrt{m-1}+\sqrt{m-1}\sqrt{16-m}\\
+ &\le\sqrt{(9-m+m-1)(m-1+16-m)}
+ =2\sqrt{30}.
+ \end{aligned}
+\]
+取等时 $\sqrt{9-m}\sqrt{16-m}=m-1$，解得 $m=143/23$，确实属于 $(1,9)$。
+\fig{\begin{tikzpicture}[scale=1.21]
+\pgfmathsetmacro{\t}{2*sqrt(143/23)}
+\pgfmathsetmacro{\u}{(\t*\t-12)/(2*\t)}
+\pgfmathsetmacro{\v}{(\t*\t-16)/(2*\t)}
+\pgfmathsetmacro{\w}{sqrt(4-\u*\u)}
+\pgfmathsetmacro{\z}{-sqrt(9-\v*\v)}
+\coordinate(A)at(0,0);\coordinate(C)at(\t,0);\coordinate(B)at(\u,\w);\coordinate(D)at(\v,\z);
+\pgfmathsetmacro{\h}{(4-\t*\u)/(2*\w)}
+\draw[aux]({.5*\t},\h)circle({sqrt(.25*\t*\t+\h*\h)});
+\draw[hot](A)--node[below]{$t$}(C);
+\draw[main](A)--node[below right,pos=.57]{$2$}(B)--node[above right]{$4$}(C)--node[below right]{$5$}(D)--node[above right,pos=.54]{$3$}cycle;
+\pt{A}{left}{A}\pt{B}{above}{B}\pt{C}{right}{C}\pt{D}{below}{D}
+\end{tikzpicture}}
+\captext{在 $AC$ 的两侧分别作三角形。取等时，对角 $B,D$ 互补。}
+代回余弦定理得 $\cos B=-7/23$，$\cos D=7/23$。由于两角均在 $(0,\pi)$ 内，有 $B+D=\pi$。把两三角形放在 $AC$ 两侧，便得到凸圆内接四边形。因此面积最大值为 $\boxed{2\sqrt{30}}$。
+\aside{为何交错配对}
+若把两个 $\sqrt{m-1}$ 放到同一组，另一组的平方和将含有 $m$。现在把 $9-m$ 与 $m-1$ 配在一起，和为 $8$。同样，$16-m$ 与 $m-1$ 的和为 $15$。未知量便从上界中消去。
+\more{三边求面积}
+设三角形两边为 $p,q$，夹角为 $\theta$，对边为 $t$。由
+\[
+ \begin{aligned}
+ 2S&=pq\sin\theta,\\
+ 2pq\cos\theta&=p^2+q^2-t^2
+ \end{aligned}
+\]
+消去角，得
+\[
+ \begin{aligned}
+ 16S^2={}&[(p+q)^2-t^2]\\
+ &\cdot[t^2-(p-q)^2].
+ \end{aligned}
+\]
+令半周长为 $s$，便有海伦公式
+\[
+ S^2=s(s-p)(s-q)(s-t).
+\]
+\more{两道题的同一构型}
+若在最大面积的构型中再求另一条对角线，可以直接用托勒密定理，
+\[
+ AC\cdot BD=2\cdot5+4\cdot3.
+\]
+此处先证明共圆，再使用等式，顺序不能颠倒。
+\follow{cyclic}{用坐标判断圆锥曲线上的四点是否共圆，也可以把条件落到两条直线的方向上。}
+\returnmain
+
+\topicpart{推广}{fourSides}{四边形的面积上界与对角之和}{}
+上例中，两组边长的差相等，两个根式才有相同的因子 $m-1$。若边长任意，可保留公共对角线，改从两组边的夹角消去它。
+\flowstep{面积给出正弦，余弦定理给出余弦}
+设凸四边形 $ABCD$ 的四边依次为 $a,b,c,d$，面积为 $S$，半周长为 $s$。沿 $AC$ 分开，则
+\[
+ \begin{aligned}
+ 2S&=ab\sin B+cd\sin D,\\
+ \frac{a^2+b^2-c^2-d^2}{2}&=ab\cos B-cd\cos D .
+ \end{aligned}
+\]
+第二式来自 $AC^2$ 的两种写法。两式平方相加，利用和角公式得
+\[
+ \begin{aligned}
+ &4S^2+\frac{(a^2+b^2-c^2-d^2)^2}{4}\\
+ &\quad=a^2b^2+c^2d^2-2abcd\cos(B+D)\le (ab+cd)^2 .
+ \end{aligned}
+\]
+\flowstep{分解平方差}
+移项后乘以 $4$，上界可分解成
+\[
+ \begin{aligned}
+ 16S^2&\le [(a+b)^2-(c-d)^2][(c+d)^2-(a-b)^2]\\
+ &=16(s-a)(s-b)(s-c)(s-d).
+ \end{aligned}
+\]
+故 $S\le\sqrt{(s-a)(s-b)(s-c)(s-d)}$。等号要求 $\cos(B+D)=-1$，即 $B+D=\pi$，恰是四点共圆的条件。上例中 $s=7$，据此立即得到 $\sqrt{5\cdot3\cdot2\cdot4}=2\sqrt{30}$。
+\aside{能否拼成共圆图形}
+已知四边能组成凸四边形，记对角线长为 $t$。两个三角形要求
+\[
+ \begin{aligned}
+ |a-b|&<t<a+b,\\
+ |c-d|&<t<c+d.
+ \end{aligned}
+\]
+这两个开区间有公共部分。当 $t$ 在公共部分中从左向右移动时，由余弦定理，角 $B,D$ 都连续增大。
+\more{两个端点的作用}
+靠近左端点时，至少一个角趋于 $0$，另一个角的极限小于 $\pi$。靠近右端点时，至少一个角趋于 $\pi$，另一个角的极限大于 $0$。于是中间恰有一个 $t$ 使两角互补。
+把两三角形放在 $AC$ 的两侧，所成四边形内接于同一个圆，面积达到上界。
+\more{与海伦公式的联系}
+让一边逐渐缩短到 $0$，上界中的相应因子趋于 $s$，所得式子正是三角形的海伦公式。
+\returnmain
+
+\lesson[拓展]{32}{L32}{阿波罗尼斯圆与调和分点}{两个距离的乘积固定与两个距离的比值固定是不同的条件。章首给出的是后者。}
+\flowexample{设 $A(-2,0),B(2,0)$。动点 $P$ 满足 $PA=2PB$，求其轨迹及 $OP$ 的取值范围。}
+设 $P(x,y)$。平方并整理得
+\[
+ (x+2)^2+y^2=4[(x-2)^2+y^2],
+ \qquad (x-\tfrac{10}3)^2+y^2=\tfrac{64}9.
+\]
+故圆心为 $C(10/3,0)$，半径为 $8/3$。由圆心距加减半径得 $2/3\le OP\le6$。
+\fig{\begin{tikzpicture}[scale=.92]
+\draw[axis](-2.7,0)--(6.8,0)node[right]{$x$};
+\draw[main](3.333,0)circle(2.667);
+\draw[hot](-2,0)--(2,2.309)--(2,0);
+\pt{-2,0}{below}{A}\pt{0,0}{above}{O}\pt{.6667,0}{below right}{M}\pt{2,0}{below}{B}\pt{3.333,0}{below}{C}\pt{6,0}{below right}{N}\pt{2,2.309}{above}{P}
+\end{tikzpicture}}
+\flowstep{内、外分点的关系}
+圆与 $x$ 轴交于 $M(2/3,0),N(6,0)$，两点分别内分、外分 $AB$，均满足距离比 $2:1$。又 $OM\cdot ON=4=OA^2$。这种内外分比相同的点对称为关于 $A,B$ 的调和共轭点。
+\aside{等比轨迹的退化}
+若 $PA=\lambda PB$，$\lambda>0$ 且 $\lambda\ne1$，两边平方后，$x^2,y^2$ 的系数相同且非零，得到一个圆。若 $\lambda=1$，二次项消去，轨迹是 $AB$ 的垂直平分线。
+\more{一般坐标}
+设 $A(-a,0)$、$B(a,0)$，$a>0$。两交点的横坐标为
+\[
+ x_M=a\frac{\lambda-1}{\lambda+1},
+\]
+\[
+ x_N=a\frac{\lambda+1}{\lambda-1}.
+\]
+相乘即得 $x_Mx_N=a^2$。该恒等式可用于从内分点直接确定外分点。
+\more{最小距离}
+圆到原点的最小距离应写为 $|OC-r|$。若原点在圆内，直接使用 $OC-r$ 将产生负值。
+\thread{最高点}{轨迹的圆心为 $(10/3,0)$，半径为 $8/3$。最高点的纵坐标为 $8/3$，故面积上界为 $16/3$。}
+\returnmain
+
+\topicpart{例题}{viewAngle}{圆内定点与圆周上的最大视角}{}
+\flowexample{圆 $C$ 的方程为 $(x-2)^2+y^2=9$，点 $M(1,2)$ 在圆内。点 $P$ 在圆上运动。当 $\angle MPC$ 最大时，求 $PM$ 的长。}
+记 $PM=s$。因 $CP=3,\ CM=\sqrt5$，由余弦定理得
+\[
+ \cos\angle MPC=\frac{s^2+9-5}{6s}
+ =\frac16\left(s+\frac4s\right)\ge\frac23 .
+\]
+要使角最大，就要使其余弦最小。等号要求 $s=2$，还须说明圆上确实有这样的点。
+\fig{\begin{tikzpicture}[scale=.736]
+\coordinate(C)at(2,0);\coordinate(M)at(1,2);
+\coordinate(P)at(2.788854,2.894427);\coordinate(Q)at(-.788854,1.105573);
+\draw[main](C)circle(3);
+\draw[muted](P)--(C)--(Q);
+\draw[aux](M)--(C);
+\draw[hot](P)--(Q);
+\begin{scope}[shift={(M)},rotate=26.565]
+\draw[muted](.32,0)--(.32,-.32)--(0,-.32);
+\end{scope}
+\pt{P}{above right}{P}\pt{Q}{left}{Q}\node[dot]at(M){};\node[below,xshift=-3.5pt,yshift=-2pt]at(M){$M$};\pt{C}{below}{C}
+\end{tikzpicture}}
+\captext{过 $M$ 作 $CM$ 的垂线。所得弦的两端都能取到最大视角。}
+过 $M$ 作直线垂直于 $CM$，交圆于 $P,Q$。由垂径定理和勾股定理，$PM=QM=\sqrt{3^2-5}=2$。因此所求长度为 $\boxed{2}$。
+\aside{另一种比较}
+若三点不共线，记 $\angle CMP=\alpha$。由正弦定理，
+\[
+ \sin\angle MPC
+ =\frac{\sqrt5}3\sin\alpha.
+\]
+又由正文的余弦式，$\angle MPC$ 必为锐角。因此 $\alpha=90^\circ$ 时所求角最大。若三点共线，所求角为零。
+\more{等号对应的图形}
+由 $s^2=4$ 可改写为
+\[
+ PM^2+CM^2=CP^2 .
+\]
+一个代数等号条件，恰好给出作图所需的垂直关系。
+\follow{L49}{若已知圆心到弦所在直线的距离，半弦长也可由同一个直角三角形求出。}
+\returnmain
+
+\extend{比例变化时的轨迹}{设 $A(-2,0),B(2,0)$，把章首的距离比改为 $CA/CB=\lambda$，其中 $\lambda>1$。求轨迹圆与 $x$ 轴的两个交点，并由此求 $\triangle ABC$ 的最大面积。}
+\flowstep{先求内分点和外分点}
+由 $\lambda>1$，轴上距离 $A$ 更远的点在原点右侧。设内分点横坐标为 $m$，外分点横坐标为 $n$，则
+\[
+ m+2=\lambda(2-m),\qquad n+2=\lambda(n-2).
+\]
+解得
+\[
+ m=\frac{2(\lambda-1)}{\lambda+1},\qquad
+ n=\frac{2(\lambda+1)}{\lambda-1}.
+\]
+\flowstep{再求圆的半径}
+原条件等价于 $(x+2)^2+y^2=\lambda^2[(x-2)^2+y^2]$。两个平方项的系数相同且非零，配方得圆，圆心在 $x$ 轴上。已求得的两个点恰为一条直径的端点，故
+\[
+ R=\frac{n-m}{2}=\frac{4\lambda}{\lambda^2-1}.
+\]
+底边 $AB=4$，最大高为 $R$，于是最大面积为 $2R=8\lambda/(\lambda^2-1)$。代回 $\lambda=2$，正好得到 $16/3$。
+\flowstep{比值趋近于一}
+当 $\lambda$ 从大于 $1$ 的一侧接近 $1$ 时，内分点趋向原点，外分点离原点越来越远。若 $\lambda=1$，原式化为 $x=0$，此时高没有上界。
+\flowstep{切点所在的定圆}
+令 $O$ 为原点，$K$ 为轨迹圆圆心，$M,N$ 为刚求出的内、外分点。因 $mn=4$，从 $O$ 向轨迹圆作切线，切点为 $T$，由圆幂定理得 $OT^2=OM\cdot ON=4$。因此无论比值怎样改变，切点都在以 $O$ 为圆心、半径 $2$ 的圆上。
+\fig{\begin{tikzpicture}[scale=1.01]
+\draw[axis](-2.43,0)--(6.57,0)node[right]{$x$};
+\draw[aux](0,0)circle(2);
+\draw[main](3.333333,0)circle(2.666667);
+\draw[muted,dash pattern=on 3pt off 1.6pt](2.5,0)circle(1.5);
+\draw[hot](0,0)--(1.2,1.6)--(3.3333,0);
+\draw[muted](1.08,1.44)--(1.24,1.32)--(1.36,1.48);
+\pt{-2,0}{below}{A}\pt{2,0}{below right}{B}\pt{0,0}{below left}{O}
+\pt{3.33333,0}{below}{K}\pt{1.2,1.6}{above right}{T}
+\pt{.666667,0}{below left}{M}\pt{6,0}{below right}{N}
+\end{tikzpicture}}
+\captext{实线圆取 $\lambda=2$，较小的虚线圆取 $\lambda=3$。两圆与以 $AB$ 为直径的圆都正交。}
+\flowstep{由切点反求比值}
+反过来，若 $T$ 在半径为 $2$ 的圆上，且横坐标 $\xi$ 满足 $0<\xi<2$，取 $K=(4/\xi,0)$。由 $\va{OT}\cdot\va{TK}=4-OT^2=0$ 知，$OT$ 与以 $K$ 为圆心、$KT$ 为半径的圆相切。其在正半轴上的两个交点满足 $mn=4$。已知 $m$ 后，由 $\lambda=(2+m)/(2-m)$ 即可确定原比值。
+\aside{圆幂的检验}
+由所求两式可见 $mn=4$，与比值无关。令 $O$ 为原点，则 $OM\cdot ON=4$，恰是原点对这个轨迹圆的幂，因而原点向这些圆所引切线长恒为 $2$。
+\more{内外分点的辨认}
+两点的无向距离比相同，但一个在 $A,B$ 之间，另一个在 $B$ 外侧。分别列式可以避免把绝对值中的符号固定错。
+\more{正交圆}
+两圆在交点处的两条切线互相垂直，就称为正交圆。两条切线分别垂直于对应半径，所以也可以判断两条半径是否垂直。图中 $OT\perp KT$ 恰好给出了这个条件。
+\more{反推时的端点}
+若 $\xi=0$，则圆心不能落在有限位置。若 $\xi=2$，则 $K=T=B$，轨迹圆半径为零。保留 $0<\xi<2$ 排除了这两个退化情形。
+\follow{L50}{距离比固定给出圆或直线，距离和固定则给出椭圆。两类条件都可用轴上的特殊点定位。}
+\returnmain
+
+\practice
+\printprob{R4.4}
+\printprob{L32}
+\printprob{L31}
+\printprob{D4.4}
+\flowstop
+
+\pre{边角关系与向量方向}
+\task{01\enspace 三角等式}{已知 $\alpha,\beta\in(0,\pi)$ 且 $\sin\alpha=\sin\beta$。判断 $\alpha=\beta$ 是否必然成立。若 $\alpha,\beta$ 为同一三角形的两个内角，结论如何？}
+\task{02\enspace 符号选择}{在 $\triangle ABC$ 中，$\sin A+\cos A=1/2$。求 $\sin2A$ 与 $\tan A$。}
+\task{03\enspace 外心性质}{设 $O$ 是 $\triangle ABC$ 的外心，$AB=6$。求 $\va{AO}\cdot\va{AB}$ 与 $\va{OA}\cdot\va{AB}$。若 $O$ 在三角形外，结论是否改变？}
+\fig{\begin{tikzpicture}[scale=.94]
+\draw[main](0,0)circle(2);
+\draw[hot](-1.732,-1)node[below left]{$A$}--(1.732,-1)node[below right]{$B$}--(0,-2)node[below]{$C$}--cycle;
+\draw[aux](0,0)--(0,-1)node[above right]{$M$};
+\draw[main,->](-1.732,-1)--(0,0)node[above]{$O$};\draw[light](.2,-1)--(.2,-.8)--(0,-.8);
+\end{tikzpicture}}
+\splitans
+\explain{01}{有 $\alpha=\beta$ 或 $\alpha+\beta=\pi$，如 $\pi/6,5\pi/6$ 正弦相等。若为同一三角形的两个内角，则和小于 $\pi$，故只能相等。}{逆用三角函数值时，须先限定角的范围，排除不合条件的周期或补角。}
+\explain{02}{平方得 $1+\sin2A=1/4$，故 $\sin2A=-3/4$。因 $\sin A>0$，得 $\cos A<0$。又 $\sin A-\cos A=\sqrt7/2$，故 $\tan A=(1+\sqrt7)/(1-\sqrt7)$。}{平方后取根要依据象限。角为钝角时，正弦为正、余弦为负。}
+\explain{03}{令 $M$ 为 $AB$ 中点。由 $OA=OB$ 得 $\va{MO}\cdot\va{AB}=0$，故 $\va{AO}\cdot\va{AB}=AB^2/2=18$。反向后为 $-18$。外心位置不影响结论。}{决定符号的是向量的起点与终点。若 $O=M$，上述数量积关系仍成立。}
+
+\post{三角形面积的最值}{加权平方和约束下的坐标法与投影法。}
+\eg{在 $\triangle ABC$ 中，$4a^2=b^2+2c^2$，面积为 $S$。求 $S/a^2$ 的最大值。}
+\step{坐标法\quad 动点轨迹}
+取 $B(0,0)$，$C(a,0)$，$A(x,y)$，不妨设 $y>0$。由已知条件，
+\[
+ (x-a)^2+y^2+2(x^2+y^2)=4a^2,
+\]
+整理得
+\[
+ (x-a/3)^2+y^2=10a^2/9.
+\]
+\fig{\begin{tikzpicture}[scale=1]
+\draw[axis](-3.1,0)--(5,0)node[right]{$x$};
+\draw[main](4.1623,0)arc(0:180:3.1623);
+\draw[hot](0,0)--(1,3.1623)--(3,0)--cycle;
+\draw[aux](1,0)--(1,3.1623);
+\pt{0,0}{below}{B}\pt{3,0}{below}{C}\pt{1,3.1623}{above}{A}\pt{1,0}{below}{H}
+\node[ring]at(-2.1623,0){};\node[ring]at(4.1623,0){};
+\end{tikzpicture}}
+$A$ 在上半圆弧上运动，最高点给出 $y_{\max}=\sqrt{10}a/3$。因此
+\[
+ \boxed{\max\frac S{a^2}=\max\frac y{2a}=\frac{\sqrt{10}}6}.
+\]
+取等时高的垂足 $H$ 位于 $BC$ 上，$BH:HC=1:2$。
+\insight{尺度的消去}
+目标量 $S/a^2$ 在相似变换下不变。可令 $a=1$，从而将不同大小的三角形归到同一个半圆中。
+\more{投影法}
+令 $BH$ 的有向长度为 $m$，高为 $h$。则
+\[
+ 4a^2=3h^2+(a-m)^2
+\]
+\[
+ \hphantom{4a^2=}+2m^2.
+\]
+由配方
+\[
+ (a-m)^2+2m^2
+\]
+\[
+ =3(m-a/3)^2+2a^2/3,
+\]
+立即得到 $h^2\le10a^2/9$。
+\more{边界情形}
+垂足未必位于边上。允许 $m<0$ 或 $m>a$ 可避免遗漏钝角三角形。最后再检验等号对应的三角形非退化。
+\finish{将条件改为 $b^2+c^2=4a^2$，求 $S/a^2$ 的最大值。}{同法得 $2(x-a/2)^2+2y^2=7a^2/2$。故 $y\le\sqrt7a/2$，最大值为 $\sqrt7/4$，在 $b=c$ 时取得。}

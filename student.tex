@@ -1,0 +1,28 @@
+% !TeX program = xelatex
+% 可独立编译。每一节只收练习题和答题留白，解答统一收在正册。
+\def\studentonly{1}
+\def\monoprint{1}
+\input{style}
+\input{exercises}
+\hypersetup{pdftitle={高中数学专题精讲与方法探究 · 练习册}}
+\fancyhead[LO,RE]{\footnotesize\color{muted}高中数学专题精讲与方法探究\quad 练习册}
+\newsavebox{\workheading}
+\newcommand{\workset}[3]{\clearpage\bodyfont\gdef\runhead{分层练习\quad #1}%
+\pdfbookmark[0]{#1\space #2}{sheet#1}
+\sbox{\workheading}{\fontsize{21}{27}\selectfont\bfseries\color{sea}#1\quad #2}%
+\ifdim\wd\workheading>107mm \resizebox{107mm}{!}{\usebox{\workheading}}\else\usebox{\workheading}\fi\hfill
+\mbox{\color{muted}\small 姓名\enspace\rule{23mm}{.4pt}\quad 日期\enspace\rule{19mm}{.4pt}}\par
+\vspace{6pt}\titleline\vspace{10pt}
+\foreach \itkey [count=\counterq] in {#3}{%
+\ifnum\counterq>1 {\color{rulecolor!60}\hrule height .36pt}\vspace{7pt}\fi
+\noindent{\sffamily\bfseries\color{sea}\csname Code\itkey\endcsname}\enspace
+{\sffamily\color{muted}\small \csname Degree\itkey\endcsname}\quad
+\csname Q\itkey\endcsname\par
+\edef\difflevel{\csname Degree\itkey\endcsname}\def\easy{基础}\def\normal{专题}%
+\ifx\difflevel\easy\vskip 6mm plus 1fill%
+\else\ifx\difflevel\normal\vskip 8mm plus 1.22fill%
+\else\vskip 10mm plus 1.48fill\fi\fi}}
+\begin{document}
+\input{worksets}
+\input{trials}
+\end{document}
