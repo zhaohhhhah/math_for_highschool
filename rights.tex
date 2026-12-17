@@ -1,0 +1,26 @@
+% SPDX-License-Identifier: CC-BY-NC-SA-4.0
+% 著作许可只覆盖作者有权授权的原创部分。
+\hypersetup{
+  pdfauthor={zhaohhhhah},
+  pdfkeywords={CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/},
+  pdfinfo={License={https://creativecommons.org/licenses/by-nc-sa/4.0/},
+           Copyright={Copyright 2026 zhaohhhhah. CC BY-NC-SA 4.0}}}
+\newcommand{\ccsignature}{%
+  \textcopyright\ 2026 zhaohhhhah\quad
+  \href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{CC BY-NC-SA 4.0}}
+\newcommand{\ccterms}{署名\,·\,非商业性使用\,·\,相同方式共享}
+\newcommand{\ccbooknotice}{%
+  \begingroup
+  \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}%
+  \fontsize{10.5}{16.5}\selectfont\color{muted}%
+  \noindent{\sffamily\bfseries\ccsignature}\qquad\ccterms\par
+  本书原创内容可供非商业使用和改编。分享时请注明作者和来源，附上许可链接。分享改编版时，请说明所作修改并按相同方式共享。\par
+  \noindent\href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{\sffamily creativecommons.org/licenses/by-nc-sa/4.0/}\par
+  \endgroup}
+% 独立印刷品只标一次，不挤占作答空间，也不改变原页码。
+\newcommand{\ccfirstpage}[2]{%
+  \AddToHookNext{shipout/foreground}{%
+    \begin{tikzpicture}[overlay,inner sep=0pt,outer sep=0pt]
+    \node[text=muted,font=\sffamily\fontsize{8.8}{12}\selectfont] at (10.5,-#1)
+      {\ccsignature#2};
+    \end{tikzpicture}}}
