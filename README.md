@@ -16,10 +16,10 @@
 
 ## 射影几何初步
 
-第 13 章从直尺投影讲到交比、调和点列、射影对合、内接与外切六边形，再用齐次坐标和矩阵求切线与极线。每节均有例题、图解、思考旁栏和分层练习。正册第 388 页按十种方法列出典型题。
+第 13 章从直尺投影讲到交比、调和点列、射影对合、内接与外切六边形，再用齐次坐标和矩阵求切线与极线。每节均有例题、图解、思考旁栏和分层练习。正册第 392 页按十种方法列出典型题。
 
 - 第 13.2 节以抛物线上的配对弦为起点，给出一般圆锥曲线的对合证明，再从两组特殊位置求第二条椭圆上的定点。第 13.3 节用帕斯卡定理重解第 9.1 节的动点问题。
-- 单独编译 `projective.tex` 可得到 30 页图文分册，第 7 至 13 页是射影对合专题，第 28、29 页为解答，第 30 页为方法与例题索引。
+- 单独编译 `projective.tex` 可得到 34 页图文分册，第 7 至 13 页是射影对合专题，第 21 至 25 页讲矩阵、转置与乘法，第 27、28 页用对称矩阵求第二条椭圆的极线，第 32、33 页为解答，第 34 页为方法与例题索引。
 
 ## 阅读与下载
 
@@ -27,14 +27,14 @@
 
 | PDF | 页数 | 用法 |
 | --- | ---: | --- |
-| [正册 · 彩色版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/math-color.pdf) | 390 | 阅读讲解，对照图形、旁栏和题解 |
-| [正册 · 黑白打印版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/math-print.pdf) | 390 | A4 双面打印，页码与彩色版一致 |
+| [正册 · 彩色版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/math-color.pdf) | 394 | 阅读讲解，对照图形、旁栏和题解 |
+| [正册 · 黑白打印版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/math-print.pdf) | 394 | A4 双面打印，页码与彩色版一致 |
 | [分层与综合练习册](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/math-workbook.pdf) | 60 | 留有作答空间，按题号回正册查阅解答 |
-| [射影几何初步 · 图文分册](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/projective.pdf) | 30 | 第 13 章、分层练习、自测、解答与方法索引 |
+| [射影几何初步 · 图文分册](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/projective.pdf) | 34 | 第 13 章、分层练习、自测、解答与方法索引 |
 | [双弦与第二条椭圆 · 图文分册](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/second-ellipse.pdf) | 40 | 第 8.4 节、第 13.2 节、图版、配套习题与解答 |
 | [八幅图版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/ellipse-gallery.pdf) | 8 | 对照不同斜率下两条弦的中点位置 |
 | [单页图版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/ellipse-plate.pdf) | 1 | 单独打印一张几何图 |
-| [写在最后](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/afterword.pdf) | 2 | 黑白正册第 389、390 页，可双面补印 |
+| [写在最后](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/afterword.pdf) | 2 | 黑白正册第 393、394 页，可双面补印 |
 
 ### 从两条弦开始
 
@@ -48,11 +48,11 @@
 
 | 文件 | 成品 | 本次排印 |
 | --- | --- | --- |
-| `main.tex` | 彩色正册 | 390 页 |
-| `paper.tex` | 黑白正册 | 390 页 |
+| `main.tex` | 彩色正册 | 394 页 |
+| `paper.tex` | 黑白正册 | 394 页 |
 | `student.tex` | 分层与综合练习册，留有作答空间 | 60 页 |
 | `focus.tex` | 双弦与第二条椭圆，含图版、第 8.4 节、第 13.2 节与配套题解 | 40 页 |
-| `projective.tex` | 射影几何初步，含第 13 章、自测、综合应用、解答和索引 | 30 页 |
+| `projective.tex` | 射影几何初步，含第 13 章、自测、综合应用、解答和索引 | 34 页 |
 | `gallery.tex` | 八幅图版 | 8 页 |
 | `plate.tex` | 单页几何图版 | 1 页 |
 | `afterword.tex` | 《写在最后》黑白双面补印版 | 2 页 |
@@ -72,7 +72,7 @@ make plate.pdf       # 只生成单页版画
 
 ## 稿件结构
 
-- `chapters/13.tex` 调用 `projective-projection.tex`、`projective-pairs.tex`、`projective-six.tex` 与 `projective-matrix.tex`。各分册与正册共用题解和插图。
+- `chapters/13.tex` 调用 `projective-projection.tex`、`projective-pairs.tex`、`projective-six.tex` 与 `projective-matrix.tex`。矩阵入门与手算图解见 `matrix-basics.tex`。各分册与正册共用题解和插图。
 
 - `front.tex` 与 `cover.tex` 排印封面、使用说明和目录。`style.tex` 控制字号、颜色、栏宽和图形样式。
 - `chapters/01.tex` 至 `chapters/13.tex` 为各章正文。第 8.4 节单独保存在 `section84.tex`，其中的双弦探究在 `second-ellipse.tex`。图文分册直接调用这些文件。

@@ -70,16 +70,17 @@ $[0:0:1]$ 是原点，$[0:0:0]$ 不能代表任何方向。平面 $Z=0$ 内所�
 抛物线与无穷远直线只有一个二重交点。把 $Z=0$ 代入 $YZ=X^2$ 得 $X^2=0$。在射影平面中，这条直线就是抛物线在该点的切线。
 \returnmain
 
-\topicpart{基础}{prMatrix}{用一张系数表计算变换}{}
+\input{matrix-basics}
+\topicpart{应用}{prMatrix}{用一张系数表计算变换}{}
 \flowexample{能否用同一组公式把圆 $x^2+y^2=1$ 上的点送到抛物线 $v=u^2$ 上，同时让直线仍对应直线？}
-先学一种简记法。把若干数排成矩形的表，叫作\key{矩阵}。用三行分别记录 $U=Y,V=Z+X,W=Z-X$ 的系数，就写成
+把刚才的两行计算扩充到三行。用三行分别记录 $U=Y,V=Z+X,W=Z-X$ 的系数，就写成
 \[
  \begin{pmatrix}U\\V\\W\end{pmatrix}
  =
  \begin{pmatrix}0&1&0\\1&0&1\\-1&0&1\end{pmatrix}
  \begin{pmatrix}X\\Y\\Z\end{pmatrix}.
 \]
-矩阵乘列向量的规则是，每一行与右边一列对应相乘再相加。比如最后一行给出 $-X+0Y+Z$。把一列横过来写成一行叫作转置，记作上标 $\mathsf T$。
+第一行只取 $Y$，第二行给出 $X+Z$，第三行给出 $-X+Z$。例如 $[X:Y:Z]=[3:4:5]$ 时，得到 $[U:V:W]=[4:8:2]$，除以最后一项便得普通坐标 $(2,4)$。
 \flowstep{射影平面上的变换}
 若三条关系可以唯一解回原来的三个量，就称矩阵可逆。用一个可逆的三行三列矩阵变换齐次坐标，叫作平面的\key{射影变换}。若原坐标同乘常数，新坐标也同乘该常数。用逆变换代入原直线的一次方程，所得仍是一次方程，因而共线关系保留。
 \flowstep{把圆送到抛物线}
@@ -118,25 +119,31 @@ $[0:0:1]$ 是原点，$[0:0:0]$ 不能代表任何方向。平面 $Z=0$ 内所�
  \mathbf x^{\mathsf T}M\mathbf x=0,\quad
  M=\begin{pmatrix}3&1&0\\1&3&0\\0&0&-8\end{pmatrix}.
 \]
-沿主对角线翻折，矩阵没有变化，称为对称矩阵。先算右边，再与左边一行对应相乘相加，得到
+左上角的两行两列就是前面用过的 $S$。第三行和第三列只在相交处填入 $-8$。先算 $M\mathbf x=(3X+Y,X+3Y,-8Z)^{\mathsf T}$，再用 $\mathbf x^{\mathsf T}$ 左乘，得到
 \[
  X(3X+Y)+Y(X+3Y)-8Z^2.
 \]
 两个 $XY$ 各出现一次，所以交叉项的系数要分成两半。
 \flowstep{先从一个切点出发}
-设 $\mathbf u$ 表示曲线上的点，$\mathbf v$ 表示另一个点。把直线上的点 $\mathbf u+r\mathbf v$ 代入二次型，得到
+设 $\mathbf u$ 表示曲线上的点，$\mathbf v$ 表示另一个点。把直线上的点 $\mathbf u+r\mathbf v$ 代入二次型。先把左端的列转置为行，再分配相乘。
 \[
- \mathbf u^{\mathsf T}M\mathbf u+
- 2r\,\mathbf u^{\mathsf T}M\mathbf v+
- r^2\mathbf v^{\mathsf T}M\mathbf v.
+ \begin{aligned}
+ &(\mathbf u^{\mathsf T}+r\mathbf v^{\mathsf T})M(\mathbf u+r\mathbf v)\\
+ &\quad=\mathbf u^{\mathsf T}M\mathbf u
+ +r(\mathbf u^{\mathsf T}M\mathbf v+\mathbf v^{\mathsf T}M\mathbf u)
+ +r^2\mathbf v^{\mathsf T}M\mathbf v\\
+ &\quad=\mathbf u^{\mathsf T}M\mathbf u
+ +2r\,\mathbf u^{\mathsf T}M\mathbf v
+ +r^2\mathbf v^{\mathsf T}M\mathbf v .
+ \end{aligned}
 \]
 常数项为零。若 $r=0$ 是二重根，一次项也为零。因此过 $\mathbf u$ 的切线方程为 $\mathbf u^{\mathsf T}M\mathbf x=0$。
 \flowstep{把切点当成未知量}
-若切线经过 $\mathbf p=(2,0,1)^{\mathsf T}$，则 $\mathbf u^{\mathsf T}M\mathbf p=0$。先算 $M\mathbf p=(6,2,-8)^{\mathsf T}$，两个切点都在
+若切线经过 $\mathbf p=(2,0,1)^{\mathsf T}$，则 $\mathbf u^{\mathsf T}M\mathbf p=0$。逐行计算 $M\mathbf p=(6,2,-8)^{\mathsf T}$，得到切点弦的方程
 \[
- 6X+2Y-8Z=0,\qquad\text{即}\quad 3x+y=4
+ 6X+2Y-8Z=0,\qquad\text{即}\quad 3x+y=4.
 \]
-上。代回原曲线，化为 $3x^2-8x+5=0$，切点为 $(1,1)$ 与 $(\frac53,-1)$，确有两个不同的实交点。
+把 $y=4-3x$ 代回原曲线，化为 $3x^2-8x+5=0$，切点为 $(1,1)$ 与 $(\frac53,-1)$，确有两个不同的实交点。
 \aside{直线的另一种参数}
 普通坐标下，两点间常用 $(1-t)U+tV$。齐次坐标允许整体乘非零数，除以 $1-t$ 后就写成 $\mathbf u+r\mathbf v$。漏掉的 $\mathbf v$ 对应无穷远参数，研究 $r=0$ 附近已足够。
 \more{为何出现两倍}
@@ -150,6 +157,57 @@ $[0:0:1]$ 是原点，$[0:0:0]$ 不能代表任何方向。平面 $Z=0$ 内所�
 一般二次曲线可用对称的三阶矩阵表示。非退化意味着系数矩阵可逆，此时它不会把非零的点向量送到零向量。若曲线已经分成两条直线，切线的讨论需另作处理。
 \returnmain
 
+\topicpart{方法}{mxBuild}{从方程反写对称矩阵}{}
+\flowexample{已知第二条椭圆的方程为 $3x(x-1)+4y(y-1)=0$。怎样确定矩阵中的九个数？}
+\flowstep{把次数补齐}
+展开并齐次化得 $3X^2+4Y^2-3XZ-4YZ=0$。为免在系数表中写分数，将整个方程乘 $2$，得
+\[
+ 6X^2+8Y^2-6XZ-8YZ=0.
+\]
+\flowstep{先填平方项，再平分交叉项}
+以 $X,Y,Z$ 的顺序标记行和列。每一格里的数都要乘行首和列首的两个字母。例如第 $1$ 行第 $3$ 列乘的是 $XZ$，第 $3$ 行第 $1$ 列乘的是 $ZX$。两格合起来才是 $XZ$ 的系数。
+\fig{\begin{tikzpicture}[x=.86cm,y=.74cm]
+\foreach \j/\v in {0/X,1/Y,2/Z}{
+\node[sea] at(\j,3){$\v$};\node[sea] at(-1,{2-\j}){$\v$};
+\node[sea] at({\j+5.8},3){$\v$};\node[sea] at(4.8,{2-\j}){$\v$};}
+\foreach \d in {0,5.8}{
+\draw[light](\d-.55,2.5)--(\d+2.55,2.5);
+\draw[light](\d-.55,2.5)--(\d-.55,-.5);}
+\foreach \i/\j/\k/\l in {0/2/X^2/6,1/2/XY/0,2/2/XZ/-3,0/1/YX/0,1/1/Y^2/8,2/1/YZ/-4,0/0/ZX/-3,1/0/ZY/-4,2/0/Z^2/0}{
+\node at(\i,\j){$\k$};\node at({\i+5.8},\j){$\l$};}
+\foreach \d in {0,5.8}{
+\draw[hot,rounded corners=2pt]({\d+1.56},1.61)rectangle({\d+2.44},2.39);
+\draw[hot,rounded corners=2pt]({\d-.44},-.39)rectangle({\d+.44},.39);}
+\draw[axis](2.86,1)--(4.18,1);
+\end{tikzpicture}}
+\captext{先按左图确定每一格对应的项，再在右图填系数。两处方框各填 $-3$，相加得到 $-6$。}
+三个平方项给出主对角线上的 $6,8,0$。没有 $XY$ 项，两个位置都填 $0$。$-8YZ$ 同样拆成两份，各填 $-4$。
+\flowstep{乘回去检查}
+令 $\mathbf x=(X,Y,Z)^{\mathsf T}$，上图的系数矩阵为 $M$。先逐行计算，再把结果与 $X,Y,Z$ 分别相乘相加。
+\[
+ \begin{aligned}
+ M\mathbf x&=(6X-3Z,\,8Y-4Z,\,-3X-4Y)^{\mathsf T},\\
+ \mathbf x^{\mathsf T}M\mathbf x
+ &=X(6X-3Z)+Y(8Y-4Z)+Z(-3X-4Y)\\
+ &=6X^2+8Y^2-6XZ-8YZ.
+ \end{aligned}
+\]
+\aside{常数项放在哪里}
+若方程右边为 $8$，先移项，得到常数 $-8$。齐次化后是 $-8Z^2$，所以右下角填 $-8$。本例没有常数项，右下角填零。
+\more{为什么要平分}
+若把 $-6$ 全放在一格，另一格填零，展开仍能得到 $-6XZ$，但矩阵已经失去对称性。后面交换点与切点时需要对称矩阵。
+\more{随手检验}
+把 $x^2+4y^2-2x+6y=1$ 写成对称矩阵的形式，再核对下式。
+\[
+ \begin{pmatrix}
+ 1&0&-1\\
+ 0&4&3\\
+ -1&3&-1
+ \end{pmatrix}.
+\]
+试用点列 $(1,0,1)^{\mathsf T}$ 算出二次型的值。第一步得到 $(0,0,-2)^{\mathsf T}$，第二步得到 $-2$，与直接代入移项后的方程左端一致。
+\returnmain
+
 \topicpart{推广}{prPolar}{一般圆锥曲线的点线对偶}{}
 对非退化圆锥曲线 $\mathbf x^{\mathsf T}M\mathbf x=0$，把 $M\mathbf p$ 的三个数作为直线的系数，得到点 $P$ 的极线
 \[
@@ -158,18 +216,26 @@ $[0:0:1]$ 是原点，$[0:0:0]$ 不能代表任何方向。平面 $Z=0$ 内所�
 反过来，给出直线的系数列 $\mathbf l$，解 $M\mathbf p=\mathbf l$，便得到该直线的极点。由于矩阵可逆，解唯一。把 $\mathbf l$ 整体放大只会把解同时放大，表示的仍是同一点。
 \flowstep{互易性与共点}
 若 $Q$ 在 $\ell_P$ 上，则 $\mathbf p^{\mathsf T}M\mathbf q=0$。交换两列的角色，等式不变，因此 $P$ 在 $\ell_Q$ 上。若 $X,Y,Z$ 同在一条直线上，取这条直线的极点 $T$，则三点的极线都过 $T$。这就补全了第 13.3 节中从帕斯卡定理到布里昂雄定理的证明。
+\aside{一个方程的两种读法}
+在 $\mathbf p^{\mathsf T}M\mathbf x=0$ 中，固定 $\mathbf p$，变动 $\mathbf x$，得到 $P$ 的极线。把 $\mathbf x$ 固定下来，再让 $\mathbf p$ 变化，就得到另一条极线。两种读法可以互换，因为矩阵对称。
+\returnmain
 \flowexample{在第二条椭圆 $3x(x-1)+4y(y-1)=0$ 中，若切点弦恒过 $Q(\frac45,\frac15)$，求切线交点所在的定直线。}
-先将原方程乘 $2$ 再齐次化，得到 $6X^2+8Y^2-6XZ-8YZ=0$。用整数列 $(4,1,5)^{\mathsf T}$ 表示 $Q$。于是
+沿用上例的对称矩阵。$Q$ 的齐次坐标是 $[\frac45:\frac15:1]=[4:1:5]$。取整数列 $\mathbf q=(4,1,5)^{\mathsf T}$，逐行代入得
 \[
  \begin{pmatrix}6&0&-3\\0&8&-4\\-3&-4&0\end{pmatrix}
  \begin{pmatrix}4\\1\\5\end{pmatrix}
  =\begin{pmatrix}9\\-12\\-16\end{pmatrix}.
 \]
-所以交点在 $9x-12y=16$ 上。反过来取这条线上的任一点，其极线必过 $Q$。$Q$ 是椭圆内点，故这条极线一定截出两点。若它经过 $H$ 或 $K$，就只能是 $HK$，其极点在无穷远处。因此每个有限交点都能由原题允许的弦得到。
+最后一列是直线的三个系数。因为 $M$ 对称，$\mathbf q^{\mathsf T}M\mathbf x=(M\mathbf q)^{\mathsf T}\mathbf x$，即
+\[
+ (9,-12,-16)\begin{pmatrix}X\\Y\\Z\end{pmatrix}
+ =9X-12Y-16Z=0 .
+\]
+取 $Z=1$，交点便在 $9x-12y=16$ 上。反过来取这条线上的任一点，其极线必过 $Q$。$Q$ 是椭圆内点，故这条极线一定截出两点。若它经过 $H$ 或 $K$，就只能是 $HK$，其极点在无穷远处。因此每个有限交点都能由原题允许的弦得到。
 \aside{三个系数的去向}
 第一行给出 $6\cdot4-3\cdot5=9$，第二行给出 $8-4\cdot5=-12$，最后一行给出 $-3\cdot4-4=-16$。三项直接对应 $X,Y,Z$。
 \more{直径的极点}
-$HK$ 是小椭圆的直径所在直线。两端切线平行，交于无穷远点。也可以把 $[4:3:0]$ 代入矩阵检验方向。
+$HK$ 是小椭圆的直径所在直线。两端切线平行，交于无穷远点。用矩阵乘 $(4,3,0)^{\mathsf T}$，得到 $(24,24,-24)^{\mathsf T}$，正好给出 $x+y=1$。
 \more{同一矩阵的两种用法}
 已知点求极线，只做一次乘法。已知极线求极点，解三个一次方程。若点就在曲线上，求出的极线同时就是该点的切线。
 \returnmain
