@@ -1,0 +1,210 @@
+\topic{4}{齐次坐标与二次型}
+\ground{prHom}{有限点和方向的统一表示}{}
+\flowexample{求两条直线 $y=2x+1$ 与 $y=2x-3$ 的公共点。若把第二条直线的斜率改为 $2+\varepsilon$，交点怎样移动？}
+当 $\varepsilon\ne0$，相减得 $\varepsilon x=4$。交点写成
+\[
+ \left(\frac4{\varepsilon},\frac{8+\varepsilon}{\varepsilon}\right).
+\]
+当 $\varepsilon$ 趋于零，两个坐标的绝对值都越来越大。若暂不相除，保留三个数 $4,8+\varepsilon,\varepsilon$，就能一直写到 $\varepsilon=0$。
+\fig{\begin{tikzpicture}[x=.86cm,y=.4cm]
+\draw[axis](-.8,0)--(9.7,0)node[right]{$x$};\draw[axis](0,-3.5)--(0,19.2);
+\draw[main](-.5,0)--(9,19);
+\draw[aux](0,-3)--(9.5,16);
+\foreach \k/\a in {2/2,1/4,0.5/8}{
+\draw[muted,thin](0,-3)--({\a+.36},{2*\a+1+.36*(2+\k)});
+\hollow{\a,{2*\a+1}}{above left}{\varepsilon=\k}}
+\node[right]at(7,10){$y=2x-3$};
+\end{tikzpicture}}
+\captext{斜率差每缩小一半，交点的横坐标就扩大到原来的两倍。虚线与粗实线同向。}
+\flowstep{齐次坐标的定义}
+取三个不全为零的实数 $X,Y,Z$，用 $[X:Y:Z]$ 表示一点。三个数同时乘同一个非零数表示同一点。这样的表示叫作\key{齐次坐标}。
+当 $Z\ne0$，同除以 $Z$ 得到 $[x:y:1]$，其中 $x=\frac XZ,y=\frac YZ$。当 $Z=0$，$[X:Y:0]$ 代表方向向量 $(X,Y)$ 确定的无穷远点。
+\flowstep{直接代入}
+原来两条直线改写为 $Y=2X+Z$ 和 $Y=2X-3Z$。相减得 $4Z=0$，所以公共点为 $[1:2:0]$。刚才保留的三个数在 $\varepsilon=0$ 时给出 $[4:8:0]$，结果相同。
+\aside{三维中的一条直线}
+在空间里，把经过原点的一条直线当成一个对象。线上任一非零向量都能代表这条直线。沿直线走到平面 $Z=1$，便读出了通常的平面坐标。
+\fig{\begin{tikzpicture}[scale=.7]
+\draw[light,fill=white](-2.2,1.6)--(1,1.6)--(2.1,2.65)--(-1.1,2.65)--cycle;
+\draw[main](-.35,-.7)--(1.55,3.1);
+\draw[aux](-2,0)--(2,0);
+\pt{0,0}{below left}{O}\pt{1,2}{left}{M}
+\node at(-.6,2.04){$Z=1$};
+\node[below]at(1.35,0){$Z=0$};
+\end{tikzpicture}}
+\more{两种例外}
+$[0:0:1]$ 是原点，$[0:0:0]$ 不能代表任何方向。平面 $Z=0$ 内所有过原点的直线组成的点集，正是无穷远直线。
+\returnmain
+
+\topicpart{应用}{prHorizon}{圆锥曲线的无穷远点}{}
+\flowexample{椭圆、抛物线、双曲线各有几个实无穷远点？这个数和它们的形状有什么关系？}
+在原方程中代入 $x=\frac XZ,y=\frac YZ$，再同乘 $Z^2$。每一项的总次数都成为二次，这一步叫作\key{齐次化}。令 $Z=0$ 即得
+\[
+ \begin{array}{c|c|c}
+ \text{曲线}&\text{齐次方程}&\text{实无穷远点}\\ \hline
+ x^2+4y^2=4&X^2+4Y^2=4Z^2&\text{无}\\
+ y=x^2&YZ=X^2 &[0:1:0]\\
+ x^2-y^2=1&X^2-Y^2=Z^2 &[1:1:0],\ [1:-1:0]
+ \end{array}
+\]
+\fig{\begin{tikzpicture}[scale=.95]
+\foreach \h in {0,3.8,7.7}{\draw[light]({\h-1.5},0)--({\h+1.5},0)(\h,-1.58)--(\h,1.58);}
+\draw[main](0,0)ellipse(1.32 and .66);
+\draw[main,domain=-1.38:1.38,samples=51]plot({3.8+\x},{1.28*\x*\x-1.14});
+\draw[aux,->](3.8,-1.13)--(3.8,1.65);
+\draw[aux](6.14,-1.56)--(9.26,1.56) (6.14,1.56)--(9.26,-1.56);
+\foreach \q in {-1,1}{\draw[main,domain=-1.37:1.37,samples=60]plot({7.7+\q*sqrt(.49+\x*\x)},\x);}
+\node at(0,-2){椭圆};\node at(3.8,-2){抛物线};\node at(7.7,-2){双曲线};
+\end{tikzpicture}}
+\captext{抛物线两臂趋向同一方向，双曲线的两个无穷远点记录两条渐近线的方向。}
+\flowstep{回到对合中心}
+算出 $Q=(\frac{4\lambda}{4\lambda-3},\frac{-3}{4\lambda-3})$ 后，若还未相除，就有
+\[
+ Q=[4\lambda:-3:4\lambda-3].
+\]
+代入 $\lambda=\frac34$ 得 $[3:-3:0]$，即方向 $(1,-1)$。所有 $Q$ 都满足 $X+Y=Z$，这个无穷远点也在 $HK$ 上。
+\aside{只看二次项}
+齐次化以后，一次项带有一个 $Z$，常数项带有两个 $Z$。令 $Z=0$，就只剩原方程的二次项。这解释了为什么平移不改变渐近方向。
+\more{判别的前提}
+分类时要先确认曲线不退化且有实点。例如 $x^2-y^2=0$ 表示两条直线，不能仅凭两个无穷远点就把它判为双曲线。
+\more{切线到哪里去了}
+抛物线与无穷远直线只有一个二重交点。把 $Z=0$ 代入 $YZ=X^2$ 得 $X^2=0$。在射影平面中，这条直线就是抛物线在该点的切线。
+\returnmain
+
+\topicpart{基础}{prMatrix}{用一张系数表计算变换}{}
+\flowexample{能否用同一组公式把圆 $x^2+y^2=1$ 上的点送到抛物线 $v=u^2$ 上，同时让直线仍对应直线？}
+先学一种简记法。把若干数排成矩形的表，叫作\key{矩阵}。用三行分别记录 $U=Y,V=Z+X,W=Z-X$ 的系数，就写成
+\[
+ \begin{pmatrix}U\\V\\W\end{pmatrix}
+ =
+ \begin{pmatrix}0&1&0\\1&0&1\\-1&0&1\end{pmatrix}
+ \begin{pmatrix}X\\Y\\Z\end{pmatrix}.
+\]
+矩阵乘列向量的规则是，每一行与右边一列对应相乘再相加。比如最后一行给出 $-X+0Y+Z$。把一列横过来写成一行叫作转置，记作上标 $\mathsf T$。
+\flowstep{射影平面上的变换}
+若三条关系可以唯一解回原来的三个量，就称矩阵可逆。用一个可逆的三行三列矩阵变换齐次坐标，叫作平面的\key{射影变换}。若原坐标同乘常数，新坐标也同乘该常数。用逆变换代入原直线的一次方程，所得仍是一次方程，因而共线关系保留。
+\flowstep{把圆送到抛物线}
+本例能解回 $Y=U,X=\frac{V-W}2,Z=\frac{V+W}2$。圆上有
+\[
+ U^2=Y^2=(Z+X)(Z-X)=VW.
+\]
+当 $W\ne0$ 时，同除以 $W^2$，令 $u=\frac UW,v=\frac VW$，便得 $v=u^2$。原圆的右顶点 $[1:0:1]$ 变成 $[0:1:0]$。因此连抛物线那个无穷远点也找到了原像。
+\fig{\begin{tikzpicture}[scale=1.14]
+\draw[main](0,0)circle(1.32);
+\draw[hot](0,1.32)--(0,-1.32);
+\draw[aux](1.32,0)--(0,1.32) (1.32,0)--(0,-1.32);
+\pt{0,1.32}{above}{A}\pt{0,-1.32}{below}{B}
+\pt{-1.32,0}{left}{C}\hollow{1.32,0}{below right}{D}
+\draw[axis](2,.3)--(3.5,.3);
+\begin{scope}[shift={(5.6,-1)}]
+\draw[main,domain=-1.53:1.53,samples=66]plot(\x,{\x*\x});
+\draw[hot](-1,1)--(1,1);
+\draw[aux](1,-.32)--(1,2.5) (-1,-.32)--(-1,2.5);
+\pt{1,1}{right}{A'}\pt{-1,1}{left}{B'}\pt{0,0}{below}{C'}
+\end{scope}
+\end{tikzpicture}}
+\captext{圆上 $DA,DB$ 交于右顶点。它们的像为 $u=1$ 与 $u=-1$，交点在无穷远处。}
+\aside{用三个点验算}
+圆上 $A(0,1)$ 的像为 $(1,1)$，$B(0,-1)$ 的像为 $(-1,1)$，$C(-1,0)$ 的像是原点。右顶点 $D$ 不能代入普通坐标的分式，齐次坐标却能照常计算。
+\more{图形为何能变}
+在仿射变换下，无穷远直线保持不变。本例中 $W=0$ 对应原来的 $X=Z$，也就是圆的一条切线。选择这条切线作为新的无穷远直线，圆就呈现出抛物线的形状。
+\more{射影变换的限度}
+直线与直线的交点可以跟着变换，原来相等的两段长度却未必仍相等。处理弦中点题，应当先用原图的中点条件求出轨迹，再对新曲线研究共点关系。
+\returnmain
+
+\topicpart{探究}{prQuad}{二次型、对称矩阵与极线}{}
+\flowexample{给定曲线 $3x^2+2xy+3y^2=8$ 和点 $P(2,0)$，求两条切线的切点弦。交叉项 $2xy$ 应当怎样处理？}
+含有若干个变量、每一项总次数都是二次的多项式叫作\key{二次型}。令 $\mathbf x=(X,Y,Z)^{\mathsf T}$，曲线的齐次方程可写成
+\[
+ \mathbf x^{\mathsf T}M\mathbf x=0,\quad
+ M=\begin{pmatrix}3&1&0\\1&3&0\\0&0&-8\end{pmatrix}.
+\]
+沿主对角线翻折，矩阵没有变化，称为对称矩阵。先算右边，再与左边一行对应相乘相加，得到
+\[
+ X(3X+Y)+Y(X+3Y)-8Z^2.
+\]
+两个 $XY$ 各出现一次，所以交叉项的系数要分成两半。
+\flowstep{先从一个切点出发}
+设 $\mathbf u$ 表示曲线上的点，$\mathbf v$ 表示另一个点。把直线上的点 $\mathbf u+r\mathbf v$ 代入二次型，得到
+\[
+ \mathbf u^{\mathsf T}M\mathbf u+
+ 2r\,\mathbf u^{\mathsf T}M\mathbf v+
+ r^2\mathbf v^{\mathsf T}M\mathbf v.
+\]
+常数项为零。若 $r=0$ 是二重根，一次项也为零。因此过 $\mathbf u$ 的切线方程为 $\mathbf u^{\mathsf T}M\mathbf x=0$。
+\flowstep{把切点当成未知量}
+若切线经过 $\mathbf p=(2,0,1)^{\mathsf T}$，则 $\mathbf u^{\mathsf T}M\mathbf p=0$。先算 $M\mathbf p=(6,2,-8)^{\mathsf T}$，两个切点都在
+\[
+ 6X+2Y-8Z=0,\qquad\text{即}\quad 3x+y=4
+\]
+上。代回原曲线，化为 $3x^2-8x+5=0$，切点为 $(1,1)$ 与 $(\frac53,-1)$，确有两个不同的实交点。
+\aside{直线的另一种参数}
+普通坐标下，两点间常用 $(1-t)U+tV$。齐次坐标允许整体乘非零数，除以 $1-t$ 后就写成 $\mathbf u+r\mathbf v$。漏掉的 $\mathbf v$ 对应无穷远参数，研究 $r=0$ 附近已足够。
+\more{为何出现两倍}
+根据乘法定义和矩阵对称性，
+\[
+ \mathbf u^{\mathsf T}M\mathbf v=
+ \mathbf v^{\mathsf T}M\mathbf u .
+\]
+逐项展开时，两个交叉项因此可以合并。
+\more{非退化条件}
+一般二次曲线可用对称的三阶矩阵表示。非退化意味着系数矩阵可逆，此时它不会把非零的点向量送到零向量。若曲线已经分成两条直线，切线的讨论需另作处理。
+\returnmain
+
+\topicpart{推广}{prPolar}{一般圆锥曲线的点线对偶}{}
+对非退化圆锥曲线 $\mathbf x^{\mathsf T}M\mathbf x=0$，把 $M\mathbf p$ 的三个数作为直线的系数，得到点 $P$ 的极线
+\[
+ \ell_P:\quad \mathbf p^{\mathsf T}M\mathbf x=0.
+\]
+反过来，给出直线的系数列 $\mathbf l$，解 $M\mathbf p=\mathbf l$，便得到该直线的极点。由于矩阵可逆，解唯一。把 $\mathbf l$ 整体放大只会把解同时放大，表示的仍是同一点。
+\flowstep{互易性与共点}
+若 $Q$ 在 $\ell_P$ 上，则 $\mathbf p^{\mathsf T}M\mathbf q=0$。交换两列的角色，等式不变，因此 $P$ 在 $\ell_Q$ 上。若 $X,Y,Z$ 同在一条直线上，取这条直线的极点 $T$，则三点的极线都过 $T$。这就补全了第 13.3 节中从帕斯卡定理到布里昂雄定理的证明。
+\flowexample{在第二条椭圆 $3x(x-1)+4y(y-1)=0$ 中，若切点弦恒过 $Q(\frac45,\frac15)$，求切线交点所在的定直线。}
+先将原方程乘 $2$ 再齐次化，得到 $6X^2+8Y^2-6XZ-8YZ=0$。用整数列 $(4,1,5)^{\mathsf T}$ 表示 $Q$。于是
+\[
+ \begin{pmatrix}6&0&-3\\0&8&-4\\-3&-4&0\end{pmatrix}
+ \begin{pmatrix}4\\1\\5\end{pmatrix}
+ =\begin{pmatrix}9\\-12\\-16\end{pmatrix}.
+\]
+所以交点在 $9x-12y=16$ 上。反过来取这条线上的任一点，其极线必过 $Q$。$Q$ 是椭圆内点，故这条极线一定截出两点。若它经过 $H$ 或 $K$，就只能是 $HK$，其极点在无穷远处。因此每个有限交点都能由原题允许的弦得到。
+\aside{三个系数的去向}
+第一行给出 $6\cdot4-3\cdot5=9$，第二行给出 $8-4\cdot5=-12$，最后一行给出 $-3\cdot4-4=-16$。三项直接对应 $X,Y,Z$。
+\more{直径的极点}
+$HK$ 是小椭圆的直径所在直线。两端切线平行，交于无穷远点。也可以把 $[4:3:0]$ 代入矩阵检验方向。
+\more{同一矩阵的两种用法}
+已知点求极线，只做一次乘法。已知极线求极点，解三个一次方程。若点就在曲线上，求出的极线同时就是该点的切线。
+\returnmain
+
+\topicpart{应用}{prRotate}{交叉项与主轴方向}{}
+\flowexample{把 $3x^2+2xy+3y^2=8$ 化为标准方程，求长轴方向。再用图形检验前面的切点弦。}
+横纵坐标互换，方程不变。沿直线 $y=x$ 和 $y=-x$ 建立两条互相垂直的新轴，各取单位方向向量，得
+\[
+ u=\frac{x+y}{\sqrt2},\quad v=\frac{x-y}{\sqrt2}.
+\]
+代入 $x^2+y^2=u^2+v^2$ 和 $2xy=u^2-v^2$，得
+\[
+ 4u^2+2v^2=8,\qquad \frac{u^2}{2}+\frac{v^2}{4}=1.
+\]
+沿 $v$ 轴的半轴长为 $2$，所以长轴在原图的 $y=-x$ 上。
+\fig{\begin{tikzpicture}[scale=1.48]
+\draw[axis](-2.25,0)--(2.56,0)node[right]{$x$};
+\draw[axis](0,-2)--(0,2)node[above]{$y$};
+\draw[aux](-1.54,-1.54)--(1.54,1.54)node[above]{$u$};
+\draw[aux](-1.86,1.86)--(1.86,-1.86)node[below]{$v$};
+\draw[main,rotate=45](0,0)ellipse(1.414214 and 2);
+\draw[muted](1,1)--(2,0)--(1.666667,-1);
+\draw[hot](1,1)--(1.666667,-1);
+\pt{1,1}{above}{A}\pt{1.666667,-1}{right}{B}\pt{2,0}{above right}{P}
+\end{tikzpicture}}
+\captext{粗线 $AB$ 为 $P$ 的极线。两条虚线分别给出短轴和长轴的方向。}
+\flowstep{从矩阵中读出方向}
+只取二次项的系数表 $\left(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\right)$。将列 $(1,1)^{\mathsf T}$ 送入，得到它的 $4$ 倍。把 $(1,-1)^{\mathsf T}$ 送入，得到它的 $2$ 倍。这种运算后仍为自身数倍的非零向量叫作\key{特征向量}。这里的两个倍数正是新方程的两个二次项系数。
+\aside{两个矩阵的分工}
+研究主轴时看二次项的两行两列。研究切线和极点时还要纳入一次项、常数项，使用齐次化后的三行三列。
+\more{为什么先单位化}
+向量 $(1,1)$ 的长度是 $\sqrt2$。若只设 $u=x+y$，$v=x-y$，仍能消去交叉项，但新坐标中的一个单位已不等于原图中的一个单位。
+\more{系数和半轴}
+在 $4u^2+2v^2=8$ 中，同样使左端达到 $8$，系数小的方向要走更远，所以长轴对应较小的正系数。
+\returnmain
+\practice
+\printprob{PR41}\printprob{PR42}\printprob{PR43}\printprob{PR44}
+\flowstop

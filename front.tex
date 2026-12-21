@@ -17,7 +17,7 @@
 
 \textbf{\color{sea}错题复习}\quad 核对解答时，找出自己最先出错的那一步。比如，解方程时多出了一个根，可以在错题旁记下“平方前，等号两边是否同号？”隔几天重做时，看看自己能否在平方之前就想到这个问题。
 
-若想知道同一种方法还能用在哪些题里，可以查阅书末的“方法索引”。把两道题放在一起，试着找出题目中哪些条件提示了同一种解法。
+书末的“方法索引”把同一方法用到的几道题列在一起。读过第 8、9 章后，若想追问两条弦的斜率乘积为何能决定一个定点，可以接着读第 13 章。
 \endgroup
 \vfill
 \ccbooknotice
@@ -44,18 +44,18 @@
 \singletitle{目\quad 录\hfill{\fontsize{13}{18}\selectfont 续}}
 \vspace{1mm}
 \directoryrow{7}{8}\vfill\directoryrow{9}{10}\vfill\directoryrow{11}{12}\vfill
-\newcommand{\examdir}[1]{\begin{minipage}[t]{82.8mm}
-{\large\bfseries\color{sea}综合练习}\hfill
-{\fontsize{10.5}{16}\selectfont\color{muted}\makebox[10mm][r]{题目}\makebox[12mm][r]{解答}}\par
+\par\noindent\directorygroup{13}\hfill
+\begin{minipage}[t]{82.8mm}
+{\fontsize{15.5}{21}\selectfont\bfseries\color{sea}综合练习}\par
 \vspace{3pt}\lineacross\vspace{4pt}
-\foreach \n in {#1}{{\fontsize{11.3}{17.3}\selectfont\noindent
-\makebox[6mm][l]{\bfseries\color{sea}\n}\nameref*{trial\n}\hfill\makebox[10mm][r]{\pageref*{trial\n}}\makebox[12mm][r]{\pageref*{trialans\n}}\par}}
-\end{minipage}}
-\par\noindent\examdir{1,2,3,4}\hfill\examdir{5,6,7,8}\par
+{\fontsize{10.45}{15.4}\selectfont\setlength{\parskip}{0pt}
+\foreach \n in {1,...,8}{\noindent\makebox[6mm][l]{\color{sea}\n}\nameref*{trial\n}\hfill
+\pageref*{trial\n}\enspace{\color{muted}解答}\,\pageref*{trialans\n}\par}}
+\end{minipage}\par
 \vspace{9pt}\lineacross\vspace{6pt}
 {\fontsize{10.8}{17}\selectfont
 {\bfseries\color{sea}分层练习解答}\enspace \pageref*{ANS1}\hfill
-{\bfseries\color{sea}方法索引}\enspace 代数、几何与概率\enspace \pageref*{printindex}\hfill
+{\bfseries\color{sea}方法索引}\enspace \pageref*{printindex} 至 \pageref*{printindexD}\hfill
 圆锥曲线\enspace \pageref*{printindexB}\hfill
-导数与不等式\enspace \pageref*{printindexC}\hfill{\bfseries\color{sea}写在最后}\enspace\pageref*{endletter}\par}
+导数与不等式\enspace \pageref*{printindexC}\hfill 射影几何\enspace\pageref*{printindexD}\hfill {\bfseries\color{sea}写在最后}\enspace\pageref*{endletter}\par}
 \clearpage

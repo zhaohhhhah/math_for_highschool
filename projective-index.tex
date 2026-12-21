@@ -1,0 +1,22 @@
+% 章内页码随正册或分册同步更新。
+\clearpage\bodyfont\gdef\runhead{方法索引}
+\pdfbookmark[0]{射影几何与典型题}{prIndex}
+\pagelabel{printindexD}{IV}{射影几何与典型题}
+\singletitle{方法索引\hfill{\fontsize{13}{18}\selectfont 射影几何与典型题}}
+\newcommand{\prrow}[4]{\par\noindent
+\begin{minipage}[c]{36mm}{\sffamily\bfseries\color{sea}#1}\par
+{\small\color{warm}第\,\pageref*{#2}\,页}\end{minipage}\hfill
+\begin{minipage}[c]{132mm}{\bfseries #3}\par
+{\fontsize{10.6}{16.2}\selectfont\color{muted}#4\par}\end{minipage}\par\vfill}
+\prrow{仿射变换}{prAffine}{定点弦与三角形的面积}{重看练习 8.4-3。横坐标减半，中点随之对应，面积同倍变化。}
+\prrow{反演}{prHarm}{阿波罗尼斯圆与直径上的两个交点}{重看练习 4.4-2。内分和外分给出同一个距离比，乘积等于半径的平方。}
+\prrow{极点极线}{prSec}{割线上调和共轭点的轨迹}{用弦中点分解数量积，确定极线后再检验哪些点确能取到。}
+\prrow{射影对合}{prSecond}{第二条椭圆上的定点弦}{先验证观察点也在中点椭圆上。两组代表线见第\,\pageref*{prTwo}\,页，一般条件见第\,\pageref*{prFull}\,页。}
+\prrow{调和点列}{prHarm}{分点的内外之别}{先在数轴上标方向，再判断两个分点比为什么恰好相反。}
+\prrow{交比不变性}{prRatio}{斜拍刻度尺上的缺失刻度}{四个有向差约去投影因子。恢复第四个刻度的计算见第\,\pageref*{prScale}\,页。}
+\prrow{帕斯卡定理}{prPas}{三组对边与两个重复顶点}{按次序找对边。重看第 9.1 节的动点题时，两条边变成切线，见第\,\pageref*{prRepeat}\,页。}
+\prrow{布里昂雄定理}{prBri}{六条切线与三条对角线}{把内接六边形的帕斯卡线换成极点。只用直尺找第六条切线见第\,\pageref*{prSixBuild}\,页。}
+\prrow{齐次坐标}{prHom}{斜率相同的两条直线}{保留共同分母。用第三个坐标判断中点连线是共点还是平行，见第\,\pageref*{prHorizon}\,页。}
+\prrow{二次型与矩阵}{prQuad}{交叉项与曲线的切线}{矩阵乘法见第\,\pageref*{prMatrix}\,页。把双弦定点送到极线见第\,\pageref*{prPolar}\,页，确定主轴见第\,\pageref*{prRotate}\,页。}
+\lineacross\vspace{6pt}
+{\small\color{muted}本章自测\enspace\pageref*{pre13}\hfill 双弦定点的逆问题\enspace\pageref*{post13}\hfill 分层练习解答\enspace\pageref*{ANS13} 至 \pageref*{AS13.4}\par}

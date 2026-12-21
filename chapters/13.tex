@@ -1,0 +1,35 @@
+\unit{13}{射影几何初步}
+\opening{在抛物线 $y=x^2$ 上取 $E(t,t^2),F(s,s^2)$，使 $ts=-3$。在另一幅图中，过椭圆 $\frac{x^2}{4}+\frac{y^2}{3}=1$ 内的点 $P(1,1)$ 作斜率同为 $t,s$ 的两条弦，以它们的中点为 $E,F$。两幅图中的直线 $EF$ 各有什么不变的性质？}
+{\begin{tikzpicture}
+\begin{scope}[x=1.04cm,y=.60cm]
+\draw[axis](-3.24,0)--(3.32,0)node[right]{$x$};\draw[axis](0,-.2)--(0,9.7)node[above]{$y$};
+\draw[main,domain=-3.08:3.08,samples=81]plot(\x,{\x*\x});
+\foreach \j in {1,1.25,1.5,1.73,2,2.5,3}{\draw[light](\j,{\j*\j})--({-3/\j},{9/(\j*\j)});}
+\draw[hot](1,1)--(-3,9);
+\pt{1,1}{below right}{E}\pt{-3,9}{left}{F}\node[ring]at(0,3){};\node[below right,fill=white,inner sep=1pt] at(.13,2.67){$Q_1$};
+\end{scope}
+\begin{scope}[shift={(8,1.3)},scale=3.8]
+\draw[main](.5,.5)ellipse(.763763 and .661438);
+\foreach \j in {.16,.38,.6,1,1.5,2,3,5,9,30}{
+\foreach \k/\l in {\j/E,{-3/\j}/F}{
+\coordinate (\l) at ({4*(\k)*((\k)-1)/(3+4*(\k)^2)},{3*(1-(\k))/(3+4*(\k)^2)});}
+\draw[light](E)--(F);}
+\draw[aux](0,0)--(1,1)--(1.23077,.30769);
+\draw[hot](0,0)--(1.23077,.30769);
+\pt{0,0}{below left}{E}\pt{1,1}{above right}{P}\pt{1.23077,.30769}{right}{F}
+\node[ring]at(.8,.2){};\draw[muted](.8,.2)--(.72,-.28)node[below]{$Q_2$};
+\end{scope}
+\end{tikzpicture}}
+{左图用横坐标配对，右图用原弦的斜率配对。两图中加粗的弦均取 $t=1,s=-3$。右图只画中点所在的第二条椭圆。}
+{在左图中，弦方程 $y=(s+t)x-st$ 立即给出 $Q_1=(0,3)$。右图中，若直接把两组中点坐标代入直线方程，就会出现四个分式。能否把左图中简短的证明搬到右图，甚至只算两条直线就确定 $Q_2$？}
+\step{先在图上找一个点}
+把 $P$ 代入中点椭圆的方程，发现 $P$ 也在这条椭圆上。从 $P$ 望出去，原弦的方向恰好给中点编了号。
+\step{两次试算}
+取 $(t,s)=(1,-3)$ 和 $(3,-1)$，中点连线分别为 $x-4y=0$ 和 $23x-12y=16$，相交于 $(\frac45,\frac15)$。这些计算给出了候选点。怎样证明每组参数都给出通过它的直线？
+\step{射影几何的研究对象}
+从一点把图形投到另一平面，长度和角度一般会改变，共线与共点关系却能保留。射影几何研究的就是在射影变换下保持不变的性质。
+\input{projective-projection}
+\input{projective-pairs}
+\input{projective-six}
+\input{projective-matrix}
+\input{projective-review}
