@@ -4,19 +4,29 @@
 
 **欢迎非商业使用、分享和改编。** 本书采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可。分享时请署名，发布改编版时请标明修改并按相同方式共享。
 
+## 使用说明
+
+正册第 2 页介绍如何配合课本学习、阅读例题与旁栏、完成分层练习和复习错题。每节另起一页。节末练习单独成页时，每题下方留有演算空间。
+
+## 反演与点线对偶
+
+- 第 4.4 节从射线上的距离乘积定义反演，推导圆与直线的对应和两点间的距离公式。第 5.3 节和第 7.1 节把同一作法用于外接球和弦的倒数和。
+- 第 8.3 节把顶点斜率积化为圆幂。第 8.4 节从第二条椭圆上的两个特殊点出发，推导双弦中点连线的定点和切线交点的定直线，区分平行与共点两类例外。
+- 第 9.1 节从圆的反演点作出极线，讨论互易关系、三点共线与三线共点，以及椭圆和抛物线上切线交点的可达范围。
+
 ## 阅读与下载
 
-如果只想读书或打印，可以直接下载下表中的 PDF。[全部版本和附件](https://github.com/zhaohhhhah/math_for_highschool/releases/latest)收录在 GitHub Releases 中。仓库内保存 LaTeX 源码和 TikZ 作图代码。
+下表页数对应当前源码。下载链接指向最近一次公开发布的 PDF，版本不同时请以本地编译结果为准。[全部版本和附件](https://github.com/zhaohhhhah/math_for_highschool/releases/latest)收录在 GitHub Releases 中。仓库内保存 LaTeX 源码和 TikZ 作图代码。
 
 | PDF | 页数 | 用法 |
 | --- | ---: | --- |
-| [正册 · 彩色版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/math-color.pdf) | 314 | 阅读讲解，对照图形、旁栏和题解 |
-| [正册 · 黑白打印版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/math-print.pdf) | 314 | A4 双面打印，页码与彩色版一致 |
+| [正册 · 彩色版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/math-color.pdf) | 360 | 阅读讲解，对照图形、旁栏和题解 |
+| [正册 · 黑白打印版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/math-print.pdf) | 360 | A4 双面打印，页码与彩色版一致 |
 | [分层与综合练习册](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/math-workbook.pdf) | 56 | 留有作答空间，按题号回正册查阅解答 |
-| [双弦与第二条椭圆 · 图文分册](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/second-ellipse.pdf) | 24 | 第 8.4 节、图版、配套习题与解答 |
+| [双弦与第二条椭圆 · 图文分册](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/second-ellipse.pdf) | 32 | 第 8.4 节、图版、配套习题与解答 |
 | [八幅图版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/ellipse-gallery.pdf) | 8 | 对照不同斜率下两条弦的中点位置 |
 | [单页图版](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/ellipse-plate.pdf) | 1 | 单独打印一张几何图 |
-| [写在最后](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/afterword.pdf) | 2 | 黑白正册第 313、314 页，可双面补印 |
+| [写在最后](https://github.com/zhaohhhhah/math_for_highschool/releases/latest/download/afterword.pdf) | 2 | 黑白正册第 359、360 页，可双面补印 |
 
 ### 从两条弦开始
 
@@ -30,10 +40,10 @@
 
 | 文件 | 成品 | 本次排印 |
 | --- | --- | --- |
-| `main.tex` | 彩色正册 | 314 页 |
-| `paper.tex` | 黑白正册 | 314 页 |
+| `main.tex` | 彩色正册 | 360 页 |
+| `paper.tex` | 黑白正册 | 360 页 |
 | `student.tex` | 分层与综合练习册，留有作答空间 | 56 页 |
-| `focus.tex` | 双弦与第二条椭圆，含图版、完整第 8.4 节与配套题解 | 24 页 |
+| `focus.tex` | 双弦与第二条椭圆，含图版、完整第 8.4 节与配套题解 | 32 页 |
 | `gallery.tex` | 八幅图版 | 8 页 |
 | `plate.tex` | 单页几何图版 | 1 页 |
 | `afterword.tex` | 《写在最后》黑白双面补印版 | 2 页 |
@@ -48,12 +58,13 @@ make gallery.pdf     # 只生成图版
 make plate.pdf       # 只生成单页版画
 ```
 
-成品使用 A4 纸。双面打印选长边翻转、实际大小，保留封面在第一页，保证装订边朝内。只印双弦专题时，用 `focus.pdf` 即可。其第 1 至 8 页是图版，第 9 至 21 页为正文，第 22 页为分层练习解答，第 23 至 24 页为第 7 组综合练习和解答。后记可从 `paper.pdf` 中单独打印最后两页。
+成品使用 A4 纸。双面打印选长边翻转、实际大小，保留封面在第一页，保证装订边朝内。只印双弦专题时，用 `focus.pdf` 即可。其第 1 至 8 页是图版，第 9 至 29 页为正文与分层练习，第 30 页为分层练习解答，第 31 至 32 页为第 7 组综合练习和解答。后记可从 `paper.pdf` 中单独打印最后两页。
 
 ## 稿件结构
 
-- `front.tex` 与 `cover.tex` 排印封面、编写说明和目录。`style.tex` 控制字号、颜色、栏宽和图形样式。
+- `front.tex` 与 `cover.tex` 排印封面、使用说明和目录。`style.tex` 控制字号、颜色、栏宽和图形样式。
 - `chapters/01.tex` 至 `chapters/12.tex` 为各章正文。第 8.4 节单独保存在 `section84.tex`，其中的双弦探究在 `second-ellipse.tex`。图文分册直接调用这些文件。
+- 反演的定义和顶点割线见 `inversion.tex`、`vertex-inversion.tex`。双弦的反演另证、极线与任意内点推广见 `midpoint-duality.tex`、`midpoint-general.tex`。点线对偶与例题见 `polarity.tex`、`dual-examples.tex`。
 - `exercises.tex` 统一保存分层题的题干、难度和解答。`answers.tex` 与 `worksets.tex` 只按编号调用，修改一道题时只须更改一次。增删题目时同步更新各节题号、题目调用、解答和练习册的题号列表。
 - `tests.tex` 与 `test7.tex` 保存综合练习及答案。`trials.tex` 负责分开排印题目与解答。
 - `midpoints.tex` 计算弦端点和中点。`art-motif.tex`、`art-palette.tex` 和 `threads.tex` 决定封面图形与配色。五幅双弦大图、叠合图及逐次生成图见 `gallery-pages.tex`。

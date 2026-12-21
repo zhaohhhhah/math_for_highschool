@@ -1,0 +1,122 @@
+\topicpart{基础}{dualRule}{点与直线的对偶}{}
+\flowstep{从同一个点得到两种对象}
+回看刚才的图。$P=(2,0)$，点 $H=(\frac12,0)$ 在射线 $OP$ 上，而且 $OP\cdot OH=1$。按第 \ref*{invPoint} 节的定义，$H$ 正是 $P$ 关于单位圆的反演点。再过 $H$ 作 $OP$ 的垂线，就得到了 $P$ 的极线 $AB$。这两步可以分开画。
+\fig{\begin{tikzpicture}[scale=1.24]
+\foreach \s in {0,1}{
+\begin{scope}[shift={({4.25*\s},0)}]
+\draw[main](0,0)circle(1);
+\draw[muted](0,0)--(2,0);
+\ifnum\s=1
+ \draw[hot](.5,-1.36)--(.5,1.36)node[above]{$\ell_P$};
+ \draw[aux](.5,.866025)--(2,0)--(.5,-.866025);
+ \draw[muted](.65,0)--(.65,.15)--(.5,.15);
+ \pt{.5,.866025}{above right}{A}\pt{.5,-.866025}{below right}{B}
+\else
+ \draw[aux,->](2,.17) to[bend right=43]node[above,yshift=20pt]{$OP\cdot OH=1$}(.5,.17);
+\fi
+\pt{0,0}{below left}{O}\node[ring]at(.5,0){};
+\node[below,fill=white,inner sep=1pt]at(.70,-.13){$H$};\pt{2,0}{below right}{P}
+\end{scope}}
+\end{tikzpicture}}
+\captext{左图只标出反演点。右图过反演点作垂线，得到整条极线。}
+一般地，固定圆心 $O$ 和半径 $R$。对每个 $P\ne O$，先取反演点 $H$，再过 $H$ 作垂直于 $OP$ 的直线，称为 $P$ 的\key{极线} $\ell_P$。反过来，给出一条不过 $O$ 的直线，从 $O$ 作垂线，垂足为 $H$。对 $H$ 反演，就能找回这条直线的\key{极点} $P$。
+\flowstep{坐标的读法}
+取 $O$ 为原点，设 $P=(a,b)$。点 $X=(x,y)$ 在 $\ell_P$ 上，等价于 $\va{OP}\cdot\va{HX}=0$，所以
+\[
+ \va{OP}\cdot\va{OX}=\va{OP}\cdot\va{OH}=R^2.
+\]
+把两个向量分别写成坐标，就得到
+\[
+ \boxed{P(a,b)\ \longleftrightarrow\ \ell_P:\ ax+by=R^2}.
+\]
+例如关于单位圆，点 $(2,3)$ 的极线为 $2x+3y=1$。反过来，求 $3x+4y=12$ 的极点时，先把常数项化为 $1$，得 $\frac x4+\frac y3=1$，故极点为 $(\frac14,\frac13)$。
+\aside{圆内的点也能作图}
+点 $P$ 在圆内且异于圆心时，无法向圆引实切线。仍可先反演再作垂线，极线在圆外。点在圆上时，$H=P$，作出的垂线就是切线。
+\more{同一条直线的两个来历}
+以 $OP$ 为直径的圆去掉 $O$ 后，关于给定圆的反演像也是 $\ell_P$。第 \ref*{invCircle} 节中所有像点的横坐标都等于 $\frac12$，现在可以说，它们落在 $P$ 的极线上。
+\more{定义的范围}
+这里在普通坐标平面内讨论。圆心没有有限的反演点，过圆心的直线也没有有限的极点。遇到直径要单独处理。
+\follow{L65}{在椭圆里，作垂线这一步要在伸缩后的圆上完成。还原后一般不再垂直。}
+\returnmain
+
+\flowstep{点与线怎样交换角色}
+设 $P=(a,b)$，$Q=(c,d)$ 均异于圆心。把 $Q$ 代入 $P$ 的极线，有
+\[
+ Q\in\ell_P\iff ac+bd=R^2
+ \iff ca+db=R^2\iff P\in\ell_Q .
+\]
+这叫作\key{互易性}。例如固定 $P=(2,0)$，让 $Q$ 在 $x=\frac12$ 上运动。写出 $Q=(\frac12,t)$ 的极线 $\frac12x+ty=1$，不论 $t$ 取何值，都可以代入同一个点 $(2,0)$。
+\flowstep{先验两个位置}
+取 $t=0$，极线是 $x=2$。再取 $t=\frac54$，极线是 $2x+5y=4$。两线交于 $(2,0)$。若把 $t$ 换成 $-\frac54$，第三条极线 $2x-5y=4$ 也会通过这个点。下图将这三个位置画在一起。
+
+\fig{\begin{tikzpicture}[scale=1.65]
+\draw[main](0,0)circle(1);
+\draw[light](-1.25,0)--(2.4,0);
+\draw[hot](.5,-1.55)--(.5,1.55)node[above]{$\ell_P$};
+\foreach \q/\name/\pos in {1.25/1/right,-1.25/3/right}{
+\draw[muted](-1.05,{1.525/\q})--(2,0);
+\pt{.5,\q}{\pos}{Q_{\name}}
+}
+\draw[aux](2,-1.37)--(2,1.37)node[above]{$\ell_{Q_2}$};
+\pt{0,0}{below left}{O}\pt{2,0}{above right}{P}\pt{.5,0}{below left}{Q_2}
+\node[below left]at(-.84,1.145){$\ell_{Q_1}$};
+\node[above left]at(-.84,-1.145){$\ell_{Q_3}$};
+\end{tikzpicture}}
+\captext{竖直实线上取三个点，它们的极线交于同一个 $P$。$Q_2$ 在圆内，它的极线与圆相离。}
+\flowstep{三点共线与三线共点}
+若 $Q_1,Q_2,Q_3$ 都在 $\ell_P$ 上，分别交换一次角色，便得到
+\[
+ P\in\ell_{Q_1},\qquad P\in\ell_{Q_2},\qquad P\in\ell_{Q_3}.
+\]
+反过来，若这三条极线通过同一个点 $P$，则 $Q_1,Q_2,Q_3$ 都在 $P$ 的极线上。把点换成相应的直线，把直线换成相应的点，同时把“点在直线上”换成“直线经过点”，关联关系仍然成立。这样的对应称为\key{点线对偶}。由一个固定圆给出的这种可逆对偶称为\key{极性对偶}。
+\aside{哪条线对应哪个点}
+上图中 $Q_1=(\frac12,\frac54)$。它的极线为
+\[
+ 2x+5y=4.
+\]
+这条线经过 $P$，却不经过 $Q_1$。一个点恰好在自己的极线上，当且仅当它在圆上。
+\more{三个点恰在直径上}
+若三个不同的非中心点与圆心共线，它们的极线全都垂直于这条直径，因而互相平行。此时不能在普通平面上找一个有限交点。
+\more{交点与连线}
+设 $U,V$ 的极线交于 $W$。由互易性，$U,V$ 都在 $\ell_W$ 上。只要 $U,V$ 不同，就有
+\[
+ \ell_W=UV.
+\]
+已知两条切线时尤其方便，因为切点的极线就是该点处的切线。
+\returnmain
+
+\topicpart{另证}{dualChord}{定点弦与两切线的交点}{}
+\flowstep{同一对端点的另一道题}
+第 \ref*{invSlopes} 节中，从单位圆左端点 $V=(-1,0)$ 作两条割线 $VA,VB$，斜率积为 $-3$。已知弦 $AB$ 经过 $P=(-\frac12,0)$。现在只改变所求量，求 $A,B$ 两点处切线的交点 $T$ 的轨迹。
+\fig{\begin{tikzpicture}[scale=1.84]
+\draw[main](0,0)circle(1);
+\draw[light](-2.35,0)--(1.25,0);
+\draw[aux](-2,-1.16)--(-2,1.28)node[above]{$x=-2$};
+\coordinate(A)at(-.384615,.923077);
+\coordinate(B)at(-.6,-.8);
+\draw[muted](A)--(-1,0)--(B);
+\draw[main](A)--(-2,.25)--(B);
+\draw[hot](A)--(B);
+\pt{A}{above}{A}\pt{B}{below}{B}\pt{-1,0}{below left}{V}
+\pt{-2,.25}{left}{T}\pt{0,0}{below right}{O}\node[ring]at(-.5,0){};\node[above right,fill=white,inner sep=.6pt]at(-.43,.04){$P$};
+\end{tikzpicture}}
+\captext{$m=\frac32,n=-2$ 时，$T=(-2,\frac14)$。弦过 $P$，两条切线交于 $P$ 的极线上。}
+\flowstep{先定范围}
+$AB$ 不可能是直径，否则过 $O,P$ 的直线只能是横轴，端点之一便是 $V$。所以两切线有交点 $T$。弦 $AB$ 是 $\ell_T$，由 $P\in\ell_T$ 得 $T\in\ell_P$，即 $-\frac12x_T=1$。因此 $x_T=-2$。
+\flowstep{再验整条直线}
+任取 $T=(-2,h)$。因 $OT>1$，能作两条不同的切线。它们的切点弦为 $-2x+hy=1$，过 $P$ 而不过 $V$。将它以 $V$ 为中心、$\sqrt2$ 为半径反演，所得圆经过 $V$ 和 $P$ 的像 $Q=(3,0)$。在纵轴上截得的两点位于 $O$ 两侧，纵坐标的乘积为 $-OV\cdot OQ=-3$。这两个纵坐标正是割线斜率。故每个 $h$ 都可取到，轨迹是整条直线 $x=-2$。
+\aside{换成任意定点}
+在单位圆内取 $D(d,0)$，$0<|d|<1$。若弦遍历所有过 $D$ 的非直径弦，切线交点恰好遍历
+\[
+ x=\frac1d.
+\]
+若 $d=0$，每一条弦都是直径，两切线都平行。
+\more{定点移到圆外}
+当 $|d|>1$ 时，极线穿过圆内。线上只有满足
+\[
+ \frac1{d^2}+y^2>1
+\]
+的点能引出两条不同的实切线。这时轨迹只剩下两条开射线。
+\more{两个问题的分工}
+反演把给定的斜率乘积化成圆幂，先找到 $P$。对偶把过 $P$ 的弦改写成落在 $\ell_P$ 上的点。最后逆向作图，检验原题是否还限制了某些方向。
+\returnmain

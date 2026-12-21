@@ -1,0 +1,166 @@
+% 接在圆幂定理之后。先在一条射线上作图，再讨论整个图形的像。
+\topicpart{基础}{invPoint}{反演中心与反演点}{}
+\flowstep{一条射线上的两个点}
+从圆外一点 $O$ 引割线 $OHP$ 和切线 $OT$。由切割线定理，$OP\cdot OH=OT^2$。若 $OT=1$，$OP=2$，就有 $OH=\frac12$。擦掉圆，只保留射线。若任意移动 $P$，怎样选 $H$ 才能使乘积仍为 $1$？
+
+让 $P$ 从距 $O$ 两个单位处移到三个单位处，$H$ 就从距 $O$ 半个单位处移到三分之一个单位处。若 $P$ 退到距 $O$ 半个单位处，$H$ 反而到了两个单位处。两点交换了位置。
+\fig{\begin{tikzpicture}[x=2.07cm,y=1.42cm]
+\draw[aux](1,.38)--(1,-2.14)node[below]{$1$};
+\foreach \yy/\xx/\hh/\lab/\back in {0/2/.5/2/{\frac12},-1/3/.333333/3/{\frac13},-2/.5/2/{\frac12}/2}{
+\draw[axis](0,\yy)--(3.48,\yy);
+\node[dot,label=left:{$O$}]at(0,\yy){};
+\node[dot]at(\xx,\yy){};\node[above]at(\xx,\yy){$P$};
+\node[below]at(\xx,\yy){$\lab$};
+\node[ring]at(\hh,\yy){};\node[above]at(\hh,\yy){$H$};
+\node[below]at(\hh,\yy){$\back$};}
+\end{tikzpicture}}
+\captext{每一行都从同一个原点量距离。实心点给出原来的位置，空心点给出配对的位置。}
+\flowstep{反演的定义}
+固定点 $O$ 和正数 $R$。对任意点 $P\ne O$，在射线 $OP$ 上取点 $P'$，使
+\[
+ \boxed{OP\cdot OP'=R^2}.
+\]
+称 $P'$ 为 $P$ 的\key{反演点}。把 $P$ 对应到 $P'$ 的变换叫作\key{反演}，$O$ 叫作反演中心，$R$ 叫作反演半径，以 $O$ 为圆心、$R$ 为半径的圆叫作反演圆。上图中 $R=1$，$H$ 就是 $P'$。
+
+方向由射线确定，距离由 $OP'=\frac{R^2}{OP}$ 确定，因而像点唯一。若 $OP>R$，必有 $OP'<R$。若 $OP=R$，两点就重合。交换 $P,P'$ 后定义仍成立，所以反演两次回到原处。
+\aside{两个圆的区别}
+开头的圆供我们作割线和切线，$O$ 在它的外面。定义里的反演圆以 $O$ 为圆心，半径为 $OT$。动点不必落在这两个圆中的任何一个上。
+\more{同一条射线}
+若只写距离乘积，沿直线反向也能找到同样远的点。规定同一射线才能排除另一个选择。
+\more{圆心的例外}
+$OP=0$ 时，无论 $OP'$ 取哪个有限值，乘积都不可能等于正数 $R^2$。因此反演中心没有通常意义下的像。
+\more{换一个长度单位}
+半径改为 $2$ 时，距中心 $8$ 的点对应距离 $\frac48=\frac12$。若把半径看作一个单位，两个相对距离仍互为倒数。
+\[
+ \frac{OP}{R}\cdot\frac{OP'}{R}=1.
+\]
+\follow{F9-1}{从圆外一点引两条切线，切点弦与过圆心的直线相交。这个交点就是外点的反演点。}
+\returnmain
+
+\flowstep{从距离到坐标}
+以 $O$ 为坐标原点，设 $P=(x,y)$。因 $P'$ 在射线 $OP$ 上，可设 $P'=(tx,ty)$，其中 $t>0$。由 $OP'=t\,OP$ 得
+\[
+ t(x^2+y^2)=R^2,\qquad
+ \boxed{P'=\left(\frac{R^2x}{x^2+y^2},\frac{R^2y}{x^2+y^2}\right)}.
+\]
+例如 $R=1$ 时，点 $(3,4)$ 到原点的距离为 $5$。像点的距离须为 $\frac15$，因此原向量要缩成原来的 $\frac1{25}$，像点为 $(\frac3{25},\frac4{25})$。不能把两个坐标各自取倒数。
+
+\topicpart{探究}{invCircle}{过反演中心的圆与直线}{}
+\flowstep{三个像点的位置}
+仍以单位圆作反演圆。另画一个以 $OP$ 为直径的圆，$P=(2,0)$。直径圆的圆心为 $(1,0)$，方程为 $(x-1)^2+y^2=1$。先从这个圆上取几个点。
+\[
+\begin{array}{c|ccc}
+ \text{原来的点}&(2,0)&(1,1)&(\frac25,-\frac45)\\ \midrule
+ \text{反演点}&(\frac12,0)&(\frac12,\frac12)&(\frac12,-1)
+\end{array}
+\]
+\fig{\begin{tikzpicture}[scale=2.01]
+\draw[axis](-1.19,0)--(2.33,0)node[right]{$x$};
+\draw[axis](0,-1.28)--(0,1.31)node[above]{$y$};
+\draw[muted,densely dashed](0,0)circle(1);
+\draw[main](1,0)circle(1);
+\draw[hot](.5,-1.24)--(.5,1.31)node[above]{$x=\frac12$};
+\draw[muted](1,1)--(0,0)--(.5,-1) (1,1)--(2,0);
+\draw[muted](.89,.89)--(1,.78)--(1.11,.89);
+\pt{0,0}{below left}{O}\pt{2,0}{right}{P}
+\pt{1,1}{above right}{A}\pt{.4,-.8}{left}{B}
+\hollow{.5,0}{below right}{H}\hollow{.5,.5}{right}{A'}\hollow{.5,-1}{below right}{B'}
+\end{tikzpicture}}
+\captext{虚线圆规定反演的尺度。实线圆是要变换的图形，$H$ 是 $P$ 的像。}
+\flowstep{从三个点到整条直线}
+直径圆上任一点 $(x,y)\ne O$ 满足 $x^2+y^2=2x$，所以它的像点横坐标恒为
+\[
+ X=\frac{x}{x^2+y^2}=\frac{x}{2x}=\frac12.
+\]
+反过来，任取 $(\frac12,Y)$，令 $d=\frac14+Y^2$。它的反演点 $(\frac1{2d},\frac Yd)$ 满足 $x^2+y^2=\frac1d=2x$。因此去掉 $O$ 后，直径圆恰好变成整条直线。
+\aside{把半径看成变量}
+用极径 $r$ 和极角 $\theta$ 表示点的位置，单位圆反演就是
+\[
+ (r,\theta)\longmapsto
+ \left(\frac1r,\theta\right).
+\]
+直径圆上有 $r=2\cos\theta$，像点的横坐标便为
+\[
+ \frac1r\cos\theta=\frac12.
+\]
+\more{一把直尺的检验}
+图中 $OA= \sqrt2$，$OA'=\frac{\sqrt2}{2}$，所以 $A'$ 在 $A$ 与 $O$ 之间。$B$ 在反演圆内，故 $B'$ 应在 $B$ 外侧。
+\more{无限延伸的直线}
+沿实线圆向 $O$ 靠近时，原点到动点的距离趋近于零，像点与原点的距离便越来越大。圆上少了一个点，像却能沿直线向两端无限延伸。
+\returnmain
+
+\flowstep{任意直径的情形}
+把 $P$ 换到任一方向，反演半径改为 $R$。设 $H$ 是 $P$ 的反演点。若 $A$ 在直径圆上且异于 $O,P$，从 $A'$ 向 $OP$ 作垂线，垂足为 $D$。由于 $\angle OAP=90^\circ$，两个直角三角形有相同的锐角，故
+\[
+ \frac{OD}{OA'}=\cos\angle AOP=\frac{OA}{OP}.
+\]
+于是 $OD=\frac{OA\cdot OA'}{OP}=\frac{R^2}{OP}=OH$，即 $D=H$。$A=P$ 时像点就是 $H$。把坐标轴沿 $OP$ 放置，照上面的代入也能逐点逆推。由此得到
+\[
+ \boxed{\text{以 }OP\text{ 为直径的圆去掉 }O
+  \ \longleftrightarrow\ \text{过 }H\text{ 且垂直于 }OP\text{ 的直线}}.
+\]
+\flowstep{不过中心的圆}
+设圆心为 $(a,b)$，半径为 $r$。把圆方程展开，记 $c=a^2+b^2-r^2$。利用反演两次回到原处，用像点 $(X,Y)$ 反求 $x,y$，代入并乘以 $X^2+Y^2$，得
+\[
+ \begin{aligned}
+ x^2+y^2-2ax-2by+c&=0,\\
+ c(X^2+Y^2)-2R^2(aX+bY)+R^4&=0.
+ \end{aligned}
+\]
+当 $c=0$ 时，恰好消去二次项。若 $c\ne0$，配方得新圆的圆心为 $\frac{R^2}{c}(a,b)$，半径为 $\frac{R^2r}{|c|}$。因此只有经过反演中心的圆才会变成直线。
+\aside{怎样选反演中心}
+一组圆有公共点时，把这个点选作反演中心，就能把它们同时变成直线。反过来，几条直线若都不过反演中心，反演后就得到几个有公共点的圆。
+\more{直线过中心时}
+直线由两条相反的射线组成。反演保持每条射线的方向，故这条直线去掉中心后仍是它自己。线上各点的位置一般会变。
+\more{圆心的像}
+举例取 $R=1$，原圆的圆心为 $(2,0)$，半径为 $1$。圆心的像是 $(\frac12,0)$，像圆的圆心却是 $(\frac23,0)$。反演通常不保留线段的中点。
+\follow{sixEdges}{将截面绕直径旋转，过中心的圆变成过中心的球面，垂线扫出一个平面。}
+\returnmain
+
+\topicpart{另证}{invDistance}{反演后的距离与托勒密不等式}{}
+\flowstep{两个像点的距离}
+从反演中心 $O$ 引出两条射线，取点 $A,B$，像点分别为 $A',B'$。已知的是 $OA,OB$ 与各自像距的乘积。要用相似三角形，就把它们改写成两个比相等。
+\[
+ \frac{OA'}{OB}=\frac{OB'}{OA}=\frac{R^2}{OA\cdot OB}.
+\]
+\fig{\begin{tikzpicture}[scale=1.42]
+\coordinate(O)at(0,0);\coordinate(A)at(4,0);\coordinate(B)at(1,1.73205);
+\coordinate(U)at(1.5,0);\coordinate(V)at(1.5,2.59808);
+\draw[aux](O)--(V) (O)--(A);
+\draw[main](O)--(A)--(B)--cycle;
+\draw[hot](U)--(V);\draw[muted](.55,0)arc(0:60:.55);
+\pt{O}{below left}{O}\pt{A}{below}{A}\pt{B}{left}{B}
+\hollow{U}{below}{A'}\hollow{V}{above}{B'}
+\end{tikzpicture}}
+\captext{$R^2=6$。$OA=4$ 与 $OB=2$ 分别对应 $OA'=\frac32$ 与 $OB'=3$。}
+夹角相同，故 $\triangle OA'B'\sim\triangle OBA$。由对应边成比例，
+\[
+ \boxed{A'B'=\frac{R^2\,AB}{OA\cdot OB}}.
+\]
+若三点共线，比较同一射线上的距离差或相反射线上的距离和，也得到此式。
+\flowstep{四个点变成三个点}
+回看 $AC\cdot BD\le AB\cdot CD+AD\cdot BC$。设四点互异，以 $A$ 为反演中心。对另外三个点的像写三角不等式
+\[
+ B'D'\le B'C'+C'D'.
+\]
+用上式并约去 $R^2$，得到
+\[
+ \frac{BD}{AB\cdot AD}\le
+ \frac{BC}{AB\cdot AC}+\frac{CD}{AC\cdot AD}.
+\]
+同乘 $AB\cdot AC\cdot AD$，正好还原托勒密不等式。若有点重合，原式可直接核对。
+\aside{对应边的次序}
+$OA'$ 对应 $OB$，$OB'$ 对应 $OA$。若按同名字母配对，两组比值通常不相等。图中 $OA$ 较长，反演后 $OA'$ 反而较短。
+\more{等号出现在哪里}
+若 $A,B,C,D$ 依次在同一个圆上，去掉 $A$ 后该圆变为直线。弧 $BD$ 中不含 $A$ 的那一段经过 $C$，所以 $C'$ 在 $B'$ 与 $D'$ 之间，距离可以直接相加。
+\more{回到练习 4.4-3}
+等边三角形 $ABC$ 的外接圆上，$P$ 在不含 $A$ 的开弧 $BC$ 上。以 $A$ 为中心、边长 $a$ 为半径反演，$B,C$ 不动，$P'$ 在它们之间。于是
+\[
+ \begin{aligned}
+ a&=BP'+P'C\\
+  &=\frac{a\,BP}{AP}+\frac{a\,PC}{AP}.
+ \end{aligned}
+\]
+约去公因子便有 $AP=BP+PC$。
+\follow{invSlopes}{若题目给的是斜率乘积，可以先把方向变成一条直线上的截距，再用圆幂定理。}
+\returnmain

@@ -32,7 +32,7 @@
 \fancyfoot[LE,RO]{\color{ink}\fontsize{11}{15}\selectfont\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \setlength{\emergencystretch}{2em}\setlength{\hfuzz}{.05pt}\raggedbottom\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
-\renewcommand{\arraystretch}{1.23}
+\renewcommand{\arraystretch}{1.43}
 \newcommand{\bodyfont}{\fontsize{11.8}{19.5}\selectfont\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}\color{ink}}
 \newcommand{\sidefont}{\fontsize{10.5}{17.2}\selectfont\setlength{\parskip}{6pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{3pt}\color{muted}}
 \newcommand{\key}[1]{{\color{sea}\ifmmode\else\bfseries\fi #1}}
@@ -143,7 +143,7 @@
 \newcounter{subcount}
 \globalcounter{excount}
 \globalcounter{subcount}
-\newcommand{\topic}[2]{\par\Needspace{213pt}\bodyfont
+\newcommand{\topic}[2]{\par\clearpage\bodyfont
 \xdef\sid{\theu.#1}\gdef\stitle{#2}\setcounter{excount}{0}\setcounter{subcount}{0}%
 \gdef\runhead{第 \theu 章\quad \uname}%
 \pdfbookmark[1]{\sid\space #2}{topic\theu-#1}\pagelabel{S\theu-#1}{\sid}{#2}%
@@ -159,14 +159,17 @@
 \newcommand{\ground}[3]{\topicpart{预备}{#1}{#2}{#3}}
 \newcommand{\lesson}[5][专题]{\topicpart{#1}{#3}{#4}{#5}}
 \newcommand{\aside}[2][75pt]{\par\switchcolumn\sidefont
-\par\Needspace{#1}\addvspace{8pt}{\sffamily\bfseries\fontsize{11}{16.5}\selectfont\color{warm}思考\enspace\textcolor{rulecolor}{/}\enspace\textcolor{sea}{#2}}\par\nobreak}
+\par\Needspace{#1}\addvspace{8pt}{\sffamily\bfseries\fontsize{11}{16.5}\selectfont\color{warm}思考\quad\textcolor{sea}{#2}}\par\nobreak}
 \newcommand{\groundnote}[1]{\aside{#1}}
 \newcommand{\returnmain}{\par\switchcolumn*\bodyfont}
 \newcommand{\extend}[2]{\par\Needspace{96pt}\addvspace{10pt}\pagelabel{D\sid}{\sid}{#1}%
 {\color{warm}\sffamily\bfseries 例题探究}\enspace{\bfseries\color{sea}\fontsize{13.5}{18}\selectfont #1}\par\nobreak
 #2\par\nobreak}
 \newcommand{\transition}[1]{\par\addvspace{5pt}{\color{muted}#1}\par}
-\newcommand{\practice}{\par\end{paracol}\par\bodyfont\addvspace{14pt}\noindent\begin{minipage}{\linewidth}\bodyfont\lineacross\vspace{5pt}%
+% 练习整组排印。若本页放不下，另起一页，把演算空间均分给各题。
+\newbox\practicebox
+\newcommand{\practice}{\par\end{paracol}\par\bodyfont
+\setbox\practicebox=\vbox\bgroup\hsize=\linewidth\bodyfont\lineacross\vspace{5pt}%
 \pagelabel{P\sid}{\sid}{分层练习}%
 {\sffamily\bfseries\color{sea}\fontsize{13}{20}\selectfont 练习\enspace\sid}\hfill
 {\small\color{muted}解答见第\,\pageref*{AS\sid}\,页}\par\nobreak}
@@ -178,7 +181,7 @@
 \newcommand{\printprob}[1]{\par\addvspace{4pt}\noindent\begin{minipage}{\linewidth}\bodyfont
 \phantomsection\label{Q#1}{\color{sea}\sffamily\bfseries\csname Code#1\endcsname}\enspace
 {\color{warm}\sffamily\small\csname Degree#1\endcsname}\quad\csname Q#1\endcsname
-\end{minipage}\par}
+\end{minipage}\par\vskip 0pt plus 1fil}
 \newcounter{anssec}
 \newcommand{\answerchapter}[2]{\clearpage\setcounter{anssec}{0}\ifnum#1=9\def\ansskip{3pt}\else\def\ansskip{7pt}\fi\bodyfont\gdef\runhead{第 #1 章\quad 分层练习解答}%
 \pdfbookmark[1]{第 #1 章\space #2}{ans#1}\pagelabel{ANS#1}{#1}{#2}\singletitle{第 #1 章\quad #2}}
@@ -193,4 +196,13 @@
 \textcolor{warm}{\sffamily\bfseries 解}\enspace\csname A#1\endcsname\end{minipage}\par\vskip 1pt plus 1fill}
 \newcommand{\flowexample}[1]{\par\Needspace{70pt}\addvspace{6pt}\stepcounter{excount}{\sffamily\bfseries\color{warm}例\,\theexcount\enspace}#1\par\nobreak}
 \newcommand{\flowstep}[1]{\par\addvspace{5pt}{\color{sea}\sffamily\bfseries #1}\enspace\ignorespaces}
-\newcommand{\flowstop}{\end{minipage}\par\vspace{8pt}}
+\newcommand{\flowstop}{\par\egroup
+\ifdim\dimexpr\pagetotal+\ht\practicebox+\dp\practicebox+22pt\relax>\textheight
+  \clearpage\nointerlineskip\vbox to .965\textheight{\unvbox\practicebox}%
+\else
+  \ifdim\pagetotal<12pt
+    \nointerlineskip\vbox to .965\textheight{\unvbox\practicebox}%
+  \else
+    \vskip 14pt\nointerlineskip\box\practicebox
+  \fi
+\fi\par}

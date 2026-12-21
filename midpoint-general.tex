@@ -1,0 +1,110 @@
+\topicpart{选读}{midGeneral}{任意内点的双弦定点与定直线}{}
+上例的内点为 $P(1,1)$。如果只移动这个内点，定点把 $HK$ 分成的比例会不会改变？先用两个不同的内点试画。下图的两组弦都取斜率 $1$ 和 $-3$，椭圆的形状也相同。
+\fig{\begin{tikzpicture}[scale=1.18]
+\foreach \off/\h/\g in {0/1/1,4.84/1.5/.55}{
+\begin{scope}[shift={(\off,0)}]
+\draw[light](-2.15,0)--(2.15,0) (0,-1.89)--(0,1.9);
+\draw[main](0,0)ellipse(2 and 1.732051);
+\pgfmathsetmacro{\lrad}{sqrt(3*\h*\h+4*\g*\g)/2}
+\draw[muted,dashed]({\h/2},{\g/2})ellipse({\lrad/sqrt(3)} and {\lrad/2});
+\draw[aux](\h,0)--(0,\g);
+\foreach \t/\mid in {1/E,-3/F}{
+\pgfmathsetmacro{\xx}{4*\t*(\h*\t-\g)/(3+4*\t*\t)}
+\pgfmathsetmacro{\yy}{3*(\g-\h*\t)/(3+4*\t*\t)}
+\pgfmathsetmacro{\dd}{sqrt((12-3*\xx*\xx-4*\yy*\yy)/(3+4*\t*\t))}
+\coordinate(\mid)at(\xx,\yy);
+\draw[muted]({\xx-\dd},{\yy-\t*\dd})--({\xx+\dd},{\yy+\t*\dd});
+}
+\draw[hot](E)--(F);
+\fill[sea](E)circle(1.4pt) (F)circle(1.4pt);
+\pt{\h,\g}{above left}{P}
+\hollow{\h,0}{below}{H}\hollow{0,\g}{left}{K}
+\node[dot]at({.8*\h},{.2*\g}){};
+\draw[muted,thin]({.8*\h},{.2*\g})--({.8*\h-.38},{.2*\g-.6})node[below]{$Q$};
+\end{scope}}
+\end{tikzpicture}}
+\captext{左图 $P=(1,1)$，右图 $P=(1.5,0.55)$。线段 $HK$ 的长度和方向都变了，但 $HQ$ 都是 $HK$ 的五分之一。}
+\flowstep{固定两条轴，移动一个点}
+设 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$，$a,b>0$，$P(h,g)$ 是异于中心的内点。过 $P$ 作两条不同的弦，斜率 $t_1,t_2$ 有限且非零，乘积为 $\lambda$。中点分别为 $E,F$，仍记 $H=(h,0),K=(0,g)$。先把横、纵坐标分别除以 $a,b$。在单位圆中记
+\[
+ r=\frac ha,\qquad z=\frac gb,\qquad s=\frac ab t.
+\]
+弦过 $(r,z)$，方向向量为 $(1,s)$。其中点 $(X,Y)$ 满足
+\[
+ Y-z=s(X-r),\qquad X+sY=0.
+\]
+第二式来自圆心与非直径弦中点的连线垂直于弦。若弦为直径，中点就是原点，等式仍成立。两式联立，求得
+\[
+ X=\frac{s(sr-z)}{1+s^2},\qquad Y=\frac{z-sr}{1+s^2}.
+\]
+\flowstep{消去内点的坐标}
+从伸缩后的 $H$ 出发，向中点所作的向量为
+\[
+ (X-r,Y)=\frac{(-r,z)+s(-z,-r)}{1+s^2}.
+\]
+向量 $(-r,z)$ 恰好从 $H$ 指向 $K$，$(-z,-r)$ 则由它逆时针转过直角得到。它们等长且互相垂直。沿这两个方向，以它们的长度为单位，新的中点坐标便是
+\[
+ \boxed{(u,v)=\left(\frac1{1+s^2},\frac{s}{1+s^2}\right)}.
+\]
+\aside{先看位置，再看比例}
+移动 $P$ 时，竖直弦与水平弦的中点 $H,K$ 一起移动。若以 $HK$ 为尺子，就有可能把位置的变化与分点比的变化分开。
+\more{两支向量怎样找}
+在新坐标里，$(1,0)$ 表示从 $H$ 走到 $K$，$(0,1)$ 表示把这一步逆时针转过直角。对照正文最后一个向量式，两个系数就是 $u,v$。
+\more{轴上的点}
+若 $h,g$ 中有一个为零，只要另一个不为零，$H,K$ 仍不同，转轴照常可做。只有 $P$ 恰为中心时，所有弦都是直径，两个中点始终重合，连线不再确定。
+\more{小椭圆的方程}
+在单位圆里，$X(X-r)+Y(Y-z)=0$。回到原坐标，得
+\[
+ \frac{x(x-h)}{a^2}+
+ \frac{y(y-g)}{b^2}=0.
+\]
+令 $h=g=1$，$a^2=4$，$b^2=3$，就回到最初的小椭圆。
+\returnmain
+
+\flowstep{同一组公式}
+现在 $u^2+v^2=u$，而 $r,z$ 已经从中点的表示中消失。设
+\[
+ w=\frac{a^2}{b^2}\lambda,\qquad
+ L=\frac{h^2}{a^2}+\frac{g^2}{b^2}.
+\]
+先前在直径圆上得到的两个结论可以原样使用。
+\[
+\begin{array}{c|c|c}
+ &\text{新横坐标}&\text{例外情形}\\ \midrule
+ EF\text{ 的定点 }Q&\frac1{1-w}& w=1\text{ 时各弦平行}\\[4pt]
+ \text{两切线的交点 }T&\frac1{1+w}& w=-1\text{ 时两切线平行}
+\end{array}
+\]
+当 $w\ne1$ 时，$Q$ 位于新横轴上。由 $Q=H+\frac1{1-w}(K-H)$，原坐标为
+\[
+ \boxed{Q=\left(\frac{-wh}{1-w},\,\frac{g}{1-w}\right)}.
+\]
+当 $w\ne-1$ 时，记小椭圆上 $E,F$ 两点处的切线交点为 $T=(x,y)$。将 $(\frac{x-h}a,\frac yb)$ 与 $(-r,z)$ 作数量积，再除以 $L$，就得到它的新横坐标。故交点所在的定直线为
+\[
+ \boxed{\frac{h(h-x)}{a^2}+\frac{gy}{b^2}=\frac{L}{1+w}}.
+\]
+$\lambda<0$ 时，只要两切线相交，交点可取遍整条直线。$\lambda>0$ 时，只取直线在小椭圆外的部分。可达性由前面的二次方程判别式保证。
+\flowstep{换一条椭圆试算}
+在 $\frac{x^2}{16}+\frac{y^2}{4}=1$ 内取 $P(2,1)$，作两条互相垂直且斜率都存在的弦。此时 $\lambda=-1$，$w=-4$，$L=\frac12$，于是
+\[
+ Q=\left(\frac85,\frac15\right),\qquad
+ \frac{2-x}{8}+\frac y4=-\frac16.
+\]
+两条切线的交点走遍直线 $3x-6y=10$。与前例相比，轴长和斜率积虽已改变，$w$ 仍然是 $-4$，所以定点仍从 $H$ 起截取 $HK$ 的五分之一。
+\aside{由位置反求斜率积}
+若 $Q$ 在线段 $HK$ 内，且从 $H$ 起占全长的比例为 $\tau$，则
+\[
+ \tau=\frac1{1-w},\qquad
+ w=1-\frac1\tau.
+\]
+故
+\[
+ \lambda=\frac{b^2}{a^2}
+ \left(1-\frac1\tau\right).
+\]
+下例中取 $\tau=\frac15$，就能推出原来的两弦垂直。
+\more{两种不变量}
+固定椭圆和斜率积，移动 $P$，则分点比不变。固定椭圆和 $P$，改变斜率积，则切线交点所在的各条直线互相平行。
+\more{再做一次}
+若让新椭圆代替原来的椭圆，用 $Q$ 代替 $P$，两条半轴会按同一比例缩短，$a^2$ 与 $b^2$ 之比不变。只要 $Q$ 仍是非中心内点，就能把同一个分点公式继续用下去。
+\returnmain
